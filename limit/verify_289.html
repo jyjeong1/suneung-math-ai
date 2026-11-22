@@ -1,0 +1,3745 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>극한과 연속 289문항 정밀검증 보고서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<style>
+:root{--bg:#f7f9fc;--paper:#fff;--ink:#102033;--muted:#667990;--navy:#1c355a;--line:#e0e6ed;--green:#16845b;--orange:#cc7024;--red:#b83746}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.6;margin:0}
+main{max-width:1400px;margin:0 auto;padding:30px 20px}
+h1{font-size:28px;color:var(--navy);margin-bottom:8px}
+h2{font-size:20px;margin:28px 0 12px;color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:20px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:26px;font-weight:800;color:var(--navy)}
+.stat span{font-size:11px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:12px;background:white}
+th,td{padding:7px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:#f1f5f9;color:#435870;position:sticky;top:0;z-index:1}
+.tag{font-size:10px;padding:2px 6px;border-radius:6px;background:#e9eff5;color:#46617b;display:inline-block;margin:1px}
+.tag.critical{background:#fff0f0;color:#ad2030}
+.tag.warn{background:#fff3e3;color:#9c5c12}
+.tag.ok{background:#e8f6ef;color:#176f4a}
+tr.critical{background:#fff8f8}
+tr.warn{background:#fffbf3}
+.q{background:#fff;border:1px solid var(--line);border-left:4px solid #d5dde7;border-radius:10px;padding:12px;margin:8px 0}
+.q[data-severity='심각']{border-left-color:var(--red)}
+.q[data-severity='주의']{border-left-color:var(--orange)}
+.qtop{display:flex;align-items:center;gap:8px}
+.qid{font-weight:800;font-size:14px}
+.qt{margin:8px 0;font-size:13px;overflow-wrap:anywhere}
+.issue{background:#fff6f0;border-radius:7px;padding:8px;font-size:12px;margin:6px 0}
+.issue.critical{background:#fff1f1}
+.scroll{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:9px}
+.footer{color:var(--muted);margin-top:30px;font-size:11px}
+</style>
+</head><body><main>
+<div style="color:#42648a;font-size:11px;font-weight:700;letter-spacing:.12em">PROF.AI / QUESTION BANK QUALITY REVIEW · 2026.11.22</div>
+<h1>극한과 연속 289문항 정밀검증 보고서</h1>
+<p style="color:var(--muted)">SymPy 독립 계산 + 선지 대조 + 해설 검사 + 중복 검출 | 자동 생성</p>
+
+<div class="stats">
+<div class="stat"><b>289</b><span>전체 문항</span></div>
+<div class="stat"><b>62</b><span>SymPy 일치</span></div>
+<div class="stat"><b>12</b><span>⚠ 불일치</span></div>
+<div class="stat"><b>215</b><span>자동검증 불가</span></div>
+<div class="stat"><b>12</b><span>🔴 심각</span></div>
+<div class="stat"><b>112</b><span>🟡 주의</span></div>
+</div>
+
+<h2>🔴 수정 필수 / 🟡 수정 권고 (124문항)</h2>
+<div class="q warn" data-severity="심각">
+<div class="qtop"><span class="qid">R-0074</span> <span class="tag critical">심각</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sin 5x}{\sin 3x}$의 값에 $3$을 곱한 값을 구하시오.</div>
+<div class="issue critical">정답 불일치: SymPy=1.6666666666666667, 표시정답=5.0 / 중복 의심: R-0074/R-0128 (93%)</div>
+</div><div class="q warn" data-severity="심각">
+<div class="qtop"><span class="qid">R-0077</span> <span class="tag critical">심각</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\tan 2x}{\tan 3x}$의 값에 $3$을 곱한 값을 구하시오.</div>
+<div class="issue critical">정답 불일치: SymPy=0.6666666666666666, 표시정답=2.0</div>
+</div><div class="q warn" data-severity="심각">
+<div class="qtop"><span class="qid">R-0082</span> <span class="tag critical">심각</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{x+\sin x}{2x}$의 값에 $4$를 곱한 값을 구하시오.</div>
+<div class="issue critical">정답 불일치: SymPy=1.0, 표시정답=4.0</div>
+</div><div class="q warn" data-severity="심각">
+<div class="qtop"><span class="qid">R-0099</span> <span class="tag critical">심각</span></div>
+<div class="qt">$\lim_{x \to \infty}\dfrac{5x^2+3x}{2x^2-1}$의 값에 $2$를 곱한 값을 구하시오.</div>
+<div class="issue critical">정답 불일치: SymPy=2.5, 표시정답=5.0</div>
+</div><div class="q warn" data-severity="심각">
+<div class="qtop"><span class="qid">R-0128</span> <span class="tag critical">심각</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sin 7x}{\sin 2x}$의 값에 $2$를 곱한 값을 구하시오.</div>
+<div class="issue critical">정답 불일치: SymPy=3.5, 표시정답=7.0 / 중복 의심: R-0074/R-0128 (93%)</div>
+</div><div class="q warn" data-severity="심각">
+<div class="qtop"><span class="qid">R-0129</span> <span class="tag critical">심각</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{x\cos x}{\sin x}$의 값은?</div>
+<div class="issue critical">정답 불일치: SymPy=0.0, 표시정답=1.0 / 중복 의심: R-0078/R-0129 (95%) / 중복 의심: R-0129/R-0142 (96%)</div>
+</div><div class="q warn" data-severity="심각">
+<div class="qtop"><span class="qid">R-0134</span> <span class="tag critical">심각</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sin 3x\cos x}{2x}$의 값에 $2$를 곱한 값을 구하시오.</div>
+<div class="issue critical">정답 불일치: SymPy=0.0, 표시정답=3.0</div>
+</div><div class="q warn" data-severity="심각">
+<div class="qtop"><span class="qid">R-0149</span> <span class="tag critical">심각</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{2\sin x+\sin 2x}{\sin 3x}$의 값에 $3$을 곱한 값을 구하시오.</div>
+<div class="issue critical">정답 불일치: SymPy=1.3333333333333333, 표시정답=4.0</div>
+</div><div class="q warn" data-severity="심각">
+<div class="qtop"><span class="qid">R-0153</span> <span class="tag critical">심각</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\tan 4x-\sin 4x}{x^3}$의 값에 $\dfrac{1}{32}$를 곱한 값을 구하시오.</div>
+<div class="issue critical">정답 불일치: SymPy=32.0, 표시정답=1.0</div>
+</div><div class="q warn" data-severity="심각">
+<div class="qtop"><span class="qid">R-0154</span> <span class="tag critical">심각</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{3x-\sin 3x}{x^3}$의 값에 $\dfrac{2}{9}$를 곱한 값을 구하시오.</div>
+<div class="issue critical">정답 불일치: SymPy=4.5, 표시정답=1.0 / 로피탈/테일러 — 교육과정 범위 초과 가능</div>
+</div><div class="q warn" data-severity="심각">
+<div class="qtop"><span class="qid">R-0247</span> <span class="tag critical">심각</span></div>
+<div class="qt">$f(x)=x^2+3x$일 때, $\lim_{x \to 1}\dfrac{xf(1)-f(x)}{x-1}$의 값을 구하시오.</div>
+<div class="issue critical">정답 불일치: SymPy=0.0, 표시정답=-1.0</div>
+</div><div class="q warn" data-severity="심각">
+<div class="qtop"><span class="qid">R-0254</span> <span class="tag critical">심각</span></div>
+<div class="qt">$f(2)=1$, $f&#x27;(2)=-3$일 때, $\lim_{x \to 2}\dfrac{xf(2)-2f(x)}{x-2}$의 값을 구하시오.</div>
+<div class="issue critical">정답 불일치: SymPy=0.0, 표시정답=7.0</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0004</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{|x|}{x}$에 대한 설명으로 옳은 것은?</div>
+<div class="issue ">중복 의심: R-0004/R-0026 (96%) / 중복 의심: R-0004/R-0030 (93%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0012</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 4}\dfrac{\sqrt{x}-2}{x-4}$의 값은?</div>
+<div class="issue ">중복 의심: R-0012/R-0032 (93%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0014</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{(1+x)^2-1}{x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0014/R-0046 (98%) / 중복 의심: R-0014/R-0050 (98%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0018</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 1}\dfrac{x^3-1}{x-1}$의 값은?</div>
+<div class="issue ">중복 의심: R-0018/R-0025 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0021</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 1}\dfrac{x^4-1}{x-1}$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0021/R-0049 (95%) / 중복 의심: R-0021/R-0294 (98%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0022</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{(x+3)^2-9}{x}$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0022/R-0052 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0025</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to -1}\dfrac{x^3+1}{x+1}$의 값은?</div>
+<div class="issue ">중복 의심: R-0018/R-0025 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0026</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{1}{x}$에 대한 설명으로 옳은 것은?</div>
+<div class="issue ">중복 의심: R-0004/R-0026 (96%) / 중복 의심: R-0026/R-0030 (96%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0029</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{(2+x)^3-8}{x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0029/R-0046 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0030</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{x}{|x|}$에 대한 설명으로 옳은 것은?</div>
+<div class="issue ">중복 의심: R-0004/R-0030 (93%) / 중복 의심: R-0026/R-0030 (96%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0031</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 1}\dfrac{x^2-3x+2}{x^2-1}$의 값은?</div>
+<div class="issue ">중복 의심: R-0031/R-0053 (93%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0032</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 9}\dfrac{\sqrt{x}-3}{x-9}$의 값은?</div>
+<div class="issue ">중복 의심: R-0012/R-0032 (93%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0033</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sqrt{x+4}-\sqrt{4-x}}{x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0033/R-0038 (94%) / 중복 의심: R-0033/R-0063 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0035</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sqrt{1+2x}-1}{x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0035/R-0043 (96%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0038</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sqrt{1+x}-\sqrt{1-x}}{x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0033/R-0038 (94%) / 중복 의심: R-0038/R-0059 (95%) / 중복 의심: R-0038/R-0063 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0043</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sqrt[3]{1+x}-1}{x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0035/R-0043 (96%) / 중복 의심: R-0043/R-0280 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0046</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{(1+x)^3-1}{x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0014/R-0046 (98%) / 중복 의심: R-0029/R-0046 (95%) / 중복 의심: R-0046/R-0050 (98%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0049</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 1}\dfrac{x^{10}-1}{x-1}$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0021/R-0049 (95%) / 중복 의심: R-0049/R-0294 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0050</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{(1+x)^4-1}{x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0014/R-0050 (98%) / 중복 의심: R-0046/R-0050 (98%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0052</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{(3+x)^2-9}{2x}$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0022/R-0052 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0053</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 1}\dfrac{x^2-2x+1}{x^3-1}$의 값은?</div>
+<div class="issue ">중복 의심: R-0031/R-0053 (93%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0054</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sqrt{1+4x}-1}{\sqrt{1+6x}-1}$의 값은?</div>
+<div class="issue ">중복 의심: R-0054/R-0295 (96%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0059</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sqrt{1+x}+\sqrt{1-x}-2}{x^2}$의 값은?</div>
+<div class="issue ">중복 의심: R-0038/R-0059 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0063</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sqrt{4+x}-\sqrt{4-x}}{2x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0033/R-0063 (95%) / 중복 의심: R-0038/R-0063 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0064</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sin x}{x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0064/R-0066 (99%) / 중복 의심: R-0064/R-0073 (97%) / 중복 의심: R-0064/R-0096 (95%) / 중복 의심: R-0064/R-0127 (97%) / 중복 의심: R-0064/R-0139 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0065</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\tan x}{x}$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0065/R-0071 (93%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0066</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sin 3x}{x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0064/R-0066 (99%) / 중복 의심: R-0066/R-0069 (94%) / 중복 의심: R-0066/R-0073 (96%) / 중복 의심: R-0066/R-0096 (94%) / 중복 의심: R-0066/R-0127 (96%) / 중복 의심: R-0066/R-0139 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0067</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sin 2x}{\sin 5x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0067/R-0133 (93%) / 중복 의심: R-0067/R-0298 (96%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0069</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\tan 3x}{2x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0066/R-0069 (94%) / 중복 의심: R-0069/R-0264 (95%) / 중복 의심: R-0069/R-0286 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0070</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{1-\cos x}{x^2}$의 값은?</div>
+<div class="issue ">중복 의심: R-0070/R-0145 (98%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0071</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{x}{\tan x}$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0065/R-0071 (93%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0073</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sin^2 x}{x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0064/R-0073 (97%) / 중복 의심: R-0066/R-0073 (96%) / 중복 의심: R-0073/R-0127 (95%) / 중복 의심: R-0073/R-0139 (96%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0076</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sin(x^2)}{x^2}$의 값은?</div>
+<div class="issue ">중복 의심: R-0076/R-0139 (93%) / 중복 의심: R-0076/R-0144 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0078</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{1-\cos 2x}{x\sin x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0078/R-0129 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0079</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sin(\sin x)}{x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0079/R-0146 (95%) / 중복 의심: R-0079/R-0272 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0083</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{e^x-1}{x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0083/R-0084 (96%) / 중복 의심: R-0083/R-0094 (97%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0084</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{e^{3x}-1}{x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0083/R-0084 (96%) / 중복 의심: R-0084/R-0094 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0086</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\ln(1+x)}{x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0086/R-0087 (99%) / 중복 의심: R-0086/R-0272 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0087</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\ln(1+3x)}{x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0086/R-0087 (99%) / 중복 의심: R-0087/R-0272 (93%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0088</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{e^x-1}{\sin x}$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0088/R-0296 (96%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0090</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sin^2 x}{1-\cos x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0090/R-0141 (96%) / 중복 의심: R-0090/R-0148 (97%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0092</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\left(\dfrac{\sin 3x}{x}\right)^2$의 값은?</div>
+<div class="issue ">중복 의심: R-0092/R-0278 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0094</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{2^x-1}{x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0083/R-0094 (97%) / 중복 의심: R-0084/R-0094 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0096</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sin x-x}{x^3}$의 값은?</div>
+<div class="issue ">로피탈/테일러 — 교육과정 범위 초과 가능 / 중복 의심: R-0064/R-0096 (95%) / 중복 의심: R-0066/R-0096 (94%) / 중복 의심: R-0096/R-0138 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0098</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to \infty}\dfrac{3x+1}{x+2}$의 값은?</div>
+<div class="issue ">중복 의심: R-0098/R-0106 (97%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0103</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to \infty}(\sqrt{x^2+3x}-x)$의 값은?</div>
+<div class="issue ">중복 의심: R-0103/R-0104 (99%) / 중복 의심: R-0103/R-0110 (94%) / 중복 의심: R-0103/R-0115 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0104</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to \infty}(\sqrt{x^2+x}-x)$의 값은?</div>
+<div class="issue ">중복 의심: R-0103/R-0104 (99%) / 중복 의심: R-0104/R-0110 (95%) / 중복 의심: R-0104/R-0115 (96%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0105</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to \infty}(\sqrt{x^2+4x}-x)$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0105/R-0108 (96%) / 중복 의심: R-0105/R-0122 (96%) / 중복 의심: R-0105/R-0297 (97%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0106</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to -\infty}\dfrac{3x+1}{x-2}$의 값은?</div>
+<div class="issue ">중복 의심: R-0098/R-0106 (97%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0108</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to \infty}(\sqrt{x^2+6x+1}-x)$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0105/R-0108 (96%) / 중복 의심: R-0108/R-0122 (94%) / 중복 의심: R-0108/R-0297 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0110</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to -\infty}(\sqrt{x^2+2x}+x)$의 값은?</div>
+<div class="issue ">중복 의심: R-0103/R-0110 (94%) / 중복 의심: R-0104/R-0110 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0112</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to \infty}(\sqrt{x^2+ax}-x)=3$일 때, $a$의 값은?</div>
+<div class="issue ">중복 의심: R-0112/R-0113 (95%) / 중복 의심: R-0112/R-0223 (96%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0113</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to \infty}(\sqrt{4x^2+ax+1}-2x)=1$일 때, $a$의 값은?</div>
+<div class="issue ">중복 의심: R-0112/R-0113 (95%) / 중복 의심: R-0113/R-0223 (98%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0115</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to \infty}x(\sqrt{x^2+1}-x)$의 값은?</div>
+<div class="issue ">중복 의심: R-0103/R-0115 (95%) / 중복 의심: R-0104/R-0115 (96%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0120</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to \infty}\left(1+\dfrac{1}{x}\right)^x$의 값은?</div>
+<div class="issue ">중복 의심: R-0120/R-0121 (98%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0121</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to \infty}\left(1+\dfrac{3}{x}\right)^x$의 값은?</div>
+<div class="issue ">중복 의심: R-0120/R-0121 (98%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0122</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to \infty}(\sqrt{4x^2+8x}-2x)$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0105/R-0122 (96%) / 중복 의심: R-0108/R-0122 (94%) / 중복 의심: R-0122/R-0297 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0127</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sin 5x}{3x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0064/R-0127 (97%) / 중복 의심: R-0066/R-0127 (96%) / 중복 의심: R-0073/R-0127 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0133</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\tan 2x}{\sin 3x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0067/R-0133 (93%) / 중복 의심: R-0133/R-0264 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0138</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sin x-\tan x}{x^3}$의 값은?</div>
+<div class="issue ">로피탈/테일러 — 교육과정 범위 초과 가능 / 중복 의심: R-0096/R-0138 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0139</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sin^2 3x}{x^2}$의 값은?</div>
+<div class="issue ">중복 의심: R-0064/R-0139 (94%) / 중복 의심: R-0066/R-0139 (95%) / 중복 의심: R-0073/R-0139 (96%) / 중복 의심: R-0076/R-0139 (93%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0141</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\tan^2 x}{1-\cos x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0090/R-0141 (96%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0142</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{x(1+\cos x)}{\sin x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0129/R-0142 (96%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0144</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sin(x^3)}{x^3}$의 값은?</div>
+<div class="issue ">중복 의심: R-0076/R-0144 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0145</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{1-\cos x}{x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0070/R-0145 (98%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0146</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sin(\sin x)}{\sin x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0079/R-0146 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0148</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{x\sin x}{1-\cos x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0090/R-0148 (97%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0158</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=\begin{cases} \dfrac{x^2-4}{x-2} &amp; (x \neq 2) \\ a &amp; (x=2) \end{cases}$이 연속일 때, $a$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0158/R-0166 (93%) / 중복 의심: R-0158/R-0170 (98%) / 중복 의심: R-0158/R-0185 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0159</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=\begin{cases} 2x+a &amp; (x&lt;1) \\ x^2+1 &amp; (x \geq 1) \end{cases}$이 연속일 때, $a$의 값은?</div>
+<div class="issue ">중복 의심: R-0159/R-0160 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0160</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=\begin{cases} ax+3 &amp; (x&lt;2) \\ x^2-1 &amp; (x \geq 2) \end{cases}$이 연속일 때, $a$의 값은?</div>
+<div class="issue ">중복 의심: R-0159/R-0160 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0161</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=\begin{cases} \dfrac{\sin 2x}{x} &amp; (x \neq 0) \\ a &amp; (x=0) \end{cases}$이 연속일 때, $a$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0161/R-0167 (98%) / 중복 의심: R-0161/R-0179 (97%) / 중복 의심: R-0161/R-0188 (96%) / 중복 의심: R-0161/R-0300 (99%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0162</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=\begin{cases} \dfrac{x^2-9}{x-3} &amp; (x \neq 3) \\ k &amp; (x=3) \end{cases}$이 연속일 때, $k$의 값은?</div>
+<div class="issue ">중복 의심: R-0162/R-0174 (97%) / 중복 의심: R-0162/R-0181 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0166</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=\begin{cases} \dfrac{x^2+x-6}{x-2} &amp; (x \neq 2) \\ a &amp; (x=2) \end{cases}$이 연속일 때, $a$의 값은?</div>
+<div class="issue ">중복 의심: R-0158/R-0166 (93%) / 중복 의심: R-0166/R-0181 (93%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0167</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=\begin{cases} \dfrac{\sin ax}{x} &amp; (x \neq 0) \\ 3 &amp; (x=0) \end{cases}$이 연속일 때, $a$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0161/R-0167 (98%) / 중복 의심: R-0167/R-0179 (96%) / 중복 의심: R-0167/R-0188 (94%) / 중복 의심: R-0167/R-0300 (98%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0170</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=\begin{cases} \dfrac{x^3-8}{x-2} &amp; (x \neq 2) \\ a &amp; (x=2) \end{cases}$이 연속일 때, $a$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0158/R-0170 (98%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0174</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=\begin{cases} \dfrac{x^2-4x+3}{x-3} &amp; (x \neq 3) \\ k &amp; (x=3) \end{cases}$이 연속일 때, $k$의 값은?</div>
+<div class="issue ">중복 의심: R-0162/R-0174 (97%) / 중복 의심: R-0174/R-0181 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0175</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=\begin{cases} \dfrac{e^{2x}-1}{x} &amp; (x \neq 0) \\ a &amp; (x=0) \end{cases}$이 연속일 때, $a$의 값은?</div>
+<div class="issue ">중복 의심: R-0175/R-0299 (99%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0179</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=\begin{cases} \dfrac{\tan 3x}{x} &amp; (x \neq 0) \\ a &amp; (x=0) \end{cases}$이 연속일 때, $a$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0161/R-0179 (97%) / 중복 의심: R-0167/R-0179 (96%) / 중복 의심: R-0179/R-0188 (94%) / 중복 의심: R-0179/R-0300 (97%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0181</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=\begin{cases} \dfrac{x^2+2x-3}{x-1} &amp; (x \neq 1) \\ k &amp; (x=1) \end{cases}$이 연속일 때, $k$의 값은?</div>
+<div class="issue ">중복 의심: R-0162/R-0181 (94%) / 중복 의심: R-0166/R-0181 (93%) / 중복 의심: R-0174/R-0181 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0185</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=\begin{cases} \dfrac{x^2-a^2}{x-a} &amp; (x \neq a) \\ 8 &amp; (x=a) \end{cases}$이 연속일 때, $a$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0158/R-0185 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0188</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=\begin{cases} \dfrac{1-\cos 2x}{x^2} &amp; (x \neq 0) \\ a &amp; (x=0) \end{cases}$이 연속일 때, $a$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0161/R-0188 (96%) / 중복 의심: R-0167/R-0188 (94%) / 중복 의심: R-0179/R-0188 (94%) / 중복 의심: R-0188/R-0300 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0212</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=x^4-x-1$에서 $f(1)=-1&lt;0$, $f(2)=13&gt;0$이므로 $(1,2)$에서 근이 존재한다. 이 논리에 사용된 정리는?</div>
+<div class="issue ">로피탈/테일러 — 교육과정 범위 초과 가능</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0215</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 2}\dfrac{x^2+ax+b}{x-2}=7$일 때, $a$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0215/R-0240 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0219</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{e^{ax}-1}{3x}=2$일 때, $a$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0219/R-0234 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0221</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to \infty}(\sqrt{x^2+ax}-x)=5$일 때, $a$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0221/R-0232 (93%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0223</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to \infty}(\sqrt{4x^2+ax+1}-2x)=3$일 때, $a$의 값은?</div>
+<div class="issue ">중복 의심: R-0112/R-0223 (96%) / 중복 의심: R-0113/R-0223 (98%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0232</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to \infty}(\sqrt{9x^2+bx}-3x)=4$일 때, $b$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0221/R-0232 (93%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0233</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sqrt{1+ax}-\sqrt{1-bx}}{x}=5$일 때, $a+b$의 값은?</div>
+<div class="issue ">로피탈/테일러 — 교육과정 범위 초과 가능</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0234</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{e^{ax}-1}{\tan 5x}=2$일 때, $a$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0219/R-0234 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0240</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 3}\dfrac{x^2+ax+b}{x-3}=5$일 때, $a$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0215/R-0240 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0244</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=x^2$일 때, $\lim_{h \to 0}\dfrac{f(1+h)-f(1)}{h}$의 값은?</div>
+<div class="issue ">중복 의심: R-0244/R-0248 (96%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0248</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=x^2$일 때, $\lim_{h \to 0}\dfrac{f(a+2h)-f(a)}{h}$의 값은?</div>
+<div class="issue ">중복 의심: R-0244/R-0248 (96%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0256</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=x^2+1$일 때, $\lim_{x \to 0}\dfrac{f(x)-f(0)}{x}$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0256/R-0260 (93%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0260</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=x^2+2x$일 때, $\lim_{x \to 3}\dfrac{f(x)-f(3)}{x-3}$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0256/R-0260 (93%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0264</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\tan 2x}{3x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0069/R-0264 (95%) / 중복 의심: R-0133/R-0264 (94%) / 중복 의심: R-0264/R-0286 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0272</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\ln(1+\sin x)}{x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0079/R-0272 (94%) / 중복 의심: R-0086/R-0272 (94%) / 중복 의심: R-0087/R-0272 (93%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0275</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=\begin{cases} \dfrac{\sin(x^2-4)}{x-2} &amp; (x \neq 2) \\ k &amp; (x=2) \end{cases}$이 연속이면 $k$의 값은?</div>
+<div class="issue ">로피탈/테일러 — 교육과정 범위 초과 가능</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0276</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\left(\dfrac{1}{x}-\dfrac{1}{\sin x}\right)$의 값을 구하시오.</div>
+<div class="issue ">로피탈/테일러 — 교육과정 범위 초과 가능</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0277</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{e^{x^2}-\cos x}{x^2}$의 값은?</div>
+<div class="issue ">로피탈/테일러 — 교육과정 범위 초과 가능</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0278</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\left(\dfrac{\sin x}{x}\right)^{1/x^2}$의 값은?</div>
+<div class="issue ">중복 의심: R-0092/R-0278 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0280</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sqrt[3]{1+\sin x}-1}{x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0043/R-0280 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0285</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0^+}x^x$의 값은?</div>
+<div class="issue ">로피탈/테일러 — 교육과정 범위 초과 가능</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0286</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\arctan x}{x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0069/R-0286 (94%) / 중복 의심: R-0264/R-0286 (94%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0289</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{e^x+e^{-x}-2}{x^2}$의 값은?</div>
+<div class="issue ">로피탈/테일러 — 교육과정 범위 초과 가능</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0293</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{x-\sin x}{x-\tan x}$의 값은?</div>
+<div class="issue ">로피탈/테일러 — 교육과정 범위 초과 가능</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0294</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 1}\dfrac{x^5-1}{x-1}$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0021/R-0294 (98%) / 중복 의심: R-0049/R-0294 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0295</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sqrt{1+3x}-1}{\sqrt{1+5x}-1}$의 값은?</div>
+<div class="issue ">중복 의심: R-0054/R-0295 (96%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0296</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{e^{4x}-1}{\sin 2x}$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0088/R-0296 (96%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0297</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to \infty}(\sqrt{x^2+10x}-x)$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0105/R-0297 (97%) / 중복 의심: R-0108/R-0297 (95%) / 중복 의심: R-0122/R-0297 (95%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0298</span> <span class="tag warn">주의</span></div>
+<div class="qt">$\lim_{x \to 0}\dfrac{\sin 6x}{\sin 2x}$의 값은?</div>
+<div class="issue ">중복 의심: R-0067/R-0298 (96%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0299</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=\begin{cases} \dfrac{e^{3x}-1}{x} &amp; (x \neq 0) \\ a &amp; (x=0) \end{cases}$이 연속일 때, $a$의 값은?</div>
+<div class="issue ">중복 의심: R-0175/R-0299 (99%)</div>
+</div><div class="q warn" data-severity="주의">
+<div class="qtop"><span class="qid">R-0300</span> <span class="tag warn">주의</span></div>
+<div class="qt">$f(x)=\begin{cases} \dfrac{\sin 5x}{x} &amp; (x \neq 0) \\ a &amp; (x=0) \end{cases}$이 연속일 때, $a$의 값을 구하시오.</div>
+<div class="issue ">중복 의심: R-0161/R-0300 (99%) / 중복 의심: R-0167/R-0300 (98%) / 중복 의심: R-0179/R-0300 (97%) / 중복 의심: R-0188/R-0300 (95%)</div>
+</div>
+
+<h2>🔁 중복 의심 (99쌍)</h2>
+<table><tr><th>문항 쌍</th><th>유사도</th></tr><tr><td>R-0004 / R-0026</td><td>96% 유사</td></tr><tr><td>R-0004 / R-0030</td><td>93% 유사</td></tr><tr><td>R-0012 / R-0032</td><td>93% 유사</td></tr><tr><td>R-0014 / R-0046</td><td>98% 유사</td></tr><tr><td>R-0014 / R-0050</td><td>98% 유사</td></tr><tr><td>R-0018 / R-0025</td><td>94% 유사</td></tr><tr><td>R-0021 / R-0049</td><td>95% 유사</td></tr><tr><td>R-0021 / R-0294</td><td>98% 유사</td></tr><tr><td>R-0022 / R-0052</td><td>95% 유사</td></tr><tr><td>R-0026 / R-0030</td><td>96% 유사</td></tr><tr><td>R-0029 / R-0046</td><td>95% 유사</td></tr><tr><td>R-0031 / R-0053</td><td>93% 유사</td></tr><tr><td>R-0033 / R-0038</td><td>94% 유사</td></tr><tr><td>R-0033 / R-0063</td><td>95% 유사</td></tr><tr><td>R-0035 / R-0043</td><td>96% 유사</td></tr><tr><td>R-0038 / R-0059</td><td>95% 유사</td></tr><tr><td>R-0038 / R-0063</td><td>95% 유사</td></tr><tr><td>R-0043 / R-0280</td><td>95% 유사</td></tr><tr><td>R-0046 / R-0050</td><td>98% 유사</td></tr><tr><td>R-0049 / R-0294</td><td>95% 유사</td></tr><tr><td>R-0054 / R-0295</td><td>96% 유사</td></tr><tr><td>R-0064 / R-0066</td><td>99% 유사</td></tr><tr><td>R-0064 / R-0073</td><td>97% 유사</td></tr><tr><td>R-0064 / R-0096</td><td>95% 유사</td></tr><tr><td>R-0064 / R-0127</td><td>97% 유사</td></tr><tr><td>R-0064 / R-0139</td><td>94% 유사</td></tr><tr><td>R-0065 / R-0071</td><td>93% 유사</td></tr><tr><td>R-0066 / R-0069</td><td>94% 유사</td></tr><tr><td>R-0066 / R-0073</td><td>96% 유사</td></tr><tr><td>R-0066 / R-0096</td><td>94% 유사</td></tr><tr><td>R-0066 / R-0127</td><td>96% 유사</td></tr><tr><td>R-0066 / R-0139</td><td>95% 유사</td></tr><tr><td>R-0067 / R-0133</td><td>93% 유사</td></tr><tr><td>R-0067 / R-0298</td><td>96% 유사</td></tr><tr><td>R-0069 / R-0264</td><td>95% 유사</td></tr><tr><td>R-0069 / R-0286</td><td>94% 유사</td></tr><tr><td>R-0070 / R-0145</td><td>98% 유사</td></tr><tr><td>R-0073 / R-0127</td><td>95% 유사</td></tr><tr><td>R-0073 / R-0139</td><td>96% 유사</td></tr><tr><td>R-0074 / R-0128</td><td>93% 유사</td></tr><tr><td>R-0076 / R-0139</td><td>93% 유사</td></tr><tr><td>R-0076 / R-0144</td><td>95% 유사</td></tr><tr><td>R-0078 / R-0129</td><td>95% 유사</td></tr><tr><td>R-0079 / R-0146</td><td>95% 유사</td></tr><tr><td>R-0079 / R-0272</td><td>94% 유사</td></tr><tr><td>R-0083 / R-0084</td><td>96% 유사</td></tr><tr><td>R-0083 / R-0094</td><td>97% 유사</td></tr><tr><td>R-0084 / R-0094</td><td>94% 유사</td></tr><tr><td>R-0086 / R-0087</td><td>99% 유사</td></tr><tr><td>R-0086 / R-0272</td><td>94% 유사</td></tr><tr><td>R-0087 / R-0272</td><td>93% 유사</td></tr><tr><td>R-0088 / R-0296</td><td>96% 유사</td></tr><tr><td>R-0090 / R-0141</td><td>96% 유사</td></tr><tr><td>R-0090 / R-0148</td><td>97% 유사</td></tr><tr><td>R-0092 / R-0278</td><td>94% 유사</td></tr><tr><td>R-0096 / R-0138</td><td>94% 유사</td></tr><tr><td>R-0098 / R-0106</td><td>97% 유사</td></tr><tr><td>R-0103 / R-0104</td><td>99% 유사</td></tr><tr><td>R-0103 / R-0110</td><td>94% 유사</td></tr><tr><td>R-0103 / R-0115</td><td>95% 유사</td></tr><tr><td>R-0104 / R-0110</td><td>95% 유사</td></tr><tr><td>R-0104 / R-0115</td><td>96% 유사</td></tr><tr><td>R-0105 / R-0108</td><td>96% 유사</td></tr><tr><td>R-0105 / R-0122</td><td>96% 유사</td></tr><tr><td>R-0105 / R-0297</td><td>97% 유사</td></tr><tr><td>R-0108 / R-0122</td><td>94% 유사</td></tr><tr><td>R-0108 / R-0297</td><td>95% 유사</td></tr><tr><td>R-0112 / R-0113</td><td>95% 유사</td></tr><tr><td>R-0112 / R-0223</td><td>96% 유사</td></tr><tr><td>R-0113 / R-0223</td><td>98% 유사</td></tr><tr><td>R-0120 / R-0121</td><td>98% 유사</td></tr><tr><td>R-0122 / R-0297</td><td>95% 유사</td></tr><tr><td>R-0129 / R-0142</td><td>96% 유사</td></tr><tr><td>R-0133 / R-0264</td><td>94% 유사</td></tr><tr><td>R-0158 / R-0166</td><td>93% 유사</td></tr><tr><td>R-0158 / R-0170</td><td>98% 유사</td></tr><tr><td>R-0158 / R-0185</td><td>94% 유사</td></tr><tr><td>R-0159 / R-0160</td><td>94% 유사</td></tr><tr><td>R-0161 / R-0167</td><td>98% 유사</td></tr><tr><td>R-0161 / R-0179</td><td>97% 유사</td></tr><tr><td>R-0161 / R-0188</td><td>96% 유사</td></tr><tr><td>R-0161 / R-0300</td><td>99% 유사</td></tr><tr><td>R-0162 / R-0174</td><td>97% 유사</td></tr><tr><td>R-0162 / R-0181</td><td>94% 유사</td></tr><tr><td>R-0166 / R-0181</td><td>93% 유사</td></tr><tr><td>R-0167 / R-0179</td><td>96% 유사</td></tr><tr><td>R-0167 / R-0188</td><td>94% 유사</td></tr><tr><td>R-0167 / R-0300</td><td>98% 유사</td></tr><tr><td>R-0174 / R-0181</td><td>94% 유사</td></tr><tr><td>R-0175 / R-0299</td><td>99% 유사</td></tr><tr><td>R-0179 / R-0188</td><td>94% 유사</td></tr><tr><td>R-0179 / R-0300</td><td>97% 유사</td></tr><tr><td>R-0188 / R-0300</td><td>95% 유사</td></tr><tr><td>R-0215 / R-0240</td><td>95% 유사</td></tr><tr><td>R-0219 / R-0234</td><td>94% 유사</td></tr><tr><td>R-0221 / R-0232</td><td>93% 유사</td></tr><tr><td>R-0244 / R-0248</td><td>96% 유사</td></tr><tr><td>R-0256 / R-0260</td><td>93% 유사</td></tr><tr><td>R-0264 / R-0286</td><td>94% 유사</td></tr></table>
+
+<h2>📋 전수 점검표</h2>
+<div class="scroll">
+<table>
+<tr><th>#</th><th>QID</th><th>유형</th><th>난이도</th><th>문제</th><th>표시정답</th><th>SymPy</th><th>검증</th><th>이슈</th><th>판정</th></tr>
+<tr class="">
+<td>1</td>
+<td><b>R-0001</b></td>
+<td>극한 기본</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 2}(3x+1)$의 값은?</td>
+<td>$7$</td>
+<td>7.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>2</td>
+<td><b>R-0002</b></td>
+<td>극한 기본</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 1}(x^2+2x-1)$의 값을 구하시오.</td>
+<td>2</td>
+<td>2.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>3</td>
+<td><b>R-0003</b></td>
+<td>극한 기본</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 3}\dfrac{x^2-9}{x-3}$의 값은?</td>
+<td>$6$</td>
+<td>6.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>4</td>
+<td><b>R-0004</b></td>
+<td>극한 기본</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{|x|}{x}$에 대한 설명으로 옳은 것은?</td>
+<td>극한값이 존재하지 않는다</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0004/R-0026 (96%)</span> <span class="tag ">중복 의심: R-0004/R-0030 (93%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>5</td>
+<td><b>R-0005</b></td>
+<td>극한 기본</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 1^+}\dfrac{1}{x-1}$의 값은?</td>
+<td>$\infty$</td>
+<td>oo</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>6</td>
+<td><b>R-0006</b></td>
+<td>극한 기본</td>
+<td>lv1</td>
+<td style="max-width:400px">$f(x)=x^2-4x+3$일 때, $\lim_{x \to 2}f(x)$의 값을 구하시오.</td>
+<td>-1</td>
+<td>2*f</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>7</td>
+<td><b>R-0007</b></td>
+<td>극한 기본</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to -1}\dfrac{x^2+3x+2}{x+1}$의 값은?</td>
+<td>$1$</td>
+<td>1.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>8</td>
+<td><b>R-0008</b></td>
+<td>극한 기본</td>
+<td>lv2</td>
+<td style="max-width:400px">함수 $f(x)=\begin{cases} x+2 &amp; (x&lt;1) \\ 3x &amp; (x \geq 1) \end{cases}$에서 $\lim_{x \to 1}f(x)$의 값은?</td>
+<td>$3$</td>
+<td>f</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>9</td>
+<td><b>R-0009</b></td>
+<td>극한 기본</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{2x^2+3x}{x}$의 값을 구하시오.</td>
+<td>3</td>
+<td>3.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>10</td>
+<td><b>R-0010</b></td>
+<td>극한 기본</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 2}\dfrac{x^3-8}{x-2}$의 값은?</td>
+<td>$12$</td>
+<td>12.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>11</td>
+<td><b>R-0011</b></td>
+<td>극한 기본</td>
+<td>lv2</td>
+<td style="max-width:400px">함수 $f(x)=\begin{cases} 2x+1 &amp; (x&lt;2) \\ x^2-1 &amp; (x \geq 2) \end{cases}$에서 $\lim_{x \to 2^-}f(x)+\lim_{x \to 2^+}f(x)$의 값은</td>
+<td>$8$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>12</td>
+<td><b>R-0012</b></td>
+<td>극한 기본</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 4}\dfrac{\sqrt{x}-2}{x-4}$의 값은?</td>
+<td>$\dfrac{1}{4}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0012/R-0032 (93%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>13</td>
+<td><b>R-0013</b></td>
+<td>극한 기본</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 1}\dfrac{x^2-1}{x^2-3x+2}$의 값을 구하시오.</td>
+<td>-2</td>
+<td>-2.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>14</td>
+<td><b>R-0014</b></td>
+<td>극한 기본</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{(1+x)^2-1}{x}$의 값은?</td>
+<td>$2$</td>
+<td>2.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0014/R-0046 (98%)</span> <span class="tag ">중복 의심: R-0014/R-0050 (98%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>15</td>
+<td><b>R-0015</b></td>
+<td>극한 기본</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{h \to 0}\dfrac{(2+h)^2-4}{h}$의 값은?</td>
+<td>$4$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>16</td>
+<td><b>R-0016</b></td>
+<td>극한 기본</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 2}\dfrac{x^2-5x+6}{x^2-4}$의 값은?</td>
+<td>$-\dfrac{1}{4}$</td>
+<td>-0.25</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>17</td>
+<td><b>R-0017</b></td>
+<td>극한 기본</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to -2}\dfrac{x^3+8}{x+2}$의 값을 구하시오.</td>
+<td>12</td>
+<td>12.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>18</td>
+<td><b>R-0018</b></td>
+<td>극한 기본</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 1}\dfrac{x^3-1}{x-1}$의 값은?</td>
+<td>$3$</td>
+<td>3.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0018/R-0025 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>19</td>
+<td><b>R-0019</b></td>
+<td>극한 기본</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 3}\dfrac{x^2-9}{x^2-6x+9}$에 대한 설명으로 옳은 것은?</td>
+<td>극한값이 존재하지 않는다</td>
+<td>oo</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>20</td>
+<td><b>R-0020</b></td>
+<td>극한 기본</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}[x]$ ($[x]$는 가우스 함수)에 대한 설명으로 옳은 것은?</td>
+<td>극한값이 존재하지 않는다</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>21</td>
+<td><b>R-0021</b></td>
+<td>극한 기본</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 1}\dfrac{x^4-1}{x-1}$의 값을 구하시오.</td>
+<td>4</td>
+<td>4.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0021/R-0049 (95%)</span> <span class="tag ">중복 의심: R-0021/R-0294 (98%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>22</td>
+<td><b>R-0022</b></td>
+<td>극한 기본</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{(x+3)^2-9}{x}$의 값을 구하시오.</td>
+<td>6</td>
+<td>6.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0022/R-0052 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>23</td>
+<td><b>R-0023</b></td>
+<td>극한 기본</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 2}\dfrac{x^2-4}{x^2-3x+2}$의 값은?</td>
+<td>$4$</td>
+<td>4.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>24</td>
+<td><b>R-0024</b></td>
+<td>극한 기본</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{5x^3-3x^2+x}{x}$의 값을 구하시오.</td>
+<td>1</td>
+<td>1.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>25</td>
+<td><b>R-0025</b></td>
+<td>극한 기본</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to -1}\dfrac{x^3+1}{x+1}$의 값은?</td>
+<td>$3$</td>
+<td>3.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0018/R-0025 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>26</td>
+<td><b>R-0026</b></td>
+<td>극한 기본</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{1}{x}$에 대한 설명으로 옳은 것은?</td>
+<td>극한값이 존재하지 않는다</td>
+<td>oo</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0004/R-0026 (96%)</span> <span class="tag ">중복 의심: R-0026/R-0030 (96%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>27</td>
+<td><b>R-0027</b></td>
+<td>극한 기본</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 1}\dfrac{x^2+x-2}{x-1}$의 값은?</td>
+<td>$3$</td>
+<td>3.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>28</td>
+<td><b>R-0028</b></td>
+<td>극한 기본</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{h \to 0}\dfrac{(3+h)^3-27}{h}$의 값을 구하시오.</td>
+<td>27</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>29</td>
+<td><b>R-0029</b></td>
+<td>극한 기본</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{(2+x)^3-8}{x}$의 값은?</td>
+<td>$12$</td>
+<td>12.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0029/R-0046 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>30</td>
+<td><b>R-0030</b></td>
+<td>극한 기본</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{x}{|x|}$에 대한 설명으로 옳은 것은?</td>
+<td>극한값이 존재하지 않는다</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0004/R-0030 (93%)</span> <span class="tag ">중복 의심: R-0026/R-0030 (96%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>31</td>
+<td><b>R-0031</b></td>
+<td>극한값 계산</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 1}\dfrac{x^2-3x+2}{x^2-1}$의 값은?</td>
+<td>$-\dfrac{1}{2}$</td>
+<td>-0.5</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0031/R-0053 (93%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>32</td>
+<td><b>R-0032</b></td>
+<td>극한값 계산</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 9}\dfrac{\sqrt{x}-3}{x-9}$의 값은?</td>
+<td>$\dfrac{1}{6}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0012/R-0032 (93%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>33</td>
+<td><b>R-0033</b></td>
+<td>극한값 계산</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sqrt{x+4}-\sqrt{4-x}}{x}$의 값은?</td>
+<td>$\dfrac{1}{2}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0033/R-0038 (94%)</span> <span class="tag ">중복 의심: R-0033/R-0063 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>34</td>
+<td><b>R-0034</b></td>
+<td>극한값 계산</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 4}\dfrac{x-4}{\sqrt{x}-2}$의 값을 구하시오.</td>
+<td>4</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>35</td>
+<td><b>R-0035</b></td>
+<td>극한값 계산</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sqrt{1+2x}-1}{x}$의 값은?</td>
+<td>$1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0035/R-0043 (96%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>36</td>
+<td><b>R-0036</b></td>
+<td>극한값 계산</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 2}\dfrac{x^2-4}{\sqrt{x+2}-2}$의 값은?</td>
+<td>$16$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>37</td>
+<td><b>R-0037</b></td>
+<td>극한값 계산</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 3}\dfrac{x^2-9}{\sqrt{x+1}-2}$의 값을 구하시오.</td>
+<td>24</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>38</td>
+<td><b>R-0038</b></td>
+<td>극한값 계산</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sqrt{1+x}-\sqrt{1-x}}{x}$의 값은?</td>
+<td>$1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0033/R-0038 (94%)</span> <span class="tag ">중복 의심: R-0038/R-0059 (95%)</span> <span class="tag ">중복 의심: R-0038/R-0063 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>39</td>
+<td><b>R-0039</b></td>
+<td>극한값 계산</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{(1+3x)^2-(1-x)^2}{x}$의 값은?</td>
+<td>$8$</td>
+<td>8.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>40</td>
+<td><b>R-0040</b></td>
+<td>극한값 계산</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 1}\dfrac{x^3-3x+2}{(x-1)^2}$의 값은?</td>
+<td>$3$</td>
+<td>3.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>41</td>
+<td><b>R-0041</b></td>
+<td>극한값 계산</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to -1}\dfrac{x^3+3x^2+3x+1}{(x+1)^2}$의 값을 구하시오.</td>
+<td>0</td>
+<td>0.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>42</td>
+<td><b>R-0042</b></td>
+<td>극한값 계산</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sqrt{x^2+16}-4}{x^2}$의 값은?</td>
+<td>$\dfrac{1}{8}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>43</td>
+<td><b>R-0043</b></td>
+<td>극한값 계산</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sqrt[3]{1+x}-1}{x}$의 값은?</td>
+<td>$\dfrac{1}{3}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0035/R-0043 (96%)</span> <span class="tag ">중복 의심: R-0043/R-0280 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>44</td>
+<td><b>R-0044</b></td>
+<td>극한값 계산</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 2}\dfrac{x^3-8}{x^2-4}$의 값을 구하시오.</td>
+<td>3</td>
+<td>3.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>45</td>
+<td><b>R-0045</b></td>
+<td>극한값 계산</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 1}\dfrac{\sqrt{x+3}-\sqrt{5-x}}{x-1}$의 값은?</td>
+<td>$\dfrac{1}{2}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>46</td>
+<td><b>R-0046</b></td>
+<td>극한값 계산</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{(1+x)^3-1}{x}$의 값은?</td>
+<td>$3$</td>
+<td>3.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0014/R-0046 (98%)</span> <span class="tag ">중복 의심: R-0029/R-0046 (95%)</span> <span class="tag ">중복 의심: R-0046/R-0050 (98%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>47</td>
+<td><b>R-0047</b></td>
+<td>극한값 계산</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 1}\dfrac{\sqrt{2x-1}-1}{\sqrt{3x-2}-1}$의 값은?</td>
+<td>$\dfrac{2}{3}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>48</td>
+<td><b>R-0048</b></td>
+<td>극한값 계산</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{(2+x)^2-(2-x)^2}{x}$의 값을 구하시오.</td>
+<td>8</td>
+<td>8.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>49</td>
+<td><b>R-0049</b></td>
+<td>극한값 계산</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 1}\dfrac{x^{10}-1}{x-1}$의 값을 구하시오.</td>
+<td>10</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0021/R-0049 (95%)</span> <span class="tag ">중복 의심: R-0049/R-0294 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>50</td>
+<td><b>R-0050</b></td>
+<td>극한값 계산</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{(1+x)^4-1}{x}$의 값은?</td>
+<td>$4$</td>
+<td>4.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0014/R-0050 (98%)</span> <span class="tag ">중복 의심: R-0046/R-0050 (98%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>51</td>
+<td><b>R-0051</b></td>
+<td>극한값 계산</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 1}\dfrac{\sqrt{x}-1}{\sqrt[3]{x}-1}$의 값은?</td>
+<td>$\dfrac{3}{2}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>52</td>
+<td><b>R-0052</b></td>
+<td>극한값 계산</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{(3+x)^2-9}{2x}$의 값을 구하시오.</td>
+<td>3</td>
+<td>3.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0022/R-0052 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>53</td>
+<td><b>R-0053</b></td>
+<td>극한값 계산</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 1}\dfrac{x^2-2x+1}{x^3-1}$의 값은?</td>
+<td>$0$</td>
+<td>0.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0031/R-0053 (93%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>54</td>
+<td><b>R-0054</b></td>
+<td>극한값 계산</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sqrt{1+4x}-1}{\sqrt{1+6x}-1}$의 값은?</td>
+<td>$\dfrac{2}{3}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0054/R-0295 (96%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>55</td>
+<td><b>R-0055</b></td>
+<td>극한값 계산</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{(1+2x)^3-1}{x}$의 값을 구하시오.</td>
+<td>6</td>
+<td>6.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>56</td>
+<td><b>R-0056</b></td>
+<td>극한값 계산</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sqrt{x+9}-3}{\sqrt{x+4}-2}$의 값은?</td>
+<td>$\dfrac{2}{3}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>57</td>
+<td><b>R-0057</b></td>
+<td>극한값 계산</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 8}\dfrac{\sqrt[3]{x}-2}{x-8}$의 값에 $12$를 곱한 값을 구하시오.</td>
+<td>1</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>58</td>
+<td><b>R-0058</b></td>
+<td>극한값 계산</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{(1+x)(1+2x)(1+3x)-1}{x}$의 값은?</td>
+<td>$6$</td>
+<td>6.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>59</td>
+<td><b>R-0059</b></td>
+<td>극한값 계산</td>
+<td>lv4</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sqrt{1+x}+\sqrt{1-x}-2}{x^2}$의 값은?</td>
+<td>$-\dfrac{1}{4}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0038/R-0059 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>60</td>
+<td><b>R-0061</b></td>
+<td>극한값 계산</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 1}\dfrac{x^2-1}{\sqrt{2x+7}-3}$의 값은?</td>
+<td>$6$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>61</td>
+<td><b>R-0062</b></td>
+<td>극한값 계산</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sqrt{x^2+9}-3}{x^2}$의 값에 $6$을 곱한 값을 구하시오.</td>
+<td>1</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>62</td>
+<td><b>R-0063</b></td>
+<td>극한값 계산</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sqrt{4+x}-\sqrt{4-x}}{2x}$의 값은?</td>
+<td>$\dfrac{1}{4}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0033/R-0063 (95%)</span> <span class="tag ">중복 의심: R-0038/R-0063 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>63</td>
+<td><b>R-0064</b></td>
+<td>부정형</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin x}{x}$의 값은?</td>
+<td>$1$</td>
+<td>1.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0064/R-0066 (99%)</span> <span class="tag ">중복 의심: R-0064/R-0073 (97%)</span> <span class="tag ">중복 의심: R-0064/R-0096 (95%)</span> <span class="tag ">중복 의심: R-0064/R-0127 (97%)</span> <span class="tag ">중복 의심: R-0064/R-0139 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>64</td>
+<td><b>R-0065</b></td>
+<td>부정형</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\tan x}{x}$의 값을 구하시오.</td>
+<td>1</td>
+<td>1.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0065/R-0071 (93%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>65</td>
+<td><b>R-0066</b></td>
+<td>부정형</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin 3x}{x}$의 값은?</td>
+<td>$3$</td>
+<td>3.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0064/R-0066 (99%)</span> <span class="tag ">중복 의심: R-0066/R-0069 (94%)</span> <span class="tag ">중복 의심: R-0066/R-0073 (96%)</span> <span class="tag ">중복 의심: R-0066/R-0096 (94%)</span> <span class="tag ">중복 의심: R-0066/R-0127 (96%)</span> <span class="tag ">중복 의심: R-0066/R-0139 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>66</td>
+<td><b>R-0067</b></td>
+<td>부정형</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin 2x}{\sin 5x}$의 값은?</td>
+<td>$\dfrac{2}{5}$</td>
+<td>0.4</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0067/R-0133 (93%)</span> <span class="tag ">중복 의심: R-0067/R-0298 (96%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>67</td>
+<td><b>R-0068</b></td>
+<td>부정형</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin 4x}{\sin 2x}$의 값을 구하시오.</td>
+<td>2</td>
+<td>2.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>68</td>
+<td><b>R-0069</b></td>
+<td>부정형</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\tan 3x}{2x}$의 값은?</td>
+<td>$\dfrac{3}{2}$</td>
+<td>1.5</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0066/R-0069 (94%)</span> <span class="tag ">중복 의심: R-0069/R-0264 (95%)</span> <span class="tag ">중복 의심: R-0069/R-0286 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>69</td>
+<td><b>R-0070</b></td>
+<td>부정형</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{1-\cos x}{x^2}$의 값은?</td>
+<td>$\dfrac{1}{2}$</td>
+<td>0.5</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0070/R-0145 (98%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>70</td>
+<td><b>R-0071</b></td>
+<td>부정형</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{x}{\tan x}$의 값을 구하시오.</td>
+<td>1</td>
+<td>1.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0065/R-0071 (93%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>71</td>
+<td><b>R-0072</b></td>
+<td>부정형</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin x \cdot \tan x}{x^2}$의 값은?</td>
+<td>$1$</td>
+<td>1.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>72</td>
+<td><b>R-0073</b></td>
+<td>부정형</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin^2 x}{x}$의 값은?</td>
+<td>$0$</td>
+<td>0.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0064/R-0073 (97%)</span> <span class="tag ">중복 의심: R-0066/R-0073 (96%)</span> <span class="tag ">중복 의심: R-0073/R-0127 (95%)</span> <span class="tag ">중복 의심: R-0073/R-0139 (96%)</span> </td>
+<td>주의</td>
+</tr><tr class="critical">
+<td>73</td>
+<td><b>R-0074</b></td>
+<td>부정형</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin 5x}{\sin 3x}$의 값에 $3$을 곱한 값을 구하시오.</td>
+<td>5</td>
+<td>1.6666666666666667</td>
+<td>mismatch</td>
+<td><span class="tag critical">정답 불일치: SymPy=1.6666666666666667, 표시정답=5.0</span> <span class="tag ">중복 의심: R-0074/R-0128 (93%)</span> </td>
+<td>심각</td>
+</tr><tr class="">
+<td>74</td>
+<td><b>R-0075</b></td>
+<td>부정형</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\cos x - 1}{x}$의 값은?</td>
+<td>$0$</td>
+<td>0.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>75</td>
+<td><b>R-0076</b></td>
+<td>부정형</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin(x^2)}{x^2}$의 값은?</td>
+<td>$1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0076/R-0139 (93%)</span> <span class="tag ">중복 의심: R-0076/R-0144 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="critical">
+<td>76</td>
+<td><b>R-0077</b></td>
+<td>부정형</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\tan 2x}{\tan 3x}$의 값에 $3$을 곱한 값을 구하시오.</td>
+<td>2</td>
+<td>0.6666666666666666</td>
+<td>mismatch</td>
+<td><span class="tag critical">정답 불일치: SymPy=0.6666666666666666, 표시정답=2.0</span> </td>
+<td>심각</td>
+</tr><tr class="warn">
+<td>77</td>
+<td><b>R-0078</b></td>
+<td>부정형</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{1-\cos 2x}{x\sin x}$의 값은?</td>
+<td>$2$</td>
+<td>2/(i*n*s)</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0078/R-0129 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>78</td>
+<td><b>R-0079</b></td>
+<td>부정형</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin(\sin x)}{x}$의 값은?</td>
+<td>$1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0079/R-0146 (95%)</span> <span class="tag ">중복 의심: R-0079/R-0272 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>79</td>
+<td><b>R-0080</b></td>
+<td>부정형</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin 3x+\sin 5x}{x}$의 값을 구하시오.</td>
+<td>8</td>
+<td>8.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>80</td>
+<td><b>R-0081</b></td>
+<td>부정형</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\tan x-\sin x}{x^3}$의 값은?</td>
+<td>$\dfrac{1}{2}$</td>
+<td>0.5</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="critical">
+<td>81</td>
+<td><b>R-0082</b></td>
+<td>부정형</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{x+\sin x}{2x}$의 값에 $4$를 곱한 값을 구하시오.</td>
+<td>4</td>
+<td>1.0</td>
+<td>mismatch</td>
+<td><span class="tag critical">정답 불일치: SymPy=1.0, 표시정답=4.0</span> </td>
+<td>심각</td>
+</tr><tr class="warn">
+<td>82</td>
+<td><b>R-0083</b></td>
+<td>부정형</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{e^x-1}{x}$의 값은?</td>
+<td>$1$</td>
+<td>1.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0083/R-0084 (96%)</span> <span class="tag ">중복 의심: R-0083/R-0094 (97%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>83</td>
+<td><b>R-0084</b></td>
+<td>부정형</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{e^{3x}-1}{x}$의 값은?</td>
+<td>$3$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0083/R-0084 (96%)</span> <span class="tag ">중복 의심: R-0084/R-0094 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>84</td>
+<td><b>R-0085</b></td>
+<td>부정형</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{e^{2x}-1}{\sin 3x}$의 값에 $3$을 곱한 값을 구하시오.</td>
+<td>2</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>85</td>
+<td><b>R-0086</b></td>
+<td>부정형</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\ln(1+x)}{x}$의 값은?</td>
+<td>$1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0086/R-0087 (99%)</span> <span class="tag ">중복 의심: R-0086/R-0272 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>86</td>
+<td><b>R-0087</b></td>
+<td>부정형</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\ln(1+3x)}{x}$의 값은?</td>
+<td>$3$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0086/R-0087 (99%)</span> <span class="tag ">중복 의심: R-0087/R-0272 (93%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>87</td>
+<td><b>R-0088</b></td>
+<td>부정형</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{e^x-1}{\sin x}$의 값을 구하시오.</td>
+<td>1</td>
+<td>1.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0088/R-0296 (96%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>88</td>
+<td><b>R-0089</b></td>
+<td>부정형</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{e^{2x}-e^{-2x}}{x}$의 값은?</td>
+<td>$4$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>89</td>
+<td><b>R-0090</b></td>
+<td>부정형</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin^2 x}{1-\cos x}$의 값은?</td>
+<td>$2$</td>
+<td>2.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0090/R-0141 (96%)</span> <span class="tag ">중복 의심: R-0090/R-0148 (97%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>90</td>
+<td><b>R-0091</b></td>
+<td>부정형</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{e^{5x}-e^{3x}}{x}$의 값을 구하시오.</td>
+<td>2</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>91</td>
+<td><b>R-0092</b></td>
+<td>부정형</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\left(\dfrac{\sin 3x}{x}\right)^2$의 값은?</td>
+<td>$9$</td>
+<td>9.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0092/R-0278 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>92</td>
+<td><b>R-0093</b></td>
+<td>부정형</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{e^{\sin x}-1}{x}$의 값은?</td>
+<td>$1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>93</td>
+<td><b>R-0094</b></td>
+<td>부정형</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{2^x-1}{x}$의 값은?</td>
+<td>$\ln 2$</td>
+<td>0.6931471805599453</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0083/R-0094 (97%)</span> <span class="tag ">중복 의심: R-0084/R-0094 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>94</td>
+<td><b>R-0095</b></td>
+<td>부정형</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\ln(1+2x)}{\sin 4x}$의 값에 $2$를 곱한 값을 구하시오.</td>
+<td>1</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>95</td>
+<td><b>R-0096</b></td>
+<td>부정형</td>
+<td>lv4</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin x-x}{x^3}$의 값은?</td>
+<td>$-\dfrac{1}{6}$</td>
+<td>-0.16666666666666666</td>
+<td>skip</td>
+<td><span class="tag ">로피탈/테일러 — 교육과정 범위 초과 가능</span> <span class="tag ">중복 의심: R-0064/R-0096 (95%)</span> <span class="tag ">중복 의심: R-0066/R-0096 (94%)</span> <span class="tag ">중복 의심: R-0096/R-0138 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>96</td>
+<td><b>R-0097</b></td>
+<td>부정형</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{1-\cos x}{x^2}\cdot\dfrac{x}{\sin x}$의 값은?</td>
+<td>$\dfrac{1}{2}$</td>
+<td>0.5</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>97</td>
+<td><b>R-0098</b></td>
+<td>무한대 극한</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to \infty}\dfrac{3x+1}{x+2}$의 값은?</td>
+<td>$3$</td>
+<td>3.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0098/R-0106 (97%)</span> </td>
+<td>주의</td>
+</tr><tr class="critical">
+<td>98</td>
+<td><b>R-0099</b></td>
+<td>무한대 극한</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to \infty}\dfrac{5x^2+3x}{2x^2-1}$의 값에 $2$를 곱한 값을 구하시오.</td>
+<td>5</td>
+<td>2.5</td>
+<td>mismatch</td>
+<td><span class="tag critical">정답 불일치: SymPy=2.5, 표시정답=5.0</span> </td>
+<td>심각</td>
+</tr><tr class="">
+<td>99</td>
+<td><b>R-0100</b></td>
+<td>무한대 극한</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to \infty}\dfrac{x^2+1}{x^3+1}$의 값은?</td>
+<td>$0$</td>
+<td>0.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>100</td>
+<td><b>R-0101</b></td>
+<td>무한대 극한</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to \infty}\dfrac{2x^3-x+1}{3x^2+5}$에 대한 설명으로 옳은 것은?</td>
+<td>$\infty$</td>
+<td>oo</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>101</td>
+<td><b>R-0102</b></td>
+<td>무한대 극한</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to \infty}\dfrac{4x^2-3x+2}{2x^2+x-1}$의 값을 구하시오.</td>
+<td>2</td>
+<td>2.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>102</td>
+<td><b>R-0103</b></td>
+<td>무한대 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to \infty}(\sqrt{x^2+3x}-x)$의 값은?</td>
+<td>$\dfrac{3}{2}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0103/R-0104 (99%)</span> <span class="tag ">중복 의심: R-0103/R-0110 (94%)</span> <span class="tag ">중복 의심: R-0103/R-0115 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>103</td>
+<td><b>R-0104</b></td>
+<td>무한대 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to \infty}(\sqrt{x^2+x}-x)$의 값은?</td>
+<td>$\dfrac{1}{2}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0103/R-0104 (99%)</span> <span class="tag ">중복 의심: R-0104/R-0110 (95%)</span> <span class="tag ">중복 의심: R-0104/R-0115 (96%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>104</td>
+<td><b>R-0105</b></td>
+<td>무한대 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to \infty}(\sqrt{x^2+4x}-x)$의 값을 구하시오.</td>
+<td>2</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0105/R-0108 (96%)</span> <span class="tag ">중복 의심: R-0105/R-0122 (96%)</span> <span class="tag ">중복 의심: R-0105/R-0297 (97%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>105</td>
+<td><b>R-0106</b></td>
+<td>무한대 극한</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to -\infty}\dfrac{3x+1}{x-2}$의 값은?</td>
+<td>$3$</td>
+<td>3.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0098/R-0106 (97%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>106</td>
+<td><b>R-0107</b></td>
+<td>무한대 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to \infty}\dfrac{\sqrt{4x^2+1}}{x+1}$의 값은?</td>
+<td>$2$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>107</td>
+<td><b>R-0108</b></td>
+<td>무한대 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to \infty}(\sqrt{x^2+6x+1}-x)$의 값을 구하시오.</td>
+<td>3</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0105/R-0108 (96%)</span> <span class="tag ">중복 의심: R-0108/R-0122 (94%)</span> <span class="tag ">중복 의심: R-0108/R-0297 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>108</td>
+<td><b>R-0109</b></td>
+<td>무한대 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to \infty}\dfrac{\sqrt{9x^2+1}-\sqrt{4x^2+1}}{x}$의 값은?</td>
+<td>$1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>109</td>
+<td><b>R-0110</b></td>
+<td>무한대 극한</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to -\infty}(\sqrt{x^2+2x}+x)$의 값은?</td>
+<td>$-1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0103/R-0110 (94%)</span> <span class="tag ">중복 의심: R-0104/R-0110 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>110</td>
+<td><b>R-0111</b></td>
+<td>무한대 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to \infty}\dfrac{(2x+1)(3x-1)}{6x^2+5}$의 값을 구하시오.</td>
+<td>1</td>
+<td>1.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>111</td>
+<td><b>R-0112</b></td>
+<td>무한대 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to \infty}(\sqrt{x^2+ax}-x)=3$일 때, $a$의 값은?</td>
+<td>$6$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0112/R-0113 (95%)</span> <span class="tag ">중복 의심: R-0112/R-0223 (96%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>112</td>
+<td><b>R-0113</b></td>
+<td>무한대 극한</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to \infty}(\sqrt{4x^2+ax+1}-2x)=1$일 때, $a$의 값은?</td>
+<td>$4$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0112/R-0113 (95%)</span> <span class="tag ">중복 의심: R-0113/R-0223 (98%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>113</td>
+<td><b>R-0114</b></td>
+<td>무한대 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to \infty}\dfrac{x^2+2x}{x+1}-x$의 값을 구하시오.</td>
+<td>1</td>
+<td>1.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>114</td>
+<td><b>R-0115</b></td>
+<td>무한대 극한</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to \infty}x(\sqrt{x^2+1}-x)$의 값은?</td>
+<td>$\dfrac{1}{2}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0103/R-0115 (95%)</span> <span class="tag ">중복 의심: R-0104/R-0115 (96%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>115</td>
+<td><b>R-0116</b></td>
+<td>무한대 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to \infty}\dfrac{3^x+2^x}{3^x-2^x}$의 값을 구하시오.</td>
+<td>1</td>
+<td>1.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>116</td>
+<td><b>R-0117</b></td>
+<td>무한대 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to \infty}\dfrac{2^{x+1}+3^{x+1}}{2^x+3^x}$의 값은?</td>
+<td>$3$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>117</td>
+<td><b>R-0118</b></td>
+<td>무한대 극한</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{n \to \infty}\dfrac{1+2+\cdots+n}{n^2}$의 값은?</td>
+<td>$\dfrac{1}{2}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>118</td>
+<td><b>R-0119</b></td>
+<td>무한대 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{n \to \infty}\dfrac{1^2+2^2+\cdots+n^2}{n^3}$의 값에 $6$을 곱한 값을 구하시오.</td>
+<td>2</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>119</td>
+<td><b>R-0120</b></td>
+<td>무한대 극한</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to \infty}\left(1+\dfrac{1}{x}\right)^x$의 값은?</td>
+<td>$e$</td>
+<td>2.718281828459045</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0120/R-0121 (98%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>120</td>
+<td><b>R-0121</b></td>
+<td>무한대 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to \infty}\left(1+\dfrac{3}{x}\right)^x$의 값은?</td>
+<td>$e^3$</td>
+<td>20.085536923187668</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0120/R-0121 (98%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>121</td>
+<td><b>R-0122</b></td>
+<td>무한대 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to \infty}(\sqrt{4x^2+8x}-2x)$의 값을 구하시오.</td>
+<td>2</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0105/R-0122 (96%)</span> <span class="tag ">중복 의심: R-0108/R-0122 (94%)</span> <span class="tag ">중복 의심: R-0122/R-0297 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>122</td>
+<td><b>R-0123</b></td>
+<td>무한대 극한</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to \infty}(\sqrt{x^2+2x+3}-\sqrt{x^2-2x+3})$의 값은?</td>
+<td>$2$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>123</td>
+<td><b>R-0124</b></td>
+<td>무한대 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to \infty}\dfrac{(x+1)^3-(x-1)^3}{x^2}$의 값을 구하시오.</td>
+<td>6</td>
+<td>6.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>124</td>
+<td><b>R-0126</b></td>
+<td>무한대 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to \infty}\dfrac{\sqrt{x+1}-\sqrt{x}}{\sqrt{x}}$의 값은?</td>
+<td>$0$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>125</td>
+<td><b>R-0127</b></td>
+<td>삼각함수 극한</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin 5x}{3x}$의 값은?</td>
+<td>$\dfrac{5}{3}$</td>
+<td>1.6666666666666667</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0064/R-0127 (97%)</span> <span class="tag ">중복 의심: R-0066/R-0127 (96%)</span> <span class="tag ">중복 의심: R-0073/R-0127 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="critical">
+<td>126</td>
+<td><b>R-0128</b></td>
+<td>삼각함수 극한</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin 7x}{\sin 2x}$의 값에 $2$를 곱한 값을 구하시오.</td>
+<td>7</td>
+<td>3.5</td>
+<td>mismatch</td>
+<td><span class="tag critical">정답 불일치: SymPy=3.5, 표시정답=7.0</span> <span class="tag ">중복 의심: R-0074/R-0128 (93%)</span> </td>
+<td>심각</td>
+</tr><tr class="critical">
+<td>127</td>
+<td><b>R-0129</b></td>
+<td>삼각함수 극한</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{x\cos x}{\sin x}$의 값은?</td>
+<td>$1$</td>
+<td>0.0</td>
+<td>mismatch</td>
+<td><span class="tag critical">정답 불일치: SymPy=0.0, 표시정답=1.0</span> <span class="tag ">중복 의심: R-0078/R-0129 (95%)</span> <span class="tag ">중복 의심: R-0129/R-0142 (96%)</span> </td>
+<td>심각</td>
+</tr><tr class="">
+<td>128</td>
+<td><b>R-0130</b></td>
+<td>삼각함수 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to \pi}\dfrac{\sin x}{x-\pi}$의 값은?</td>
+<td>$-1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>129</td>
+<td><b>R-0131</b></td>
+<td>삼각함수 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{1-\cos 2x}{x^2}$의 값을 구하시오.</td>
+<td>2</td>
+<td>2.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>130</td>
+<td><b>R-0132</b></td>
+<td>삼각함수 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin(x^2)}{x\sin x}$의 값은?</td>
+<td>$1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>131</td>
+<td><b>R-0133</b></td>
+<td>삼각함수 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\tan 2x}{\sin 3x}$의 값은?</td>
+<td>$\dfrac{2}{3}$</td>
+<td>0.6666666666666666</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0067/R-0133 (93%)</span> <span class="tag ">중복 의심: R-0133/R-0264 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="critical">
+<td>132</td>
+<td><b>R-0134</b></td>
+<td>삼각함수 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin 3x\cos x}{2x}$의 값에 $2$를 곱한 값을 구하시오.</td>
+<td>3</td>
+<td>0.0</td>
+<td>mismatch</td>
+<td><span class="tag critical">정답 불일치: SymPy=0.0, 표시정답=3.0</span> </td>
+<td>심각</td>
+</tr><tr class="">
+<td>133</td>
+<td><b>R-0135</b></td>
+<td>삼각함수 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{x^2}{1-\cos x}$의 값은?</td>
+<td>$2$</td>
+<td>2.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>134</td>
+<td><b>R-0136</b></td>
+<td>삼각함수 극한</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to \frac{\pi}{2}}\dfrac{\cos x}{x-\frac{\pi}{2}}$의 값은?</td>
+<td>$-1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>135</td>
+<td><b>R-0137</b></td>
+<td>삼각함수 극한</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{1-\cos 3x}{x\sin x}$의 값에 $2$를 곱한 값을 구하시오.</td>
+<td>9</td>
+<td>9/(2*i*n*s)</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>136</td>
+<td><b>R-0138</b></td>
+<td>삼각함수 극한</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin x-\tan x}{x^3}$의 값은?</td>
+<td>$-\dfrac{1}{2}$</td>
+<td>-0.5</td>
+<td>skip</td>
+<td><span class="tag ">로피탈/테일러 — 교육과정 범위 초과 가능</span> <span class="tag ">중복 의심: R-0096/R-0138 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>137</td>
+<td><b>R-0139</b></td>
+<td>삼각함수 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin^2 3x}{x^2}$의 값은?</td>
+<td>$9$</td>
+<td>9.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0064/R-0139 (94%)</span> <span class="tag ">중복 의심: R-0066/R-0139 (95%)</span> <span class="tag ">중복 의심: R-0073/R-0139 (96%)</span> <span class="tag ">중복 의심: R-0076/R-0139 (93%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>138</td>
+<td><b>R-0140</b></td>
+<td>삼각함수 극한</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\cos 2x-\cos 4x}{x^2}$의 값을 구하시오.</td>
+<td>6</td>
+<td>6.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>139</td>
+<td><b>R-0141</b></td>
+<td>삼각함수 극한</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\tan^2 x}{1-\cos x}$의 값은?</td>
+<td>$2$</td>
+<td>2.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0090/R-0141 (96%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>140</td>
+<td><b>R-0142</b></td>
+<td>삼각함수 극한</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{x(1+\cos x)}{\sin x}$의 값은?</td>
+<td>$2$</td>
+<td>2.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0129/R-0142 (96%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>141</td>
+<td><b>R-0143</b></td>
+<td>삼각함수 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin(\pi x)}{x}$의 값에 $\dfrac{1}{\pi}$를 곱한 값을 구하시오.</td>
+<td>1</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>142</td>
+<td><b>R-0144</b></td>
+<td>삼각함수 극한</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin(x^3)}{x^3}$의 값은?</td>
+<td>$1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0076/R-0144 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>143</td>
+<td><b>R-0145</b></td>
+<td>삼각함수 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{1-\cos x}{x}$의 값은?</td>
+<td>$0$</td>
+<td>0.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0070/R-0145 (98%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>144</td>
+<td><b>R-0146</b></td>
+<td>삼각함수 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin(\sin x)}{\sin x}$의 값은?</td>
+<td>$1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0079/R-0146 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>145</td>
+<td><b>R-0147</b></td>
+<td>삼각함수 극한</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\cos x-\cos 3x}{x^2}$의 값은?</td>
+<td>$4$</td>
+<td>4.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>146</td>
+<td><b>R-0148</b></td>
+<td>삼각함수 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{x\sin x}{1-\cos x}$의 값은?</td>
+<td>$2$</td>
+<td>2*i*n*s</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0090/R-0148 (97%)</span> </td>
+<td>주의</td>
+</tr><tr class="critical">
+<td>147</td>
+<td><b>R-0149</b></td>
+<td>삼각함수 극한</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{2\sin x+\sin 2x}{\sin 3x}$의 값에 $3$을 곱한 값을 구하시오.</td>
+<td>4</td>
+<td>1.3333333333333333</td>
+<td>mismatch</td>
+<td><span class="tag critical">정답 불일치: SymPy=1.3333333333333333, 표시정답=4.0</span> </td>
+<td>심각</td>
+</tr><tr class="">
+<td>148</td>
+<td><b>R-0150</b></td>
+<td>삼각함수 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin 2x+\sin 4x}{\sin x+\sin 3x}$의 값은?</td>
+<td>$\dfrac{3}{2}$</td>
+<td>1.5</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>149</td>
+<td><b>R-0151</b></td>
+<td>삼각함수 극한</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}x\cot x$의 값은?</td>
+<td>$1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>150</td>
+<td><b>R-0152</b></td>
+<td>삼각함수 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin^3 x}{x^2\tan x}$의 값은?</td>
+<td>$1$</td>
+<td>1.0</td>
+<td>match</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="critical">
+<td>151</td>
+<td><b>R-0153</b></td>
+<td>삼각함수 극한</td>
+<td>lv4</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\tan 4x-\sin 4x}{x^3}$의 값에 $\dfrac{1}{32}$를 곱한 값을 구하시오.</td>
+<td>1</td>
+<td>32.0</td>
+<td>mismatch</td>
+<td><span class="tag critical">정답 불일치: SymPy=32.0, 표시정답=1.0</span> </td>
+<td>심각</td>
+</tr><tr class="critical">
+<td>152</td>
+<td><b>R-0154</b></td>
+<td>삼각함수 극한</td>
+<td>lv4</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{3x-\sin 3x}{x^3}$의 값에 $\dfrac{2}{9}$를 곱한 값을 구하시오.</td>
+<td>1</td>
+<td>4.5</td>
+<td>mismatch</td>
+<td><span class="tag critical">정답 불일치: SymPy=4.5, 표시정답=1.0</span> <span class="tag ">로피탈/테일러 — 교육과정 범위 초과 가능</span> </td>
+<td>심각</td>
+</tr><tr class="">
+<td>153</td>
+<td><b>R-0155</b></td>
+<td>삼각함수 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin ax}{\sin bx}$ ($b \neq 0$)의 값은?</td>
+<td>$\dfrac{a}{b}$</td>
+<td>a/b</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>154</td>
+<td><b>R-0156</b></td>
+<td>함수의 연속</td>
+<td>lv1</td>
+<td style="max-width:400px">함수 $f(x)=\dfrac{x^2-1}{x-1}$이 $x=1$에서 연속이 되려면 $f(1)$의 값은?</td>
+<td>$2$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>155</td>
+<td><b>R-0157</b></td>
+<td>함수의 연속</td>
+<td>lv1</td>
+<td style="max-width:400px">$f(x)=\begin{cases} x+1 &amp; (x \neq 2) \\ k &amp; (x=2) \end{cases}$이 연속일 때, $k$의 값은?</td>
+<td>$3$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>156</td>
+<td><b>R-0158</b></td>
+<td>함수의 연속</td>
+<td>lv1</td>
+<td style="max-width:400px">$f(x)=\begin{cases} \dfrac{x^2-4}{x-2} &amp; (x \neq 2) \\ a &amp; (x=2) \end{cases}$이 연속일 때, $a$의 값을 구하시오.</td>
+<td>4</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0158/R-0166 (93%)</span> <span class="tag ">중복 의심: R-0158/R-0170 (98%)</span> <span class="tag ">중복 의심: R-0158/R-0185 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>157</td>
+<td><b>R-0159</b></td>
+<td>함수의 연속</td>
+<td>lv1</td>
+<td style="max-width:400px">$f(x)=\begin{cases} 2x+a &amp; (x&lt;1) \\ x^2+1 &amp; (x \geq 1) \end{cases}$이 연속일 때, $a$의 값은?</td>
+<td>$0$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0159/R-0160 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>158</td>
+<td><b>R-0160</b></td>
+<td>함수의 연속</td>
+<td>lv1</td>
+<td style="max-width:400px">$f(x)=\begin{cases} ax+3 &amp; (x&lt;2) \\ x^2-1 &amp; (x \geq 2) \end{cases}$이 연속일 때, $a$의 값은?</td>
+<td>$0$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0159/R-0160 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>159</td>
+<td><b>R-0161</b></td>
+<td>함수의 연속</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=\begin{cases} \dfrac{\sin 2x}{x} &amp; (x \neq 0) \\ a &amp; (x=0) \end{cases}$이 연속일 때, $a$의 값을 구하시오.</td>
+<td>2</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0161/R-0167 (98%)</span> <span class="tag ">중복 의심: R-0161/R-0179 (97%)</span> <span class="tag ">중복 의심: R-0161/R-0188 (96%)</span> <span class="tag ">중복 의심: R-0161/R-0300 (99%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>160</td>
+<td><b>R-0162</b></td>
+<td>함수의 연속</td>
+<td>lv1</td>
+<td style="max-width:400px">$f(x)=\begin{cases} \dfrac{x^2-9}{x-3} &amp; (x \neq 3) \\ k &amp; (x=3) \end{cases}$이 연속일 때, $k$의 값은?</td>
+<td>$6$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0162/R-0174 (97%)</span> <span class="tag ">중복 의심: R-0162/R-0181 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>161</td>
+<td><b>R-0163</b></td>
+<td>함수의 연속</td>
+<td>lv1</td>
+<td style="max-width:400px">$f(x)=\dfrac{x^2-x}{x}$은 $x=0$에서 연속인가?</td>
+<td>불연속 (정의 안됨)</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>162</td>
+<td><b>R-0164</b></td>
+<td>함수의 연속</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=\begin{cases} x^2+ax+b &amp; (x&lt;1) \\ 3 &amp; (x=1) \\ 2x+1 &amp; (x&gt;1) \end{cases}$이 연속일 때, $a+b$의 값을 구하시오.</td>
+<td>2</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>163</td>
+<td><b>R-0165</b></td>
+<td>함수의 연속</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=[x]$ (가우스 함수)의 불연속점의 집합은?</td>
+<td>모든 정수</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>164</td>
+<td><b>R-0166</b></td>
+<td>함수의 연속</td>
+<td>lv1</td>
+<td style="max-width:400px">$f(x)=\begin{cases} \dfrac{x^2+x-6}{x-2} &amp; (x \neq 2) \\ a &amp; (x=2) \end{cases}$이 연속일 때, $a$의 값은?</td>
+<td>$5$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0158/R-0166 (93%)</span> <span class="tag ">중복 의심: R-0166/R-0181 (93%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>165</td>
+<td><b>R-0167</b></td>
+<td>함수의 연속</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=\begin{cases} \dfrac{\sin ax}{x} &amp; (x \neq 0) \\ 3 &amp; (x=0) \end{cases}$이 연속일 때, $a$의 값을 구하시오.</td>
+<td>3</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0161/R-0167 (98%)</span> <span class="tag ">중복 의심: R-0167/R-0179 (96%)</span> <span class="tag ">중복 의심: R-0167/R-0188 (94%)</span> <span class="tag ">중복 의심: R-0167/R-0300 (98%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>166</td>
+<td><b>R-0169</b></td>
+<td>함수의 연속</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=\begin{cases} ax+b &amp; (x&lt;0) \\ 1 &amp; (x=0) \\ x^2+1 &amp; (x&gt;0) \end{cases}$이 연속이면 $b$의 값은?</td>
+<td>$1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>167</td>
+<td><b>R-0170</b></td>
+<td>함수의 연속</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=\begin{cases} \dfrac{x^3-8}{x-2} &amp; (x \neq 2) \\ a &amp; (x=2) \end{cases}$이 연속일 때, $a$의 값을 구하시오.</td>
+<td>12</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0158/R-0170 (98%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>168</td>
+<td><b>R-0171</b></td>
+<td>함수의 연속</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=\begin{cases} ax^2+1 &amp; (x&lt;1) \\ 2x+b &amp; (x \geq 1) \end{cases}$이 연속이고 $a=2$일 때, $b$의 값은?</td>
+<td>$1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>169</td>
+<td><b>R-0172</b></td>
+<td>함수의 연속</td>
+<td>lv1</td>
+<td style="max-width:400px">함수 연속의 세 조건이 아닌 것은?</td>
+<td>$f&#x27;(a)$ 존재</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>170</td>
+<td><b>R-0173</b></td>
+<td>함수의 연속</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=\begin{cases} x+a &amp; (x&lt;2) \\ x^2-x+b &amp; (x \geq 2) \end{cases}$이 연속이고 $a=1$일 때, $b$의 값을 구하시오.</td>
+<td>1</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>171</td>
+<td><b>R-0174</b></td>
+<td>함수의 연속</td>
+<td>lv1</td>
+<td style="max-width:400px">$f(x)=\begin{cases} \dfrac{x^2-4x+3}{x-3} &amp; (x \neq 3) \\ k &amp; (x=3) \end{cases}$이 연속일 때, $k$의 값은?</td>
+<td>$2$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0162/R-0174 (97%)</span> <span class="tag ">중복 의심: R-0174/R-0181 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>172</td>
+<td><b>R-0175</b></td>
+<td>함수의 연속</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=\begin{cases} \dfrac{e^{2x}-1}{x} &amp; (x \neq 0) \\ a &amp; (x=0) \end{cases}$이 연속일 때, $a$의 값은?</td>
+<td>$2$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0175/R-0299 (99%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>173</td>
+<td><b>R-0176</b></td>
+<td>함수의 연속</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=\begin{cases} ax+b &amp; (x&lt;1) \\ 3 &amp; (x=1) \\ x^2+c &amp; (x&gt;1) \end{cases}$이 연속이고 $a=1$일 때, $b+c$의 값을 구하시오.</td>
+<td>4</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>174</td>
+<td><b>R-0177</b></td>
+<td>함수의 연속</td>
+<td>lv1</td>
+<td style="max-width:400px">$f(x)=\dfrac{x^2-x-2}{x-2}$의 불연속점의 개수는?</td>
+<td>$1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>175</td>
+<td><b>R-0178</b></td>
+<td>함수의 연속</td>
+<td>lv1</td>
+<td style="max-width:400px">다항함수 $f(x)=x^3-2x+1$의 불연속점의 개수는?</td>
+<td>$0$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>176</td>
+<td><b>R-0179</b></td>
+<td>함수의 연속</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=\begin{cases} \dfrac{\tan 3x}{x} &amp; (x \neq 0) \\ a &amp; (x=0) \end{cases}$이 연속일 때, $a$의 값을 구하시오.</td>
+<td>3</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0161/R-0179 (97%)</span> <span class="tag ">중복 의심: R-0167/R-0179 (96%)</span> <span class="tag ">중복 의심: R-0179/R-0188 (94%)</span> <span class="tag ">중복 의심: R-0179/R-0300 (97%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>177</td>
+<td><b>R-0180</b></td>
+<td>함수의 연속</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=\begin{cases} x^2+2x &amp; (x&lt;0) \\ a &amp; (x=0) \\ \sin x+b &amp; (x&gt;0) \end{cases}$이 연속일 때, $a+b$의 값은?</td>
+<td>$0$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>178</td>
+<td><b>R-0181</b></td>
+<td>함수의 연속</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=\begin{cases} \dfrac{x^2+2x-3}{x-1} &amp; (x \neq 1) \\ k &amp; (x=1) \end{cases}$이 연속일 때, $k$의 값은?</td>
+<td>$4$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0162/R-0181 (94%)</span> <span class="tag ">중복 의심: R-0166/R-0181 (93%)</span> <span class="tag ">중복 의심: R-0174/R-0181 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>179</td>
+<td><b>R-0182</b></td>
+<td>함수의 연속</td>
+<td>lv3</td>
+<td style="max-width:400px">$f(x)=\begin{cases} ax^2+bx+1 &amp; (x \leq 1) \\ 3x-1 &amp; (x&gt;1) \end{cases}$이 연속이고 미분가능할 때, $a+b$의 값을 구하시오.</td>
+<td>1</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>180</td>
+<td><b>R-0184</b></td>
+<td>함수의 연속</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=\begin{cases} \dfrac{\sqrt{x+4}-2}{x} &amp; (x \neq 0) \\ k &amp; (x=0) \end{cases}$이 연속일 때, $k$의 값은?</td>
+<td>$\dfrac{1}{4}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>181</td>
+<td><b>R-0185</b></td>
+<td>함수의 연속</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=\begin{cases} \dfrac{x^2-a^2}{x-a} &amp; (x \neq a) \\ 8 &amp; (x=a) \end{cases}$이 연속일 때, $a$의 값을 구하시오.</td>
+<td>4</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0158/R-0185 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>182</td>
+<td><b>R-0186</b></td>
+<td>함수의 연속</td>
+<td>lv1</td>
+<td style="max-width:400px">$f(x)=\dfrac{1}{x^2-4}$의 불연속점의 개수는?</td>
+<td>$2$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>183</td>
+<td><b>R-0187</b></td>
+<td>함수의 연속</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=\begin{cases} \dfrac{\ln(1+3x)}{x} &amp; (x \neq 0) \\ k &amp; (x=0) \end{cases}$이 연속일 때, $k$의 값은?</td>
+<td>$3$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>184</td>
+<td><b>R-0188</b></td>
+<td>함수의 연속</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=\begin{cases} \dfrac{1-\cos 2x}{x^2} &amp; (x \neq 0) \\ a &amp; (x=0) \end{cases}$이 연속일 때, $a$의 값을 구하시오.</td>
+<td>2</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0161/R-0188 (96%)</span> <span class="tag ">중복 의심: R-0167/R-0188 (94%)</span> <span class="tag ">중복 의심: R-0179/R-0188 (94%)</span> <span class="tag ">중복 의심: R-0188/R-0300 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>185</td>
+<td><b>R-0189</b></td>
+<td>연속함수 성질</td>
+<td>lv1</td>
+<td style="max-width:400px">$f$가 $[0,2]$에서 연속, $f(0)=-1$, $f(2)=3$일 때, $f(c)=0$인 $c$가 존재하는 구간은?</td>
+<td>$(0,2)$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>186</td>
+<td><b>R-0190</b></td>
+<td>연속함수 성질</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=x^3-3x+1$에서 $f(x)=0$이 $(0,1)$에서 근을 가지는가?</td>
+<td>근이 있다</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>187</td>
+<td><b>R-0191</b></td>
+<td>연속함수 성질</td>
+<td>lv1</td>
+<td style="max-width:400px">$f(x)=x^2-2$에서 양수 정수 $a$로 $(a,a+1)$에서 $f(x)=0$의 근이 있을 때, $a$를 구하시오.</td>
+<td>1</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>188</td>
+<td><b>R-0192</b></td>
+<td>연속함수 성질</td>
+<td>lv2</td>
+<td style="max-width:400px">$f$, $g$가 $x=a$에서 연속이면 항상 연속인 것은?</td>
+<td>$f+g$와 $fg$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>189</td>
+<td><b>R-0193</b></td>
+<td>연속함수 성질</td>
+<td>lv2</td>
+<td style="max-width:400px">$f$가 $[a,b]$에서 연속이면 반드시 성립하는 것은?</td>
+<td>최대·최소 존재</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>190</td>
+<td><b>R-0195</b></td>
+<td>연속함수 성질</td>
+<td>lv2</td>
+<td style="max-width:400px">$f$가 $[1,3]$에서 연속, $f(1)=2$, $f(3)=8$일 때, 반드시 성립하는 것은?</td>
+<td>$f(c)=5$인 $c$ 존재</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>191</td>
+<td><b>R-0196</b></td>
+<td>연속함수 성질</td>
+<td>lv1</td>
+<td style="max-width:400px">$f$가 $[a,b]$에서 연속이고 $f(a)f(b)&lt;0$이면?</td>
+<td>$f(c)=0$ 존재</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>192</td>
+<td><b>R-0197</b></td>
+<td>연속함수 성질</td>
+<td>lv1</td>
+<td style="max-width:400px">$f(x)=x^5+x-1$에서 $(0,1)$에서 $f(x)=0$의 근의 최소 개수를 구하시오.</td>
+<td>1</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>193</td>
+<td><b>R-0198</b></td>
+<td>연속함수 성질</td>
+<td>lv3</td>
+<td style="max-width:400px">$f$: $[0,1] \to [0,1]$ 연속일 때, $f(c)=c$인 $c$ 존재를 보이려면 보조함수는?</td>
+<td>$f(x)-x$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>194</td>
+<td><b>R-0199</b></td>
+<td>연속함수 성질</td>
+<td>lv2</td>
+<td style="max-width:400px">연속함수 $f$에서 $f(-1)=3$, $f(2)=-2$일 때, $f(c)=1$ 근이 $(-1,2)$에 있는가?</td>
+<td>반드시 있다</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>195</td>
+<td><b>R-0200</b></td>
+<td>연속함수 성질</td>
+<td>lv2</td>
+<td style="max-width:400px">연속함수 $f$: $[0,4]$에서 최댓값 $7$, 최솟값 $-3$일 때, 치역에 포함되는 정수의 개수를 구하시오.</td>
+<td>11</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>196</td>
+<td><b>R-0201</b></td>
+<td>연속함수 성질</td>
+<td>lv1</td>
+<td style="max-width:400px">$f(x)=2x-1$, $g(x)=x^2$일 때, $g(f(x))$는 모든 실수에서 연속인가?</td>
+<td>연속</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>197</td>
+<td><b>R-0202</b></td>
+<td>연속함수 성질</td>
+<td>lv2</td>
+<td style="max-width:400px">$f$가 $x=a$에서 연속, $g$가 $f(a)$에서 연속이면, $g(f(x))$는 $x=a$에서?</td>
+<td>항상 연속</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>198</td>
+<td><b>R-0203</b></td>
+<td>연속함수 성질</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=x^2-5x+4$에서 $(3,5)$에 속하는 $f(x)=0$의 근을 구하시오.</td>
+<td>4</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>199</td>
+<td><b>R-0204</b></td>
+<td>연속함수 성질</td>
+<td>lv3</td>
+<td style="max-width:400px">$f$가 $\mathbb{R}$에서 연속이면 항상 성립하는 것은?</td>
+<td>임의의 폐구간에서 최대·최소</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>200</td>
+<td><b>R-0205</b></td>
+<td>연속함수 성질</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=1/x$가 $(0,1)$에서 최댓값을 갖지 않는 이유는?</td>
+<td>개구간이고 위로 유계가 아니기 때문</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>201</td>
+<td><b>R-0206</b></td>
+<td>연속함수 성질</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=x^3-x$에서 $f(0)=0, f(2)=6$일 때, $(0,2)$에서 $f(c)=2$를 보이면 $0+2$의 값을 구하시오.</td>
+<td>2</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>202</td>
+<td><b>R-0207</b></td>
+<td>연속함수 성질</td>
+<td>lv2</td>
+<td style="max-width:400px">연속함수 $f$에서 $f(a)&gt;0$이면 $x=a$ 근방에서 $f(x)&gt;0$인 구간이 존재하는가?</td>
+<td>항상 존재</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>203</td>
+<td><b>R-0208</b></td>
+<td>연속함수 성질</td>
+<td>lv1</td>
+<td style="max-width:400px">$[0,1]$에서 연속이 아닌 함수는?</td>
+<td>$1/x$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>204</td>
+<td><b>R-0209</b></td>
+<td>연속함수 성질</td>
+<td>lv2</td>
+<td style="max-width:400px">$f$가 $[1,5]$에서 연속, $f(1)=-2$, $f(5)=6$일 때, $-2&lt;k&lt;6$인 정수의 개수를 구하시오.</td>
+<td>7</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>205</td>
+<td><b>R-0210</b></td>
+<td>연속함수 성질</td>
+<td>lv4</td>
+<td style="max-width:400px">$f(x)=e^{-x^2}$은 폐구간 $[-1,1]$에서 최대·최소를 모두 가지는가?</td>
+<td>둘 다</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>206</td>
+<td><b>R-0211</b></td>
+<td>연속함수 성질</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=x-\cos x$에서 $f(0)=-1$, $f(\pi)=\pi+1$이면, $x=\cos x$의 근이 있는 구간은?</td>
+<td>$(0,\pi)$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>207</td>
+<td><b>R-0212</b></td>
+<td>연속함수 성질</td>
+<td>lv1</td>
+<td style="max-width:400px">$f(x)=x^4-x-1$에서 $f(1)=-1&lt;0$, $f(2)=13&gt;0$이므로 $(1,2)$에서 근이 존재한다. 이 논리에 사용된 정리는?</td>
+<td>사잇값의 정리</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">로피탈/테일러 — 교육과정 범위 초과 가능</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>208</td>
+<td><b>R-0213</b></td>
+<td>연속함수 성질</td>
+<td>lv1</td>
+<td style="max-width:400px">$f(x)=2x-3$이 $[0,3]$에서 연속이고 $f(0)=-3$, $f(3)=3$입니다. $f(c)=0$인 $c$에 $2$를 곱한 값을 구하시오.</td>
+<td>3</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>209</td>
+<td><b>R-0214</b></td>
+<td>미정계수 결정</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 1}\dfrac{x^2+ax-2}{x-1}$이 존재할 때, $a$의 값은?</td>
+<td>$1$</td>
+<td>oo*sign(a - 1)</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>210</td>
+<td><b>R-0215</b></td>
+<td>미정계수 결정</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 2}\dfrac{x^2+ax+b}{x-2}=7$일 때, $a$의 값을 구하시오.</td>
+<td>3</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0215/R-0240 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>211</td>
+<td><b>R-0216</b></td>
+<td>미정계수 결정</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to -1}\dfrac{x^2+ax+b}{x+1}=4$일 때, $a-b$의 값은?</td>
+<td>$1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>212</td>
+<td><b>R-0217</b></td>
+<td>미정계수 결정</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin ax}{\sin 3x}=2$일 때, $a$의 값을 구하시오.</td>
+<td>6</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>213</td>
+<td><b>R-0218</b></td>
+<td>미정계수 결정</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\tan ax}{5x}=3$일 때, $a$의 값은?</td>
+<td>$15$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>214</td>
+<td><b>R-0219</b></td>
+<td>미정계수 결정</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{e^{ax}-1}{3x}=2$일 때, $a$의 값을 구하시오.</td>
+<td>6</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0219/R-0234 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>215</td>
+<td><b>R-0220</b></td>
+<td>미정계수 결정</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sqrt{ax+4}-2}{x}=3$일 때, $a$의 값은?</td>
+<td>$12$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>216</td>
+<td><b>R-0221</b></td>
+<td>미정계수 결정</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to \infty}(\sqrt{x^2+ax}-x)=5$일 때, $a$의 값을 구하시오.</td>
+<td>10</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0221/R-0232 (93%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>217</td>
+<td><b>R-0222</b></td>
+<td>미정계수 결정</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\ln(1+ax)}{\sin 2x}=3$일 때, $a$의 값은?</td>
+<td>$6$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>218</td>
+<td><b>R-0223</b></td>
+<td>미정계수 결정</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to \infty}(\sqrt{4x^2+ax+1}-2x)=3$일 때, $a$의 값은?</td>
+<td>$12$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0112/R-0223 (96%)</span> <span class="tag ">중복 의심: R-0113/R-0223 (98%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>219</td>
+<td><b>R-0224</b></td>
+<td>미정계수 결정</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin 5x+\sin ax}{x}=8$일 때, $a$의 값을 구하시오.</td>
+<td>3</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>220</td>
+<td><b>R-0225</b></td>
+<td>미정계수 결정</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to -1}\dfrac{x^2-(a+1)x+a}{x^2-1}$이 존재할 때, $a$의 값은?</td>
+<td>$-1$</td>
+<td>-oo*sign(2*a + 2)</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>221</td>
+<td><b>R-0226</b></td>
+<td>미정계수 결정</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to \infty}\dfrac{ax^2+3x-1}{2x^2-x+4}=3$일 때, $a$의 값은?</td>
+<td>$6$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>222</td>
+<td><b>R-0227</b></td>
+<td>미정계수 결정</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{ax+b\sin x}{x}=5$일 때, $a+b$의 값을 구하시오.</td>
+<td>5</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>223</td>
+<td><b>R-0228</b></td>
+<td>미정계수 결정</td>
+<td>lv2</td>
+<td style="max-width:400px">다항함수 $f(x)$가 $\lim_{x \to 1}\dfrac{f(x)}{x-1}=2$이면 $f(1)$의 값은?</td>
+<td>$0$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>224</td>
+<td><b>R-0229</b></td>
+<td>미정계수 결정</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)$가 $x=1$에서 연속일 때, $\lim_{x \to 1}\dfrac{f(x)-2}{x-1}=3$이면 $f(1)$의 값은?</td>
+<td>$2$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>225</td>
+<td><b>R-0230</b></td>
+<td>미정계수 결정</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)$가 $x=2$에서 연속일 때, $\lim_{x \to 2}\dfrac{f(x)-3}{(x-2)^2}=1$이면 $f(2)$의 값을 구하시오.</td>
+<td>3</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>226</td>
+<td><b>R-0231</b></td>
+<td>미정계수 결정</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to \infty}(\sqrt{ax^2+bx+1}-3x)=2$일 때, $a$의 값은?</td>
+<td>$9$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>227</td>
+<td><b>R-0232</b></td>
+<td>미정계수 결정</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to \infty}(\sqrt{9x^2+bx}-3x)=4$일 때, $b$의 값을 구하시오.</td>
+<td>24</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0221/R-0232 (93%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>228</td>
+<td><b>R-0233</b></td>
+<td>미정계수 결정</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sqrt{1+ax}-\sqrt{1-bx}}{x}=5$일 때, $a+b$의 값은?</td>
+<td>$10$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">로피탈/테일러 — 교육과정 범위 초과 가능</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>229</td>
+<td><b>R-0234</b></td>
+<td>미정계수 결정</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{e^{ax}-1}{\tan 5x}=2$일 때, $a$의 값을 구하시오.</td>
+<td>10</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0219/R-0234 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>230</td>
+<td><b>R-0235</b></td>
+<td>미정계수 결정</td>
+<td>lv3</td>
+<td style="max-width:400px">$a(e^x-1)+b\sin x$에서 $\lim_{x \to 0}\dfrac{a(e^x-1)+b\sin x}{x}=7$, $a-b=1$일 때, $a$의 값은?</td>
+<td>$4$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>231</td>
+<td><b>R-0236</b></td>
+<td>미정계수 결정</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin(a+x)-\sin a}{x}=\dfrac{1}{2}$, $0&lt;a&lt;\pi$일 때, $a$의 값은?</td>
+<td>$\dfrac{\pi}{3}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>232</td>
+<td><b>R-0237</b></td>
+<td>미정계수 결정</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\cos(a+x)-\cos a}{x}=-\dfrac{\sqrt{3}}{2}$일 때, $0&lt;a&lt;\pi$에서 $a \cdot \dfrac{3}{\pi}$의 값을 구하시오.</td>
+<td>1</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>233</td>
+<td><b>R-0238</b></td>
+<td>미정계수 결정</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 1}\dfrac{x^3+ax^2+bx+2}{x-1}=6$일 때, $a+b$의 값은?</td>
+<td>$-3$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>234</td>
+<td><b>R-0239</b></td>
+<td>미정계수 결정</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{af(x)+bg(x)}{x}=5$이고 $\lim\dfrac{f(x)}{x}=1$, $\lim\dfrac{g(x)}{x}=2$일 때 성립하는 것은?</td>
+<td>$a+2b=5$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>235</td>
+<td><b>R-0240</b></td>
+<td>미정계수 결정</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 3}\dfrac{x^2+ax+b}{x-3}=5$일 때, $a$의 값을 구하시오.</td>
+<td>-1</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0215/R-0240 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>236</td>
+<td><b>R-0242</b></td>
+<td>미정계수 결정</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{a\sin 3x+b\tan 2x}{x}=13$이고 $a=3$일 때, $b$의 값을 구하시오.</td>
+<td>2</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>237</td>
+<td><b>R-0243</b></td>
+<td>미정계수 결정</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 1}\dfrac{f(x)-5}{(x-1)^2}=2$일 때, $\lim_{x \to 1}\dfrac{f(x)-5}{x-1}$의 값은?</td>
+<td>$0$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>238</td>
+<td><b>R-0244</b></td>
+<td>극한 활용</td>
+<td>lv1</td>
+<td style="max-width:400px">$f(x)=x^2$일 때, $\lim_{h \to 0}\dfrac{f(1+h)-f(1)}{h}$의 값은?</td>
+<td>$2$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0244/R-0248 (96%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>239</td>
+<td><b>R-0245</b></td>
+<td>극한 활용</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=x^3$일 때, $\lim_{h \to 0}\dfrac{f(2+h)-f(2)}{h}$의 값을 구하시오.</td>
+<td>12</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>240</td>
+<td><b>R-0246</b></td>
+<td>극한 활용</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 2}\dfrac{f(x)-f(2)}{x-2}=5$의 의미는?</td>
+<td>$f&#x27;(2)$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="critical">
+<td>241</td>
+<td><b>R-0247</b></td>
+<td>극한 활용</td>
+<td>lv3</td>
+<td style="max-width:400px">$f(x)=x^2+3x$일 때, $\lim_{x \to 1}\dfrac{xf(1)-f(x)}{x-1}$의 값을 구하시오.</td>
+<td>-1</td>
+<td>0.0</td>
+<td>mismatch</td>
+<td><span class="tag critical">정답 불일치: SymPy=0.0, 표시정답=-1.0</span> </td>
+<td>심각</td>
+</tr><tr class="warn">
+<td>242</td>
+<td><b>R-0248</b></td>
+<td>극한 활용</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=x^2$일 때, $\lim_{h \to 0}\dfrac{f(a+2h)-f(a)}{h}$의 값은?</td>
+<td>$4a$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0244/R-0248 (96%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>243</td>
+<td><b>R-0249</b></td>
+<td>극한 활용</td>
+<td>lv2</td>
+<td style="max-width:400px">$S(r)=\pi r^2$일 때, $\lim_{h \to 0}\dfrac{S(3+h)-S(3)}{h}$의 값은?</td>
+<td>$6\pi$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>244</td>
+<td><b>R-0250</b></td>
+<td>극한 활용</td>
+<td>lv3</td>
+<td style="max-width:400px">$f(x)=2x^2-x+1$일 때, $\lim_{h \to 0}\dfrac{f(1+h)-f(1-h)}{h}$의 값을 구하시오.</td>
+<td>6</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>245</td>
+<td><b>R-0251</b></td>
+<td>극한 활용</td>
+<td>lv3</td>
+<td style="max-width:400px">미분가능한 $f$에서 $\lim_{h \to 0}\dfrac{f(a+3h)-f(a-h)}{h}$의 값은?</td>
+<td>$4f&#x27;(a)$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>246</td>
+<td><b>R-0252</b></td>
+<td>극한 활용</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=x^3-2x$의 $(1,-1)$에서의 접선 기울기는?</td>
+<td>$1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>247</td>
+<td><b>R-0253</b></td>
+<td>극한 활용</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(1)=2$, $f&#x27;(1)=3$일 때, $\lim_{x \to 1}\dfrac{f(x)-2}{x-1}$의 값은?</td>
+<td>$3$</td>
+<td>oo*sign(f - 2)</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="critical">
+<td>248</td>
+<td><b>R-0254</b></td>
+<td>극한 활용</td>
+<td>lv3</td>
+<td style="max-width:400px">$f(2)=1$, $f&#x27;(2)=-3$일 때, $\lim_{x \to 2}\dfrac{xf(2)-2f(x)}{x-2}$의 값을 구하시오.</td>
+<td>7</td>
+<td>0.0</td>
+<td>mismatch</td>
+<td><span class="tag critical">정답 불일치: SymPy=0.0, 표시정답=7.0</span> </td>
+<td>심각</td>
+</tr><tr class="">
+<td>249</td>
+<td><b>R-0255</b></td>
+<td>극한 활용</td>
+<td>lv3</td>
+<td style="max-width:400px">$f(0)=0$, $f&#x27;(0)=1$일 때, $\lim_{x \to 0}\dfrac{f(3x)}{x}$의 값은?</td>
+<td>$3$</td>
+<td>3*f</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>250</td>
+<td><b>R-0256</b></td>
+<td>극한 활용</td>
+<td>lv1</td>
+<td style="max-width:400px">$f(x)=x^2+1$일 때, $\lim_{x \to 0}\dfrac{f(x)-f(0)}{x}$의 값을 구하시오.</td>
+<td>0</td>
+<td>f</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0256/R-0260 (93%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>251</td>
+<td><b>R-0257</b></td>
+<td>극한 활용</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(1)=3$, $f&#x27;(1)=2$일 때, $\lim_{h \to 0}\dfrac{f(1+2h)-3}{h}$의 값은?</td>
+<td>$4$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>252</td>
+<td><b>R-0258</b></td>
+<td>극한 활용</td>
+<td>lv3</td>
+<td style="max-width:400px">$f(x)=x^3$일 때, $\lim_{h \to 0}\dfrac{f(1+h)+f(1-h)-2f(1)}{h^2}$의 값을 구하시오.</td>
+<td>6</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>253</td>
+<td><b>R-0260</b></td>
+<td>극한 활용</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=x^2+2x$일 때, $\lim_{x \to 3}\dfrac{f(x)-f(3)}{x-3}$의 값을 구하시오.</td>
+<td>8</td>
+<td>f</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0256/R-0260 (93%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>254</td>
+<td><b>R-0261</b></td>
+<td>극한 활용</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=|x|$는 $x=0$에서?</td>
+<td>연속이나 미분불가능</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>255</td>
+<td><b>R-0262</b></td>
+<td>극한 활용</td>
+<td>lv1</td>
+<td style="max-width:400px">$f(x)$가 $x=a$에서 미분가능하고 $f(a)=b$일 때, $\lim_{h \to 0}\dfrac{f(a+h)-b}{h}$의 값은?</td>
+<td>$f&#x27;(a)$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>256</td>
+<td><b>R-0263</b></td>
+<td>극한 활용</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=3x^2-x+2$일 때, $f&#x27;(1)$의 값을 구하시오.</td>
+<td>5</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>257</td>
+<td><b>R-0264</b></td>
+<td>극한 활용</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\tan 2x}{3x}$의 값은?</td>
+<td>$\dfrac{2}{3}$</td>
+<td>0.6666666666666666</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0069/R-0264 (95%)</span> <span class="tag ">중복 의심: R-0133/R-0264 (94%)</span> <span class="tag ">중복 의심: R-0264/R-0286 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>258</td>
+<td><b>R-0265</b></td>
+<td>극한 활용</td>
+<td>lv4</td>
+<td style="max-width:400px">$\lim_{n \to \infty}\sum_{k=1}^{n}\dfrac{1}{n+k}$의 값에 $\dfrac{1}{\ln 2}$를 곱한 값을 구하시오.</td>
+<td>1</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>259</td>
+<td><b>R-0266</b></td>
+<td>극한 활용</td>
+<td>lv4</td>
+<td style="max-width:400px">$\lim_{n \to \infty}\dfrac{1}{n}\sum_{k=1}^{n}\sin\dfrac{k\pi}{n}$의 값은?</td>
+<td>$\dfrac{2}{\pi}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>260</td>
+<td><b>R-0267</b></td>
+<td>극한 활용</td>
+<td>lv3</td>
+<td style="max-width:400px">$f(x)$가 미분가능, $f(1)=2$일 때, $\lim_{x \to 1}\dfrac{x^2 f(1)-f(x)}{x-1}$의 값은?</td>
+<td>$4-f&#x27;(1)$</td>
+<td>f</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>261</td>
+<td><b>R-0268</b></td>
+<td>극한 활용</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=2x^2+x$일 때, $\lim_{h \to 0}\dfrac{f(2+h)-f(2)}{3h}$의 값에 $3$을 곱한 값을 구하시오.</td>
+<td>9</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>262</td>
+<td><b>R-0269</b></td>
+<td>복합 킬러</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sqrt{1+\sin x}-\sqrt{1-\sin x}}{x}$의 값은?</td>
+<td>$1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>263</td>
+<td><b>R-0270</b></td>
+<td>복합 킬러</td>
+<td>lv3</td>
+<td style="max-width:400px">$f(x)=\begin{cases} \dfrac{x^2\sin(1/x)}{\sin x} &amp; (x \neq 0) \\ a &amp; (x=0) \end{cases}$이 연속이면 $a$를 구하시오.</td>
+<td>0</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>264</td>
+<td><b>R-0272</b></td>
+<td>복합 킬러</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\ln(1+\sin x)}{x}$의 값은?</td>
+<td>$1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0079/R-0272 (94%)</span> <span class="tag ">중복 의심: R-0086/R-0272 (94%)</span> <span class="tag ">중복 의심: R-0087/R-0272 (93%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>265</td>
+<td><b>R-0273</b></td>
+<td>복합 킬러</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{e^x-e^{-x}}{\sin x}$의 값을 구하시오.</td>
+<td>2</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>266</td>
+<td><b>R-0274</b></td>
+<td>복합 킬러</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=(x-1)(x-2)(x-3)$에서 $\lim_{x \to 2}\dfrac{f(x)}{x-2}$의 값은?</td>
+<td>$-1$</td>
+<td>oo*sign(f)</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>267</td>
+<td><b>R-0275</b></td>
+<td>복합 킬러</td>
+<td>lv3</td>
+<td style="max-width:400px">$f(x)=\begin{cases} \dfrac{\sin(x^2-4)}{x-2} &amp; (x \neq 2) \\ k &amp; (x=2) \end{cases}$이 연속이면 $k$의 값은?</td>
+<td>$4$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">로피탈/테일러 — 교육과정 범위 초과 가능</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>268</td>
+<td><b>R-0276</b></td>
+<td>복합 킬러</td>
+<td>lv4</td>
+<td style="max-width:400px">$\lim_{x \to 0}\left(\dfrac{1}{x}-\dfrac{1}{\sin x}\right)$의 값을 구하시오.</td>
+<td>0</td>
+<td>0.0</td>
+<td>match</td>
+<td><span class="tag ">로피탈/테일러 — 교육과정 범위 초과 가능</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>269</td>
+<td><b>R-0277</b></td>
+<td>복합 킬러</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{e^{x^2}-\cos x}{x^2}$의 값은?</td>
+<td>$\dfrac{3}{2}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">로피탈/테일러 — 교육과정 범위 초과 가능</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>270</td>
+<td><b>R-0278</b></td>
+<td>복합 킬러</td>
+<td>lv4</td>
+<td style="max-width:400px">$\lim_{x \to 0}\left(\dfrac{\sin x}{x}\right)^{1/x^2}$의 값은?</td>
+<td>$e^{-1/6}$</td>
+<td>0.846481724890614</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0092/R-0278 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>271</td>
+<td><b>R-0279</b></td>
+<td>복합 킬러</td>
+<td>lv3</td>
+<td style="max-width:400px">$f(0)=0$, $f&#x27;(0)=3$일 때, $\lim_{x \to 0}\dfrac{f(\sin 2x)}{x}$의 값을 구하시오.</td>
+<td>6</td>
+<td>2*f</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>272</td>
+<td><b>R-0280</b></td>
+<td>복합 킬러</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sqrt[3]{1+\sin x}-1}{x}$의 값은?</td>
+<td>$\dfrac{1}{3}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0043/R-0280 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>273</td>
+<td><b>R-0281</b></td>
+<td>복합 킬러</td>
+<td>lv3</td>
+<td style="max-width:400px">$f(x)=x^2\sin(1/x)$ ($x \neq 0$), $f(0)=0$은 $x=0$에서 미분가능한가?</td>
+<td>미분가능</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>274</td>
+<td><b>R-0282</b></td>
+<td>복합 킬러</td>
+<td>lv4</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{e^{\tan x}-e^{\sin x}}{x^3}$의 값에 $2$를 곱한 값을 구하시오.</td>
+<td>1</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>275</td>
+<td><b>R-0283</b></td>
+<td>복합 킬러</td>
+<td>lv4</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\cos(\sin x)-1}{x^2}$의 값은?</td>
+<td>$-\dfrac{1}{2}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>276</td>
+<td><b>R-0285</b></td>
+<td>복합 킬러</td>
+<td>lv4</td>
+<td style="max-width:400px">$\lim_{x \to 0^+}x^x$의 값은?</td>
+<td>$1$</td>
+<td>1.0</td>
+<td>match</td>
+<td><span class="tag ">로피탈/테일러 — 교육과정 범위 초과 가능</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>277</td>
+<td><b>R-0286</b></td>
+<td>복합 킬러</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\arctan x}{x}$의 값은?</td>
+<td>$1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0069/R-0286 (94%)</span> <span class="tag ">중복 의심: R-0264/R-0286 (94%)</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>278</td>
+<td><b>R-0288</b></td>
+<td>복합 킬러</td>
+<td>lv3</td>
+<td style="max-width:400px">$f(a)=b$, $f&#x27;(0)=a$일 때, $\lim_{x \to 0}\dfrac{f(x)}{\sin x}$의 값은? ($f(0)=0$)</td>
+<td>$a$</td>
+<td>f</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>279</td>
+<td><b>R-0289</b></td>
+<td>복합 킬러</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{e^x+e^{-x}-2}{x^2}$의 값은?</td>
+<td>$1$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">로피탈/테일러 — 교육과정 범위 초과 가능</span> </td>
+<td>주의</td>
+</tr><tr class="">
+<td>280</td>
+<td><b>R-0290</b></td>
+<td>복합 킬러</td>
+<td>lv3</td>
+<td style="max-width:400px">$f(0)=1$, $f&#x27;(0)=2$일 때, $\lim_{x \to 0}\dfrac{f(x)^3-1}{x}$의 값을 구하시오.</td>
+<td>6</td>
+<td>-oo</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="">
+<td>281</td>
+<td><b>R-0291</b></td>
+<td>복합 킬러</td>
+<td>lv4</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin(e^x-1)-\sin x}{x^2}$의 값은?</td>
+<td>$\dfrac{1}{2}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ok">정상</span></td>
+<td>정상</td>
+</tr><tr class="warn">
+<td>282</td>
+<td><b>R-0293</b></td>
+<td>복합 킬러</td>
+<td>lv4</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{x-\sin x}{x-\tan x}$의 값은?</td>
+<td>$-\dfrac{1}{2}$</td>
+<td>-0.5</td>
+<td>skip</td>
+<td><span class="tag ">로피탈/테일러 — 교육과정 범위 초과 가능</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>283</td>
+<td><b>R-0294</b></td>
+<td>극한값 계산</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 1}\dfrac{x^5-1}{x-1}$의 값을 구하시오.</td>
+<td>5</td>
+<td>5.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0021/R-0294 (98%)</span> <span class="tag ">중복 의심: R-0049/R-0294 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>284</td>
+<td><b>R-0295</b></td>
+<td>극한값 계산</td>
+<td>lv3</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sqrt{1+3x}-1}{\sqrt{1+5x}-1}$의 값은?</td>
+<td>$\dfrac{3}{5}$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0054/R-0295 (96%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>285</td>
+<td><b>R-0296</b></td>
+<td>부정형</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{e^{4x}-1}{\sin 2x}$의 값을 구하시오.</td>
+<td>2</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0088/R-0296 (96%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>286</td>
+<td><b>R-0297</b></td>
+<td>무한대 극한</td>
+<td>lv2</td>
+<td style="max-width:400px">$\lim_{x \to \infty}(\sqrt{x^2+10x}-x)$의 값을 구하시오.</td>
+<td>5</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0105/R-0297 (97%)</span> <span class="tag ">중복 의심: R-0108/R-0297 (95%)</span> <span class="tag ">중복 의심: R-0122/R-0297 (95%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>287</td>
+<td><b>R-0298</b></td>
+<td>삼각함수 극한</td>
+<td>lv1</td>
+<td style="max-width:400px">$\lim_{x \to 0}\dfrac{\sin 6x}{\sin 2x}$의 값은?</td>
+<td>$3$</td>
+<td>3.0</td>
+<td>match</td>
+<td><span class="tag ">중복 의심: R-0067/R-0298 (96%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>288</td>
+<td><b>R-0299</b></td>
+<td>함수의 연속</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=\begin{cases} \dfrac{e^{3x}-1}{x} &amp; (x \neq 0) \\ a &amp; (x=0) \end{cases}$이 연속일 때, $a$의 값은?</td>
+<td>$3$</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0175/R-0299 (99%)</span> </td>
+<td>주의</td>
+</tr><tr class="warn">
+<td>289</td>
+<td><b>R-0300</b></td>
+<td>함수의 연속</td>
+<td>lv2</td>
+<td style="max-width:400px">$f(x)=\begin{cases} \dfrac{\sin 5x}{x} &amp; (x \neq 0) \\ a &amp; (x=0) \end{cases}$이 연속일 때, $a$의 값을 구하시오.</td>
+<td>5</td>
+<td>None</td>
+<td>skip</td>
+<td><span class="tag ">중복 의심: R-0161/R-0300 (99%)</span> <span class="tag ">중복 의심: R-0167/R-0300 (98%)</span> <span class="tag ">중복 의심: R-0179/R-0300 (97%)</span> <span class="tag ">중복 의심: R-0188/R-0300 (95%)</span> </td>
+<td>주의</td>
+</tr>
+</table>
+</div>
+
+<div class="footer">
+Prof.AI 극한과 연속 정밀검증 · 289문항 · SymPy 1.14.0 · 2026.11.22<br>
+이 보고서는 자동 생성되었으며, 수학적 계산의 최종 판단은 별도 교차검산이 필요합니다.
+</div>
+</main></body></html>
