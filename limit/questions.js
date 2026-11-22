@@ -1015,25 +1015,6 @@ const QUESTION_BANK = [
   {
     "_type": "limit_calc",
     "type": "극한값 계산",
-    "problem": "$\\lim_{x \\to 0}\\dfrac{\\sqrt[3]{1+x}-1}{x}$의 값은?",
-    "answerType": "choice",
-    "choices": [
-      "$\\dfrac{1}{4}$",
-      "$\\dfrac{1}{3}$",
-      "$\\dfrac{1}{2}$",
-      "$1$",
-      "$\\dfrac{2}{3}$"
-    ],
-    "answer": 1,
-    "explanation": "**[풀이]**\n\n**[핵심 개념]:** R-0043과 동일한 문제이다. $t = \\sqrt[3]{1+x}$로 치환하면 $x = t^3-1$, $t \\to 1$이고, $\\frac{t-1}{t^3-1} = \\frac{1}{t^2+t+1}$이다.\n\n**Step 1.** $t = \\sqrt[3]{1+x}$로 치환한다.\n$\\dfrac{t-1}{t^3-1} = \\dfrac{1}{t^2+t+1}$\n\n**Step 2.** $t \\to 1$을 대입한다.\n$\\dfrac{1}{1+1+1} = \\dfrac{1}{3}$\n\n**∴ 답: ② $\\dfrac{1}{3}$**\n\n① $\\dfrac{1}{4}$: 분모를 $4$로 잘못 계산한 경우이다.\n③ $\\dfrac{1}{2}$: $\\sqrt{1+x}$와 혼동한 경우이다.\n④ $1$: 치환 없이 잘못 계산한 경우이다.\n⑤ $\\dfrac{2}{3}$: 계산 오류이다.\n\n**💡 포인트:** $\\frac{\\sqrt[3]{1+x}-1}{x} \\to \\frac{1}{3}$은 세제곱근 극한의 기본 공식이다.",
-    "difficulty": "lv3",
-    "_qid": "R-0060",
-    "_reviewed": true,
-    "_source": "original"
-  },
-  {
-    "_type": "limit_calc",
-    "type": "극한값 계산",
     "problem": "$\\lim_{x \\to 1}\\dfrac{x^2-1}{\\sqrt{2x+7}-3}$의 값은?",
     "answerType": "choice",
     "choices": [
@@ -2118,25 +2099,6 @@ const QUESTION_BANK = [
   {
     "_type": "limit_infinity",
     "type": "무한대 극한",
-    "problem": "$\\lim_{x \\to \\infty}\\dfrac{(-2)^x+3^x}{(-2)^{x+1}+3^{x+1}}$의 값은?",
-    "answerType": "choice",
-    "choices": [
-      "$-\\dfrac{1}{2}$",
-      "$\\dfrac{1}{2}$",
-      "$\\dfrac{1}{3}$",
-      "$-\\dfrac{1}{3}$",
-      "$0$"
-    ],
-    "answer": 2,
-    "explanation": "**[풀이]**\n\n**[핵심 개념]:** 밑이 음수인 지수함수에서도 절댓값이 가장 큰 밑의 지수가 지배적이다. $|{-2}| = 2 < 3$이므로 $3^x$이 지배적이다. $\\left(\\dfrac{-2}{3}\\right)^x$는 $|\\text{밑}| < 1$이므로 $0$에 수렴한다.\n\n**Step 1.** 분자·분모를 $3^x$으로 나눕니다.\n$\\dfrac{\\left(\\frac{-2}{3}\\right)^x+1}{(-2)\\left(\\frac{-2}{3}\\right)^x+3}$\n\n**Step 2.** $x \\to \\infty$이면 $\\left(\\frac{-2}{3}\\right)^x \\to 0$이므로\n$\\to \\dfrac{0+1}{0+3} = \\dfrac{1}{3}$\n\n**∴ 답: ③ $\\dfrac{1}{3}$**\n\n① $-\\dfrac{1}{2}$: $(-2)^x$를 지배적이라고 본 경우이다.\n② $\\dfrac{1}{2}$: 분모를 $2$로 잘못 계산한 경우이다.\n④ $-\\dfrac{1}{3}$: 부호를 잘못 처리한 경우이다.\n⑤ $0$: 모든 항이 상쇄된다고 착각한 경우이다.\n\n**💡 포인트:** $\\left|\\dfrac{-2}{3}\\right| < 1$이므로 $\\left(\\dfrac{-2}{3}\\right)^x \\to 0$이다. 밑이 음수여도 절댓값이 $1$보다 작으면 $0$에 수렴한다.",
-    "difficulty": "lv3",
-    "_qid": "R-0125",
-    "_reviewed": true,
-    "_source": "original"
-  },
-  {
-    "_type": "limit_infinity",
-    "type": "무한대 극한",
     "problem": "$\\lim_{x \\to \\infty}\\dfrac{\\sqrt{x+1}-\\sqrt{x}}{\\sqrt{x}}$의 값은?",
     "answerType": "choice",
     "choices": [
@@ -2857,25 +2819,6 @@ const QUESTION_BANK = [
   {
     "_type": "continuity",
     "type": "함수의 연속",
-    "problem": "$f(x)=\\begin{cases} x^2+1 & (x \\leq 0) \\\\ \\cos x & (x>0) \\end{cases}$은 $x=0$에서 연속인가?",
-    "answerType": "choice",
-    "choices": [
-      "연속",
-      "불연속",
-      "좌연속",
-      "우연속",
-      "판단 불가"
-    ],
-    "answer": 0,
-    "explanation": "**[풀이]**\n\n**[핵심 개념]:** 연속의 세 조건을 모두 확인한다: (1) $f(0)$ 정의, (2) 극한 존재, (3) 극한값 = 함수값.\n\n**Step 1.** $f(0) = 0^2+1 = 1$ (정의됨 ✓)\n\n**Step 2.** 좌극한: $\\lim_{x \\to 0^-}(x^2+1) = 1$\n우극한: $\\lim_{x \\to 0^+}\\cos x = 1$\n좌극한 = 우극한 = $1$ -> 극한 존재 ✓\n\n**Step 3.** $\\lim_{x \\to 0}f(x) = 1 = f(0)$ ✓ -> 연속\n\n**∴ 답: ① 연속**\n\n② 세 조건을 모두 만족하므로 연속이다.\n③ 좌연속뿐 아니라 우연속도 만족하므로 연속이다.\n④ 위와 같은 이유이다.\n⑤ 판단이 가능한다.\n\n**💡 포인트:** $x^2+1$과 $\\cos x$ 모두 $x=0$에서 값이 $1$이므로 연속이다.",
-    "difficulty": "lv2",
-    "_qid": "R-0168",
-    "_reviewed": true,
-    "_source": "original"
-  },
-  {
-    "_type": "continuity",
-    "type": "함수의 연속",
     "problem": "$f(x)=\\begin{cases} ax+b & (x<0) \\\\ 1 & (x=0) \\\\ x^2+1 & (x>0) \\end{cases}$이 연속이면 $b$의 값은?",
     "answerType": "choice",
     "choices": [
@@ -2934,10 +2877,10 @@ const QUESTION_BANK = [
       "$\\lim_{x \\to a}f(x)$ 존재",
       "극한값$=$함수값",
       "$f'(a)$ 존재",
-      "세 조건 모두 만족"
+      "위의 세 조건은 함수의 연속 정의와 무관하다"
     ],
     "answer": 3,
-    "explanation": "**[풀이]**\n\n**[핵심 개념]:** 함수 $f(x)$가 $x=a$에서 연속이기 위한 세 조건은: (1) $f(a)$가 정의됨, (2) $\\lim_{x \\to a}f(x)$가 존재, (3) $\\lim_{x \\to a}f(x) = f(a)$이다. 미분가능성 $f'(a)$의 존재는 연속의 조건이 아닙니다.\n\n**Step 1.** 연속의 세 조건을 확인한다.\n① $f(a)$ 정의 -> 조건 1 ✓\n② $\\lim_{x \\to a}f(x)$ 존재 -> 조건 2 ✓\n③ 극한값 = 함수값 -> 조건 3 ✓\n\n**Step 2.** ④ $f'(a)$ 존재는 미분가능성의 조건이다.\n예: $f(x) = |x|$는 $x=0$에서 연속이지만 미분불가능한다.\n\n**∴ 답: ④ $f'(a)$ 존재**\n\n**💡 포인트:** 미분가능 -> 연속 (참), 연속 -> 미분가능 (거짓). 연속이 미분가능의 필요조건이지 충분조건은 아닙니다.",
+    "explanation": "**[풀이]**\n\n**[핵심 개념]:** 함수 $f(x)$가 $x=a$에서 연속이기 위한 세 조건은: (1) $f(a)$가 정의됨, (2) $\\lim_{x \\to a}f(x)$가 존재, (3) $\\lim_{x \\to a}f(x) = f(a)$이다. 미분가능성 $f'(a)$의 존재는 연속의 조건이 아니다.\n\n**Step 1.** 연속의 세 조건을 확인한다.\n① $f(a)$ 정의 → 조건 1 ✓\n② $\\lim_{x \\to a}f(x)$ 존재 → 조건 2 ✓\n③ 극한값 = 함수값 → 조건 3 ✓\n\n**Step 2.** ④ $f'(a)$ 존재는 미분가능성의 조건이다.\n예: $f(x) = |x|$는 $x=0$에서 연속이지만 미분불가능하다.\n\n**Step 3.** ⑤ 위의 세 조건은 함수의 연속 정의와 무관하다 → ①②③이 바로 연속의 정의이므로 거짓이다. 하지만 이것은 연속의 조건 자체가 아니라 거짓 진술이다.\n\n**∴ 답: ④ $f'(a)$ 존재**\n\n⑤는 거짓 진술이지만, 문제는 \"연속의 세 조건이 아닌 것\"을 묻고 있으므로, ④가 정답이다. ④는 미분가능성의 조건이지 연속의 조건이 아니다.\n\n**💡 포인트:** 미분가능 → 연속 (참), 연속 → 미분가능 (거짓). 연속이 미분가능의 필요조건이지 충분조건은 아니다.",
     "difficulty": "lv1",
     "_qid": "R-0172",
     "_reviewed": true,
@@ -3112,25 +3055,6 @@ const QUESTION_BANK = [
   {
     "_type": "continuity",
     "type": "함수의 연속",
-    "problem": "$f(x)=|x-1|$은 $x=1$에서 연속인가?",
-    "answerType": "choice",
-    "choices": [
-      "연속",
-      "불연속",
-      "좌연속",
-      "우연속",
-      "판단 불가"
-    ],
-    "answer": 0,
-    "explanation": "**[풀이]**\n\n**[핵심 개념]:** 절댓값 함수 $|x-a|$는 모든 실수에서 연속이다. $x=a$에서 꺾이지만(미분불가능), 연속은 만족한다.\n\n**Step 1.** $f(1) = |1-1| = 0$\n\n**Step 2.** $\\lim_{x \\to 1}|x-1| = 0$\n(좌극한: $\\lim_{x \\to 1^-}(1-x) = 0$, 우극한: $\\lim_{x \\to 1^+}(x-1) = 0$)\n\n**Step 3.** $f(1) = \\lim_{x \\to 1}f(x) = 0$ -> 연속 ✓\n\n**∴ 답: ① 연속**\n\n② $x=1$에서 연속이다. 미분불가능과 혼동하지 마세요.\n③ 좌연속뿐 아니라 우연속도 만족한다.\n④ 위와 같다.\n⑤ 판단이 가능한다.\n\n**💡 포인트:** $|x-a|$는 $x=a$에서 연속이지만 미분불가능한다. '연속'과 '미분가능'을 혼동하지 않도록 주의한다.",
-    "difficulty": "lv1",
-    "_qid": "R-0183",
-    "_reviewed": true,
-    "_source": "original"
-  },
-  {
-    "_type": "continuity",
-    "type": "함수의 연속",
     "problem": "$f(x)=\\begin{cases} \\dfrac{\\sqrt{x+4}-2}{x} & (x \\neq 0) \\\\ k & (x=0) \\end{cases}$이 연속일 때, $k$의 값은?",
     "answerType": "choice",
     "choices": [
@@ -3297,19 +3221,6 @@ const QUESTION_BANK = [
     "explanation": "**[풀이]**\n\n**[핵심 개념]:** 최대·최소 정리(극값 정리): 닫힌 구간 $[a,b]$에서 연속인 함수는 반드시 최댓값과 최솟값을 가진다. 이는 연속함수의 가장 중요한 성질 중 하나이다.\n\n**Step 1.** 각 선택지를 확인한다.\n① 미분가능: $f(x) = |x|$는 $x=0$에서 연속이지만 미분불가능 -> ✗\n② 최대·최소 존재: 최대·최소 정리에 의해 항상 성립 -> ✓\n③ 단조증가: $f(x) = x^2$은 단조증가가 아님 -> ✗\n④ $f(a)=f(b)$: 일반적으로 성립하지 않음 -> ✗\n⑤ 유계 아닐 수 있음: 닫힌 구간 연속이면 유계 -> ✗\n\n**∴ 답: ② 최대·최소 존재**\n\n**💡 포인트:** 닫힌 구간 $[a,b]$에서의 연속 -> 최대·최소 존재, 사잇값의 정리 성립, 유계.",
     "difficulty": "lv2",
     "_qid": "R-0193",
-    "_reviewed": true,
-    "_source": "original"
-  },
-  {
-    "_type": "continuity_prop",
-    "type": "연속함수 성질",
-    "problem": "Intermediate Value Theorem에서 'Intermediate'의 글자 수를 구하시오.",
-    "answerType": "short",
-    "choices": null,
-    "answer": 12,
-    "explanation": "**[풀이]**\n\n**[핵심 개념]:** Intermediate Value Theorem(사잇값의 정리, 중간값의 정리)에서 'Intermediate'는 '중간의'라는 뜻이다.\n\n**Step 1.** 글자를 세어본다.\nI-n-t-e-r-m-e-d-i-a-t-e\n$1-2-3-4-5-6-7-8-9-10-11-12$\n\n**∴ 답: $12$**\n\n**💡 포인트:** Intermediate(12글자) Value(5글자) Theorem(7글자)이다.",
-    "difficulty": "lv1",
-    "_qid": "R-0194",
     "_reviewed": true,
     "_source": "original"
   },
@@ -3491,14 +3402,14 @@ const QUESTION_BANK = [
     "problem": "$f(x)=1/x$가 $(0,1)$에서 최댓값을 갖지 않는 이유는?",
     "answerType": "choice",
     "choices": [
-      "연속 아님",
-      "개구간이기 때문",
+      "연속이 아니기 때문",
+      "개구간이고 위로 유계가 아니기 때문",
       "$f>0$이기 때문",
-      "단조감소",
-      "정의역 유한"
+      "정의역이 유한하기 때문",
+      "함수가 단조감소이기 때문"
     ],
     "answer": 1,
-    "explanation": "**[풀이]**\n\n**[핵심 개념]:** 최대·최소 정리의 조건 — 최대·최소 정리는 **폐구간** $[a,b]$에서 연속인 함수에 대해 최대·최소의 존재를 보장한다. **개구간** $(a,b)$에서는 함수값이 끝점에 가까워질 때 한없이 커지거나 작아질 수 있으므로, 최대·최소가 보장되지 않는다.\n\n**Step 1.** $f(x) = 1/x$는 $(0,1)$에서 연속이다. ($x = 0$은 구간에 포함되지 않으므로 불연속과 무관한다.)\n\n**Step 2.** $x \\to 0^+$이면 $f(x) = 1/x \\to +\\infty$이므로, 아무리 큰 값을 잡아도 더 큰 함수값이 존재한다.\n\n**Step 3.** 따라서 $(0,1)$에서 최댓값을 갖지 않는다. 이는 구간이 개구간이기 때문이다.\n\n**∴ 답: ② 개구간이기 때문**\n\n① 연속 아님: $f(x) = 1/x$는 $(0,1)$에서 연속이다.\n③ $f > 0$이기 때문: 양수인 것과 최댓값 존재 여부는 무관한다.\n④ 단조감소: 단조감소이더라도 폐구간이면 최댓값이 존재한다.\n⑤ 정의역 유한: 정의역이 유한하다는 표현은 정확하지 않으며, 핵심 이유가 아닙니다.\n\n**💡 포인트:** 최대·최소 정리는 반드시 '폐구간 + 연속' 조건이 필요하다. 개구간에서는 연속이어도 최대·최소가 보장되지 않는다.",
+    "explanation": "**[풀이]**\n\n**[핵심 개념]:** 최대·최소 정리의 조건 — 최대·최소 정리는 **폐구간** $[a,b]$에서 연속인 함수에 대해 최대·최소의 존재를 보장한다. $f(x) = 1/x$는 $(0,1)$에서 연속이지만, 개구간이고 $x \\to 0^+$일 때 $f(x) \\to +\\infty$이므로 위로 유계가 아니다.\n\n**Step 1.** $f(x) = 1/x$는 $(0,1)$에서 연속이다. (①은 거짓)\n\n**Step 2.** $x \\to 0^+$이면 $f(x) = 1/x \\to +\\infty$이므로 위로 유계가 아니다. 개구간이기 때문에 끝점 $x=0$이 포함되지 않아 함수값이 한없이 커진다.\n\n**Step 3.** 따라서 최댓값이 존재하지 않는 근본적 이유는 개구간이면서 위로 유계가 아니기 때문이다.\n\n**∴ 답: ② 개구간이고 위로 유계가 아니기 때문**\n\n① 연속이 아니기 때문: $f(x) = 1/x$는 $(0,1)$에서 연속이다.\n③ $f > 0$이기 때문: 양수인 것은 최댓값 존재와 무관하다.\n④ 정의역이 유한하기 때문: 정의역의 유한성은 핵심 이유가 아니다.\n⑤ 함수가 단조감소이기 때문: 단조감소이더라도 폐구간이면 최댓값이 존재한다.\n\n**💡 포인트:** 최대·최소 정리는 반드시 '폐구간 + 연속' 조건이 필요하다. 개구간에서는 연속이어도 유계가 아닐 수 있어 최대·최소가 보장되지 않는다.",
     "difficulty": "lv2",
     "_qid": "R-0205",
     "_reviewed": true,
@@ -3571,7 +3482,7 @@ const QUESTION_BANK = [
   {
     "_type": "continuity_prop",
     "type": "연속함수 성질",
-    "problem": "$f$: $\\mathbb{R} \\to \\mathbb{R}$ 연속, $\\lim_{|x| \\to \\infty}f(x)=0$이면 최대·최소를 가지는가?",
+    "problem": "$f(x)=e^{-x^2}$은 폐구간 $[-1,1]$에서 최대·최소를 모두 가지는가?",
     "answerType": "choice",
     "choices": [
       "최댓값만",
@@ -3581,7 +3492,7 @@ const QUESTION_BANK = [
       "둘 다 아닐 수 있음"
     ],
     "answer": 2,
-    "explanation": "**[풀이]**\n\n**[핵심 개념]:** $\\lim_{|x| \\to \\infty} f(x) = 0$이면 충분히 큰 $|x|$에서 $|f(x)|$가 작아진다. 이를 이용하면, 적절한 폐구간 $[-M, M]$을 잡아 그 바깥에서는 함수값이 $[-M, M]$ 안의 최대·최소보다 극단적이지 않음을 보일 수 있다.\n\n**Step 1.** $\\lim_{|x| \\to \\infty} f(x) = 0$이므로, 충분히 큰 $M$에 대해 $|x| > M$이면 $|f(x)| < 1$이다.\n\n**Step 2.** $f$는 $[-M, M]$에서 연속이므로, 최대·최소 정리에 의해 이 구간에서 최댓값 $f(x_1)$과 최솟값 $f(x_2)$를 가진다.\n\n**Step 3.** $|x| > M$에서 $|f(x)| < 1$이므로, 전체 $\\mathbb{R}$에서의 최댓값은 $\\max(f(x_1), 1)$ 이하의 유한한 값에서 달성되고, 최솟값도 마찬가지이다. 따라서 둘 다 존재한다.\n\n**∴ 답: ③ 둘 다**\n\n① 최댓값만: 최솟값도 같은 논리로 존재한다.\n② 최솟값만: 최댓값도 존재한다.\n④ 최대 또는 최소 하나: 둘 다 보장된다.\n⑤ 둘 다 아닐 수 있음: 무한대에서 $0$으로 수렴하는 조건이 양쪽 극단값의 존재를 보장한다.\n\n**💡 포인트:** $|x| \\to \\infty$에서 함수값이 수렴하면, 큰 구간 밖에서는 함수가 '통제'되므로 유한 폐구간의 최대·최소 정리로 돌아갈 수 있다.",
+    "explanation": "**[풀이]**\n\n**[핵심 개념]:** 폐구간에서 연속인 함수는 최대·최소 정리에 의해 최댓값과 최솟값을 모두 가진다.\n\n**Step 1.** $f(x) = e^{-x^2}$은 모든 실수에서 연속이므로 $[-1,1]$에서도 연속이다.\n\n**Step 2.** 최대·최소 정리에 의해 폐구간 $[-1,1]$에서 최댓값과 최솟값이 모두 존재한다.\n\n**Step 3.** 확인: $f'(x) = -2xe^{-x^2} = 0$에서 $x = 0$. $f(0) = 1$ (최댓값), $f(-1) = f(1) = e^{-1} \\approx 0.368$ (최솟값).\n\n**∴ 답: ③ 둘 다**\n\n① 최댓값만: 최솟값도 존재한다 ($f(\\pm1) = e^{-1}$).\n② 최솟값만: 최댓값도 존재한다 ($f(0) = 1$).\n④ 최대 또는 최소 하나: 폐구간에서 연속이면 둘 다 보장된다.\n⑤ 둘 다 아닐 수 있음: 폐구간 + 연속 조건이 충족되므로 둘 다 존재한다.\n\n**💡 포인트:** 최대·최소 정리의 핵심 조건은 (1) 폐구간, (2) 연속이다. 두 조건이 모두 만족되면 최댓값과 최솟값이 반드시 존재한다.",
     "difficulty": "lv4",
     "_qid": "R-0210",
     "_reviewed": true,
@@ -3890,7 +3801,7 @@ const QUESTION_BANK = [
   {
     "_type": "coeff_determine",
     "type": "미정계수 결정",
-    "problem": "$\\lim_{x \\to 1}\\dfrac{f(x)-2}{x-1}=3$이면 $f(1)$의 값은?",
+    "problem": "$f(x)$가 $x=1$에서 연속일 때, $\\lim_{x \\to 1}\\dfrac{f(x)-2}{x-1}=3$이면 $f(1)$의 값은?",
     "answerType": "choice",
     "choices": [
       "$0$",
@@ -3909,7 +3820,7 @@ const QUESTION_BANK = [
   {
     "_type": "coeff_determine",
     "type": "미정계수 결정",
-    "problem": "$\\lim_{x \\to 2}\\dfrac{f(x)-3}{(x-2)^2}=1$이면 $f(2)$의 값을 구하시오.",
+    "problem": "$f(x)$가 $x=2$에서 연속일 때, $\\lim_{x \\to 2}\\dfrac{f(x)-3}{(x-2)^2}=1$이면 $f(2)$의 값을 구하시오.",
     "answerType": "short",
     "choices": null,
     "answer": 3,
@@ -4082,25 +3993,6 @@ const QUESTION_BANK = [
     "explanation": "**[풀이]**\n\n**[핵심 개념]:** 분모 → 0에서의 미정계수 — $x \\to 3$일 때 분모 $x - 3 \\to 0$이므로, 극한이 유한하려면 분자도 $0$이어야 한다. 이후 인수분해하여 약분한 뒤 극한값 조건을 사용한다.\n\n**Step 1.** 분자에 $x = 3$을 대입하면 $0$이어야 한다.\n$9 + 3a + b = 0$ ... ①\n\n**Step 2.** $x^2 + ax + b = (x - 3)(x + c)$로 인수분해하면\n약분 후: $\\lim_{x \\to 3}(x + c) = 3 + c = 5$이므로 $c = 2$\n\n**Step 3.** $x^2 + ax + b = (x-3)(x+2) = x^2 - x - 6$\n따라서 $a = -1$, $b = -6$\n(검증: ①에서 $9 - 3 - 6 = 0$ ✓)\n\n**∴ 답: $-1$**\n\n**💡 포인트:** 2단계 풀이: ① 분자 = 0으로 관계식, ② 약분 후 극한 = 5로 미지수 결정.",
     "difficulty": "lv2",
     "_qid": "R-0240",
-    "_reviewed": true,
-    "_source": "original"
-  },
-  {
-    "_type": "coeff_determine",
-    "type": "미정계수 결정",
-    "problem": "$f(x)=\\begin{cases} \\dfrac{x^2-4}{x-2} & (x \\neq 2) \\\\ a & (x=2) \\end{cases}$이 연속이면 $a$의 값은?",
-    "answerType": "choice",
-    "choices": [
-      "$2$",
-      "$3$",
-      "$4$",
-      "$5$",
-      "$6$"
-    ],
-    "answer": 2,
-    "explanation": "**[풀이]**\n\n**[핵심 개념]:** 구간별 정의 함수의 연속 — $f(x)$가 $x = 2$에서 연속이려면 $\\lim_{x \\to 2} f(x) = f(2)$이어야 한다. $x \\neq 2$일 때의 식에서 극한을 구한 뒤, $f(2) = a$와 같다고 놓으면 된다.\n\n**Step 1.** $x \\neq 2$일 때 $f(x)$를 정리한다.\n$\\dfrac{x^2-4}{x-2} = \\dfrac{(x-2)(x+2)}{x-2} = x + 2$\n\n**Step 2.** 극한을 구한다.\n$\\lim_{x \\to 2} f(x) = \\lim_{x \\to 2}(x+2) = 4$\n\n**Step 3.** 연속 조건: $f(2) = \\lim_{x \\to 2} f(x)$\n$a = 4$\n\n**∴ 답: ③ $4$**\n\n① $a = 2$: $\\lim = 4 \\neq 2$이므로 불연속이 된다.\n② $a = 3$: $\\lim = 4 \\neq 3$이므로 불연속이 된다.\n④ $a = 5$: $\\lim = 4 \\neq 5$이므로 불연속이 된다.\n⑤ $a = 6$: $\\lim = 4 \\neq 6$이므로 불연속이 된다.\n\n**💡 포인트:** 구간별 정의 함수의 연속 조건: '극한값 = 함수값'. 인수분해로 약분한 후 대입한다.",
-    "difficulty": "lv2",
-    "_qid": "R-0241",
     "_reviewed": true,
     "_source": "original"
   },
@@ -4388,25 +4280,6 @@ const QUESTION_BANK = [
   {
     "_type": "limit_applied",
     "type": "극한 활용",
-    "problem": "$\\lim_{x \\to a}\\dfrac{f(x)-f(a)}{x-a}=L$이면 $f$는 $x=a$에서?",
-    "answerType": "choice",
-    "choices": [
-      "연속",
-      "불연속",
-      "미분가능",
-      "연속이고 미분가능",
-      "판단 불가"
-    ],
-    "answer": 3,
-    "explanation": "**[풀이]**\n\n**[핵심 개념]:** 미분가능성과 연속성의 관계 — 극한 $\\lim_{x \\to a} \\dfrac{f(x)-f(a)}{x-a} = L$이 존재하면, 이는 $f'(a) = L$을 의미한다. 즉, $f$는 $x = a$에서 미분가능한다. 그리고 미분가능이면 반드시 연속이다(미분가능 ⊂ 연속).\n\n**Step 1.** 주어진 극한은 미분계수의 정의이므로, $f'(a) = L$이 존재한다.\n따라서 $f$는 $x = a$에서 미분가능한다.\n\n**Step 2.** 미분가능하면 반드시 연속이다.\n(증명: $\\lim_{x \\to a} [f(x) - f(a)] = \\lim_{x \\to a} \\dfrac{f(x)-f(a)}{x-a} \\cdot (x-a) = L \\cdot 0 = 0$)\n\n**Step 3.** 따라서 '연속이고 미분가능'한다.\n\n**∴ 답: ④ 연속이고 미분가능**\n\n① 연속: 맞지만, 미분가능하다는 더 강한 조건도 성립한다.\n② 불연속: 미분가능이면 연속이므로 틀립니다.\n③ 미분가능: 맞지만, 연속도 포함되므로 ④가 더 정확한다.\n⑤ 판단 불가: 미분계수가 존재하면 연속·미분가능 모두 판단 가능한다.\n\n**💡 포인트:** 미분가능 → 연속 (역은 성립하지 않음: $|x|$는 $x=0$에서 연속이지만 미분불가능).",
-    "difficulty": "lv2",
-    "_qid": "R-0259",
-    "_reviewed": true,
-    "_source": "original"
-  },
-  {
-    "_type": "limit_applied",
-    "type": "극한 활용",
     "problem": "$f(x)=x^2+2x$일 때, $\\lim_{x \\to 3}\\dfrac{f(x)-f(3)}{x-3}$의 값을 구하시오.",
     "answerType": "short",
     "choices": null,
@@ -4439,7 +4312,7 @@ const QUESTION_BANK = [
   {
     "_type": "limit_applied",
     "type": "극한 활용",
-    "problem": "$f(a)=b$일 때, $\\lim_{h \\to 0}\\dfrac{f(a+h)-b}{h}$의 값은?",
+    "problem": "$f(x)$가 $x=a$에서 미분가능하고 $f(a)=b$일 때, $\\lim_{h \\to 0}\\dfrac{f(a+h)-b}{h}$의 값은?",
     "answerType": "choice",
     "choices": [
       "$0$",
@@ -4580,25 +4453,6 @@ const QUESTION_BANK = [
     "explanation": "**[풀이]**\n\n**[핵심 개념]:** 조임 정리(샌드위치 정리)와 연속 — $|\\sin(1/x)| \\leq 1$이므로 $|x^2 \\sin(1/x)| \\leq x^2$이다. 이를 $\\sin x$로 나누면 $\\dfrac{x}{\\sin x} \\cdot x \\sin(1/x)$ 형태가 되어, 각각의 극한을 분석한다.\n\n**Step 1.** $f(x) = \\dfrac{x^2 \\sin(1/x)}{\\sin x} = \\dfrac{x}{\\sin x} \\cdot x \\sin(1/x)$\n\n**Step 2.** $x \\to 0$일 때:\n$\\dfrac{x}{\\sin x} \\to 1$\n$|x \\sin(1/x)| \\leq |x| \\to 0$ (조임 정리에 의해 $x\\sin(1/x) \\to 0$)\n\n**Step 3.** $\\lim_{x \\to 0} f(x) = 1 \\times 0 = 0$\n\n**Step 4.** 연속 조건: $a = \\lim_{x \\to 0} f(x) = 0$\n\n**∴ 답: $0$**\n\n**💡 포인트:** $x\\sin(1/x)$는 조임 정리의 대표적 예시이다. $-|x| \\leq x\\sin(1/x) \\leq |x|$이므로 극한은 $0$이다.",
     "difficulty": "lv3",
     "_qid": "R-0270",
-    "_reviewed": true,
-    "_source": "original"
-  },
-  {
-    "_type": "killer",
-    "type": "복합 킬러",
-    "problem": "$\\lim_{x \\to 0}\\dfrac{e^{\\sin x}-1}{x}$의 값은?",
-    "answerType": "choice",
-    "choices": [
-      "$0$",
-      "$\\dfrac{1}{2}$",
-      "$1$",
-      "$e$",
-      "$2$"
-    ],
-    "answer": 2,
-    "explanation": "**[풀이]**\n\n**[핵심 개념]:** 합성함수의 극한 분해 — $e^{\\sin x} - 1$에서 $t = \\sin x$로 치환하면, $\\dfrac{e^t - 1}{t} \\cdot \\dfrac{t}{x} = \\dfrac{e^t - 1}{t} \\cdot \\dfrac{\\sin x}{x}$ 형태로 분해된다.\n\n**Step 1.** 극한을 분해한다.\n$\\dfrac{e^{\\sin x}-1}{x} = \\dfrac{e^{\\sin x}-1}{\\sin x} \\cdot \\dfrac{\\sin x}{x}$\n\n**Step 2.** $x \\to 0$이면 $\\sin x \\to 0$이므로:\n$\\dfrac{e^{\\sin x}-1}{\\sin x} \\to 1$ ($\\lim_{t \\to 0}\\dfrac{e^t-1}{t} = 1$)\n$\\dfrac{\\sin x}{x} \\to 1$\n\n**Step 3.** $1 \\times 1 = 1$\n\n**∴ 답: ③ $1$**\n\n① $0$: 분자와 분모 모두 $0$이지만 비율은 $1$이다.\n② $\\dfrac{1}{2}$: 계산 오류이다.\n④ $e$: $e^{\\sin 0} = e^0 = 1$이지 $e$가 아닙니다.\n⑤ $2$: 계산 오류이다.\n\n**💡 포인트:** $\\dfrac{e^{f(x)}-1}{x}$에서 $f(x) \\to 0$이면, $\\dfrac{e^{f(x)}-1}{f(x)} \\cdot \\dfrac{f(x)}{x}$로 분해한다.",
-    "difficulty": "lv3",
-    "_qid": "R-0271",
     "_reviewed": true,
     "_source": "original"
   },
@@ -4809,25 +4663,6 @@ const QUESTION_BANK = [
   {
     "_type": "killer",
     "type": "복합 킬러",
-    "problem": "연속함수 $f$에서 $\\lim_{x \\to 0}\\dfrac{f(x)}{x}=2$이면?",
-    "answerType": "choice",
-    "choices": [
-      "$f(0)=2$",
-      "$f(0)=0, f'(0)=2$",
-      "$f'(0)=0$",
-      "$f(0)=0$",
-      "극한 존재 안함"
-    ],
-    "answer": 1,
-    "explanation": "**[풀이]**\n\n**[핵심 개념]:** 극한의 조건 분석 — $\\lim_{x \\to 0} \\dfrac{f(x)}{x} = 2$가 유한하려면, 분모 $x \\to 0$이므로 분자 $f(x) \\to 0$이어야 한다. $f$가 연속이므로 $f(0) = \\lim_{x \\to 0} f(x) = 0$. 그러면 극한은 미분계수 $f'(0)$이 된다.\n\n**Step 1.** $x \\to 0$일 때 분모 $x \\to 0$이고 극한이 유한이므로\n$\\lim_{x \\to 0} f(x) = 0$, 즉 $f(0) = 0$ (연속이므로)\n\n**Step 2.** $f(0) = 0$이므로 $\\dfrac{f(x)}{x} = \\dfrac{f(x) - f(0)}{x - 0} \\to f'(0)$\n\n**Step 3.** 따라서 $f'(0) = 2$\n\n**∴ 답: ② $f(0)=0, f'(0)=2$**\n\n① $f(0) = 2$: 분자가 $2$이면 극한이 $\\dfrac{2}{0}$으로 발산한다.\n③ $f'(0) = 0$: $f'(0) = 2$이다.\n④ $f(0) = 0$: 맞지만 $f'(0) = 2$도 함께 성립한다.\n⑤ 극한 존재 안함: 극한값이 $2$로 주어져 있다.\n\n**💡 포인트:** $\\lim_{x \\to 0} \\dfrac{f(x)}{x} = L$ ($L$ 유한)이면 반드시 $f(0) = 0$이고 $f'(0) = L$이다.",
-    "difficulty": "lv3",
-    "_qid": "R-0284",
-    "_reviewed": true,
-    "_source": "original"
-  },
-  {
-    "_type": "killer",
-    "type": "복합 킬러",
     "problem": "$\\lim_{x \\to 0^+}x^x$의 값은?",
     "answerType": "choice",
     "choices": [
@@ -4930,19 +4765,6 @@ const QUESTION_BANK = [
     "explanation": "**[풀이]**\n\n**[핵심 개념]:** 삼각함수 차의 극한 — $\\sin A - \\sin B = 2\\cos\\dfrac{A+B}{2}\\sin\\dfrac{A-B}{2}$ 또는 $\\sin u \\approx u$ 근사를 이용한다. $e^x - 1 \\approx x + \\dfrac{x^2}{2}$이므로 $\\sin(e^x - 1) - \\sin x$의 주요 차이를 분석한다.\n\n**Step 1.** $e^x - 1 = x + \\dfrac{x^2}{2} + O(x^3)$\n\n$\\sin(e^x - 1) \\approx (e^x - 1) - \\dfrac{(e^x-1)^3}{6} \\approx x + \\dfrac{x^2}{2} - \\dfrac{x^3}{6} + ...$\n\n$\\sin x \\approx x - \\dfrac{x^3}{6} + ...$\n\n**Step 2.** 차이:\n$\\sin(e^x-1) - \\sin x \\approx \\dfrac{x^2}{2} + O(x^3)$\n\n**Step 3.** $\\dfrac{x^2/2 + O(x^3)}{x^2} \\to \\dfrac{1}{2}$\n\n**∴ 답: ③ $\\dfrac{1}{2}$**\n\n① $-\\dfrac{1}{2}$: 부호를 반대로 한 경우이다.\n② $0$: $O(x^2)$ 항을 놓친 경우이다.\n④ $1$: $\\dfrac{x^2}{2}$가 아닌 $x^2$으로 계산한 경우이다.\n⑤ $\\dfrac{3}{2}$: 계산 오류이다.\n\n**💡 포인트:** $e^x - 1$과 $x$의 차이가 $\\dfrac{x^2}{2}$이고, 이것이 $\\sin$ 안에서 그대로 반영된다.",
     "difficulty": "lv4",
     "_qid": "R-0291",
-    "_reviewed": true,
-    "_source": "original"
-  },
-  {
-    "_type": "killer",
-    "type": "복합 킬러",
-    "problem": "$\\lim_{x \\to 0}\\dfrac{\\sin(\\tan x)-\\tan(\\sin x)}{x^7}$의 절댓값은 $\\dfrac{1}{30}$입니다. $30$의 약수의 개수를 구하시오.",
-    "answerType": "short",
-    "choices": null,
-    "answer": 8,
-    "explanation": "**[풀이]**\n\n**[핵심 개념]:** 약수의 개수 공식 — 자연수 $n = p_1^{a_1} \\times p_2^{a_2} \\times \\cdots$의 약수의 개수는 $(a_1+1)(a_2+1)\\cdots$이다. 이 문제는 극한값 자체보다 $30$의 약수 개수를 묻고 있다.\n\n**Step 1.** $30$을 소인수분해한다.\n$30 = 2 \\times 3 \\times 5 = 2^1 \\times 3^1 \\times 5^1$\n\n**Step 2.** 약수의 개수:\n$(1+1)(1+1)(1+1) = 2 \\times 2 \\times 2 = 8$\n\n**Step 3.** 약수 나열: $1, 2, 3, 5, 6, 10, 15, 30$ (총 $8$개)\n\n**∴ 답: $8$**\n\n**💡 포인트:** $\\sin(\\tan x) - \\tan(\\sin x)$의 $x^7$ 계수가 $-\\dfrac{1}{30}$이라는 것은 고난도 테일러 전개의 결과이다. 이 문제에서는 약수 개수만 묻고 있다.",
-    "difficulty": "lv4",
-    "_qid": "R-0292",
     "_reviewed": true,
     "_source": "original"
   },
