@@ -1664,7 +1664,7 @@ function getDifficultyPrompt(type) {
 let solvedQuestions = JSON.parse(localStorage.getItem('solvedQ') || '[]');
 
 function getQuestionId(q) {
-  return ((q.problem || q.passage || '') + '').substring(0, 80).replace(/\s+/g, ' ').trim();
+  return q._qid || '';
 }
 
 async function loadSolvedFromFirestore() {
@@ -1691,6 +1691,39 @@ function saveSolvedQuestion(q) {
   }
 }
 
+// ═══════════════════════════════════════
+// 적응형 난이도 자동 조절
+// ═══════════════════════════════════════
+function getAdaptiveDifficulty(type) {
+  var history = JSON.parse(localStorage.getItem('adaptiveHistory') || '{}');
+  var recent = (history[type] || []).slice(-10);
+  if (recent.length < 3) return 'lv2';
+  var correct = recent.filter(function(x){ return x === 1; }).length;
+  var pct = Math.round(correct / recent.length * 100);
+  if (pct >= 80) return 'lv3';
+  if (pct <= 50) return 'lv1';
+  return 'lv2';
+}
+
+function recordAdaptiveHistory(type, correct) {
+  var history = JSON.parse(localStorage.getItem('adaptiveHistory') || '{}');
+  if (!history[type]) history[type] = [];
+  history[type].push(correct ? 1 : 0);
+  if (history[type].length > 30) history[type] = history[type].slice(-30);
+  localStorage.setItem('adaptiveHistory', JSON.stringify(history));
+}
+
+function getAdaptiveLabel(type) {
+  var history = JSON.parse(localStorage.getItem('adaptiveHistory') || '{}');
+  var recent = (history[type] || []).slice(-10);
+  if (recent.length < 3) return { diff: 'lv2', label: '🟠 중 (데이터 수집 중)', pct: 0, total: recent.length };
+  var correct = recent.filter(function(x){ return x === 1; }).length;
+  var pct = Math.round(correct / recent.length * 100);
+  var diff = getAdaptiveDifficulty(type);
+  var labels = { lv1: '🟢 하', lv2: '🟠 중', lv3: '🔴 상' };
+  return { diff: diff, label: labels[diff] + ' (최근 ' + recent.length + '문제 ' + pct + '%)', pct: pct, total: recent.length };
+}
+
 async function getFromBank(type) {
   try {
     const uid = fbUser ? fbUser.uid : '';
@@ -1701,7 +1734,7 @@ async function getFromBank(type) {
       body: JSON.stringify({
         type: type, count: 1, uid: uid,
         exclude: solvedQuestions.slice(-500),
-        difficulty: state.currentLevel || '',
+        difficulty: state.currentLevel || getAdaptiveDifficulty(type),
       }),
     });
     if (res.ok) {
@@ -1828,7 +1861,7 @@ async function incrementMathDaily() {
 }
 
 const FREE_DAILY_LIMIT = 5;    // 무료: 수학 전체 하루 5문제 (Firebase 공유)
-const PREMIUM_DAILY_LIMIT = 20; // 프리미엄: 수능대비+단원학습, 하루 20문제
+const PREMIUM_DAILY_LIMIT = 30; // 프리미엄: 수능대비+단원학습, 하루 30문제
 
 async function checkFreeLimit() {
   if (isMaster) return true;
@@ -1989,7 +2022,8 @@ function renderMasterCurriculum() {
 async function startMasterUnit(type) {
   if (!checkFreeLimit()) return;
   const lv = getUnitLevel(type);
-  const targetLv = lv === 'done' ? 'lv1' : lv;
+  const adaptiveLv = getAdaptiveDifficulty(type);
+  const targetLv = lv === 'done' ? adaptiveLv : lv;
   // lv3, lv4는 프리미엄 필요
   if ((targetLv === 'lv3' || targetLv === 'lv4') && !state.isPremium) {
     document.getElementById('paymentModal').classList.add('active');
@@ -2912,6 +2946,7 @@ async function generateSimilarQuestion() {
 const DIFFICULTY_SCORE = { lv1: 1, lv2: 2, lv3: 3, lv4: 5 };
 
 function updateStats(type, correct) {
+  recordAdaptiveHistory(type, correct);
   recordDiagResult(type, correct);
   state.stats.total++;
   if (correct) state.stats.correct++;
@@ -3281,7 +3316,7 @@ function updateMembershipUI() {
     info.innerHTML = `
       <div style="background:#fff8e1; border-radius:10px; padding:14px; font-size:13px; line-height:1.7;">
         <div style="font-weight:700; margin-bottom:4px;">💎 프리미엄 회원</div>
-        <div>✅ 수능 대비 + 단원 학습 하루 20문제</div>
+        <div>✅ 수능 대비 + 단원 학습 하루 30문제</div>
         <div>✅ Lv.1~4 전 레벨 사용권</div>
       </div>`;
   } else {
@@ -3315,7 +3350,7 @@ function updatePremiumBanner() {
     + '<span style="font-size:24px;">💎</span>'
     + '<div style="flex:1;">'
     + '<div style="font-size:13px;font-weight:700;color:#fb923c;margin-bottom:2px;">프리미엄 · 월 5,500원 (허브에서 구독)</div>'
-    + '<div style="font-size:11px;color:var(--sub);line-height:1.5;">수능 대비 + 하루 20문제 + 전 레벨 · <span style="color:#f97316;">허브에서 구독</span></div>'
+    + '<div style="font-size:11px;color:var(--sub);line-height:1.5;">수능 대비 + 하루 30문제 + 전 레벨 · <span style="color:#f97316;">허브에서 구독</span></div>'
     + '</div>'
     + '</div></div>';
 }
