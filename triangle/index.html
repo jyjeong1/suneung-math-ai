@@ -1860,10 +1860,18 @@ async function incrementMathDaily() {
   } catch(e) {}
 }
 
-const FREE_DAILY_LIMIT = 5;    // 무료: 수학 전체 하루 5문제 (Firebase 공유)
-const PREMIUM_DAILY_LIMIT = 30; // 프리미엄: 수능대비+단원학습, 하루 30문제
+const FREE_DAILY_LIMIT = 3;
+const PREMIUM_DAILY_LIMIT = 9999;
 
 async function checkFreeLimit() {
+  if (!fbUser) return false;
+  if (isMaster) return true;
+  if (state.isPremium) return true;
+  const todayCount = getTodayQuizCount();
+  if (todayCount >= FREE_DAILY_LIMIT) {
+    document.getElementById('paymentModal').classList.add('active');
+    return false;
+  }
   return true;
 }
 
