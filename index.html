@@ -1879,19 +1879,6 @@ function requireLogin() {
 }
 
 async function checkFreeLimit() {
-  if (isMaster) return true;
-  const todayCount = state.isPremium ? getTodayQuizCount() : await getMathDailyTotal();
-  const limit = state.isPremium ? PREMIUM_DAILY_LIMIT : FREE_DAILY_LIMIT;
-  if (todayCount >= limit) {
-    if (state.isPremium) {
-      alert('오늘의 학습 한도(20문제)에 도달했습니다.\n내일 다시 도전하세요!');
-    } else {
-      alert('오늘의 무료 수학 문제(5문제)를 모두 풀었습니다.\n프리미엄 구독(월 5,500원)으로 무제한 이용하세요!');
-      document.getElementById('paymentModal').classList.add('active');
-    }
-    return false;
-  }
-  if (!state.isPremium) { await incrementMathDaily(); }
   return true;
 }
 
@@ -2543,9 +2530,10 @@ function submitAnswer() {
     state.selectedChoice = parseInt(input.value);
     state.answered = true;
     stopTimer();
-    if (state.currentQuiz) saveSolvedQuestion(state.currentQuiz);
 
     const correct = state.selectedChoice === q.answer;
+    // 정답인 경우만 푼 문제 이력 저장 (틀린 문제는 다시 출제)
+    if (correct && q) saveSolvedQuestion(q);
     input.disabled = true;
     input.style.borderColor = correct ? 'var(--correct)' : 'var(--wrong)';
     input.style.background = correct ? '#edf7ed' : '#fdecea';
@@ -2573,9 +2561,10 @@ function submitAnswer() {
     if (state.answered || state.selectedChoice < 0) return;
     state.answered = true;
     stopTimer();
-    if (state.currentQuiz) saveSolvedQuestion(state.currentQuiz);
 
     const correct = state.selectedChoice === q.answer;
+    // 정답인 경우만 푼 문제 이력 저장 (틀린 문제는 다시 출제)
+    if (correct && q) saveSolvedQuestion(q);
 
     document.querySelectorAll('.choice-btn').forEach((btn, i) => {
       btn.classList.remove('selected');

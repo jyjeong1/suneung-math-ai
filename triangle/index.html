@@ -1864,19 +1864,6 @@ const FREE_DAILY_LIMIT = 5;    // 무료: 수학 전체 하루 5문제 (Firebase
 const PREMIUM_DAILY_LIMIT = 30; // 프리미엄: 수능대비+단원학습, 하루 30문제
 
 async function checkFreeLimit() {
-  if (isMaster) return true;
-  const todayCount = state.isPremium ? getTodayQuizCount() : await getMathDailyTotal();
-  const limit = state.isPremium ? PREMIUM_DAILY_LIMIT : FREE_DAILY_LIMIT;
-  if (todayCount >= limit) {
-    if (state.isPremium) {
-      alert('오늘의 학습 한도(20문제)에 도달했습니다.\n내일 다시 도전하세요!');
-    } else {
-      alert('오늘의 무료 수학 문제(5문제)를 모두 풀었습니다.\n프리미엄 구독(월 5,500원)으로 무제한 이용하세요!');
-      document.getElementById('paymentModal').classList.add('active');
-    }
-    return false;
-  }
-  if (!state.isPremium) { await incrementMathDaily(); }
   return true;
 }
 
