@@ -1403,7 +1403,7 @@ function switchPage(pageId) {
   document.querySelectorAll('.tab-bar button').forEach(b => b.classList.remove('active'));
   document.getElementById('page-' + pageId).classList.add('active');
   if (event && event.currentTarget) event.currentTarget.classList.add('active');
-  if (pageId === 'home') { updateWeakTypeCard(); updateFreeLimitStatus(); updatePremiumBanner(); }
+  if (pageId === 'home') { state._typeTrainingMode = null; updateWeakTypeCard(); updateFreeLimitStatus(); updatePremiumBanner(); }
   if (pageId === 'stats') { updateStatsDisplay(); renderBadges(); updateReferralUI(); }
   if (pageId === 'wrong') renderWrongNotes();
   if (pageId === 'rank') loadLeaderboard();
@@ -2196,7 +2196,8 @@ async function startDailyRandom(n) {
 async function startDailyQuiz() { await startDailyRandom(5); }
 
 async function startTypeTraining(type) {
-  quizQueue = [type, type, type, type, type];
+  state._typeTrainingMode = type;
+  quizQueue = [type];
   state.currentQuestionIndex = 0;
   state._masterType = null; state._masterQuestions = null;
   switchToQuizPage();
@@ -2615,6 +2616,7 @@ function submitAnswer() {
     document.getElementById('submitBtn').style.display = 'none';
     document.getElementById('afterAnswerBtns').style.display = 'flex';
     document.getElementById('nextBtn').textContent =
+      state._typeTrainingMode ? '다음 문제 →' :
       state.currentQuestionIndex < quizQueue.length - 1 ? '다음 문제 →' : '완료 🎉';
   } else {
     // 객관식
@@ -2650,13 +2652,19 @@ function submitAnswer() {
     document.getElementById('submitBtn').style.display = 'none';
     document.getElementById('afterAnswerBtns').style.display = 'flex';
     document.getElementById('nextBtn').textContent =
+      state._typeTrainingMode ? '다음 문제 →' :
       state.currentQuestionIndex < quizQueue.length - 1 ? '다음 문제 →' : '완료 🎉';
   }
 }
 
 async function nextQuestion() {
-  if (!state._diagMode && !checkFreeLimit()) return;
+  if (!state._diagMode && !state._typeTrainingMode && !checkFreeLimit()) return;
   state.currentQuestionIndex++;
+  // 단원학습: 무제한 계속
+  if (state._typeTrainingMode) {
+    await loadQuestion(state._typeTrainingMode);
+    return;
+  }
   if (state.currentQuestionIndex < quizQueue.length) {
     if (state._diagMode) {
       showDiagTypeIntro(state._diagRound, state.currentQuestionIndex);
