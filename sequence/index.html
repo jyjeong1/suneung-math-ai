@@ -2582,9 +2582,10 @@ function submitAnswer() {
     state.selectedChoice = parseInt(input.value);
     state.answered = true;
     stopTimer();
-    if (state.currentQuiz) saveSolvedQuestion(state.currentQuiz);
 
     const correct = state.selectedChoice === q.answer;
+    // 정답인 경우만 푼 문제 이력 저장 (틀린 문제는 다시 출제)
+    if (correct && q) saveSolvedQuestion(q);
     input.disabled = true;
     input.style.borderColor = correct ? 'var(--correct)' : 'var(--wrong)';
     input.style.background = correct ? '#edf7ed' : '#fdecea';
@@ -2612,9 +2613,10 @@ function submitAnswer() {
     if (state.answered || state.selectedChoice < 0) return;
     state.answered = true;
     stopTimer();
-    if (state.currentQuiz) saveSolvedQuestion(state.currentQuiz);
 
     const correct = state.selectedChoice === q.answer;
+    // 정답인 경우만 푼 문제 이력 저장 (틀린 문제는 다시 출제)
+    if (correct && q) saveSolvedQuestion(q);
 
     document.querySelectorAll('.choice-btn').forEach((btn, i) => {
       btn.classList.remove('selected');
