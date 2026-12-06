@@ -8,4 +8,4 @@ services:
       - key: CLAUDE_API_KEY
         sync: false
       - key: DAILY_LIMIT
-        value: "30"
+        value: "9999"
