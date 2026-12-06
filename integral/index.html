@@ -701,7 +701,7 @@ body {
       <div>✅ <strong>수능영어</strong> AI 문제 무제한</div>
       <div>✅ <strong>수능수학 2과목</strong> 매월 선택 (8개 중 택2)</div>
       <div>✅ 전 레벨 · AI 해설 무제한</div>
-      <div style="margin-top:8px; color:var(--sub);">현재: 무료 회원 (수학 전체 하루 5문제)</div>
+      <div style="margin-top:8px; color:var(--sub);">현재: 무료 회원 (수학 전체 하루 3문제)</div>
     </div>
     <a href="https://suneung-english-ai.onrender.com/hub.html" class="submit-btn primary" style="display:block;text-align:center;font-size:15px;padding:14px;text-decoration:none;background:linear-gradient(135deg,#0055d4,#a855f7);color:#fff;border-radius:12px;font-weight:700;">🏠 Prof.AI 허브에서 구독하기</a>
     <button class="submit-btn" style="background:var(--border); color:var(--text); margin-top:8px;" onclick="document.getElementById('paymentModal').classList.remove('active')">닫기</button>
@@ -1846,7 +1846,7 @@ function updateFreeLimitStatus() {
       + '<div style="display:flex;align-items:center;gap:10px;">'
       + '<span style="font-size:24px;">💎</span>'
       + '<div><div style="font-size:14px;font-weight:800;color:#ffd700;">프리미엄 회원</div>'
-      + '<div style="font-size:12px;color:#999;">오늘 ' + remain + '/' + limit + '문제 남음</div>'
+      + '<div style="font-size:12px;color:#999;">무제한</div>'
       + '</div></div></div>';
   } else {
     el.innerHTML = '<div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:14px 16px;">'
@@ -1854,7 +1854,7 @@ function updateFreeLimitStatus() {
       + '<div style="display:flex;align-items:center;gap:10px;">'
       + '<span style="font-size:20px;">📝</span>'
       + '<div><div style="font-size:13px;font-weight:600;color:#ccc;">수학 전체 ' + remain + '/' + limit + '문제 남음</div>'
-      + '<div style="font-size:11px;color:#888;">무료 · 수학 전과목 하루 5문제</div></div></div>'
+      + '<div style="font-size:11px;color:#888;">무료 · 수학 전과목 하루 3문제</div></div></div>'
       + '<a href="https://suneung-english-ai.onrender.com/hub.html" style="font-size:11px;color:#a855f7;text-decoration:none;padding:6px 12px;border:1px solid rgba(168,85,247,0.3);border-radius:8px;">💎 구독</a>'
       + '</div></div>';
   }
@@ -3281,7 +3281,7 @@ function updateMembershipUI() {
         <div style="background:#e3f2fd; border-radius:8px; padding:12px; margin-bottom:12px;">
           <div style="font-weight:700; color:#0055d4; margin-bottom:6px;">💎 프리미엄으로 업그레이드하면</div>
           <div>✅ 🎯 수능 대비 모드 사용권</div>
-          <div>✅ 하루 <strong>20문제</strong>로 확장</div>
+          <div>✅ <strong>무제한</strong> 문제 풀기</div>
           <div>✅ 🟠 Lv.3 수능급 + 🔴 Lv.4 동경대급 사용권</div>
           <div style="margin-top:6px; font-size:12px; color:var(--sub);">월 5,500원 · 허브에서 구독</div>
         </div>
