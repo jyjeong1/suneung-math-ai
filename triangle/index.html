@@ -866,6 +866,23 @@ function renderKaTeX(element) {
 }
 
 // ═══════════════════════════════════════
+// 한국시간(KST) 기준 오늘 날짜
+// ═══════════════════════════════════════
+function getKSTToday() {
+  const now = new Date();
+  const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+  return kst.toISOString().slice(0, 10);
+}
+function getKSTDate(date) {
+  const kst = new Date(date.getTime() + 9 * 60 * 60 * 1000);
+  return kst.toISOString().slice(0, 10);
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) updateFreeLimitStatus();
+});
+
+// ═══════════════════════════════════════
 // 상태 관리
 // ═══════════════════════════════════════
 let state = {
@@ -914,7 +931,7 @@ const BADGES = [
   // 특별
   {id:'first',      icon:'🌱', name:'첫 걸음',     desc:'첫 문제 풀기', check: s => s.stats.total >= 1},
   {id:'perfect_5',  icon:'✨', name:'5연속 정답',  desc:'연속 5문제 정답', check: s => s._consecutiveCorrect >= 5},
-  {id:'daily_10',   icon:'📅', name:'오늘 10문제', desc:'하루에 10문제 풀기', check: s => { const t=new Date().toISOString().slice(0,10); return s.stats.daily?.[t]?.total >= 10; }},
+  {id:'daily_10',   icon:'📅', name:'오늘 10문제', desc:'하루에 10문제 풀기', check: s => { const t=getKSTToday(); return s.stats.daily?.[t]?.total >= 10; }},
 ];
 
 function checkBadges() {
@@ -923,7 +940,7 @@ function checkBadges() {
   let newBadges = [];
   BADGES.forEach(b => {
     if (!state.badges[b.id] && b.check(state)) {
-      state.badges[b.id] = new Date().toISOString().slice(0, 10);
+      state.badges[b.id] = getKSTToday();
       newBadges.push(b);
     }
   });
@@ -1197,7 +1214,7 @@ function updateReferralUI() {
 async function syncToFirestore() {
   if (!db || !fbUser) return;
   try {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = getKSTToday();
     const daily = state.stats.daily || {};
     const todayData = daily[today] || { total: 0, correct: 0 };
 
@@ -1320,7 +1337,7 @@ async function loadFromFirestore() {
         updateStreak();
       }
       // 오늘의 daily 데이터 복원 (카운터 리셋 방지)
-      const today = new Date().toISOString().slice(0, 10);
+      const today = getKSTToday();
       if (d.todayTotal && d.todayTotal > 0) {
         if (!state.stats.daily) state.stats.daily = {};
         const localToday = state.stats.daily[today] || { total: 0, correct: 0 };
@@ -1825,7 +1842,7 @@ let quizQueue = [];
 
 function getTodayQuizCount() {
   // 로컬 카운트 (앱별)
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getKSTToday();
   const daily = state.stats.daily || {};
   return daily[today]?.total || 0;
 }
@@ -1834,7 +1851,7 @@ function getTodayQuizCount() {
 async function getMathDailyTotal() {
   if (!db || !fbUser) return getTodayQuizCount();
   try {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = getKSTToday();
     const doc = await db.collection('users').doc(fbUser.uid).get();
     if (doc.exists) {
       const d = doc.data();
@@ -1848,7 +1865,7 @@ async function getMathDailyTotal() {
 async function incrementMathDaily() {
   if (!db || !fbUser) return;
   try {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = getKSTToday();
     const doc = await db.collection('users').doc(fbUser.uid).get();
     let current = 0;
     if (doc.exists) {
@@ -2978,7 +2995,7 @@ function updateStats(type, correct) {
     recordMasterResult(state._masterType, qLevel, correct);
   }
   if (!state.stats.daily) state.stats.daily = {};
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getKSTToday();
   if (!state.stats.daily[today]) state.stats.daily[today] = { total: 0, correct: 0, types: {} };
   state.stats.daily[today].total++;
   if (correct) state.stats.daily[today].correct++;
@@ -3042,7 +3059,7 @@ function updateStatsDisplay() {
   const days = [];
   for (let i = 6; i >= 0; i--) {
     const d = new Date(Date.now() - i * 86400000);
-    days.push(d.toISOString().slice(0, 10));
+    days.push(getKSTDate(d));
   }
   const daily = state.stats.daily || {};
   const dayNames = ['일','월','화','수','목','금','토'];
@@ -3054,7 +3071,7 @@ function updateStatsDisplay() {
     const cnt = daily[d]?.total || 0;
     const h = cnt > 0 ? Math.max(cnt / maxTotal * 100, 8) : 0;
     const dow = dayNames[new Date(d).getDay()];
-    const isToday = d === new Date().toISOString().slice(0, 10);
+    const isToday = d === getKSTToday();
     return `<div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;">
       <span style="font-size:11px; font-weight:700; color:var(--primary);">${cnt || ''}</span>
       <div style="width:100%; max-width:32px; height:${h}%; background:${isToday ? 'var(--primary)' : '#b0c4de'}; border-radius:6px 6px 0 0; min-height:${cnt > 0 ? '4px' : '0'};"></div>
@@ -3070,7 +3087,7 @@ function updateStatsDisplay() {
     const h = pct >= 0 ? Math.max(pct, 8) : 0;
     const color = pct >= 70 ? 'var(--correct)' : pct >= 50 ? 'var(--accent)' : pct >= 0 ? 'var(--wrong)' : '#ddd';
     const dow = dayNames[new Date(d).getDay()];
-    const isToday = d === new Date().toISOString().slice(0, 10);
+    const isToday = d === getKSTToday();
     return `<div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;">
       <span style="font-size:11px; font-weight:700; color:${color};">${pct >= 0 ? pct + '%' : ''}</span>
       <div style="width:100%; max-width:32px; height:${h}%; background:${color}; border-radius:6px 6px 0 0; min-height:${pct >= 0 ? '4px' : '0'};"></div>
@@ -3104,7 +3121,7 @@ function updateStatsDisplay() {
 
   // 오늘 학습 상세
   const todayDiv = document.getElementById('todayDetail');
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getKSTToday();
   const td = daily[today];
   if (td && td.total > 0) {
     const tAcc = Math.round(td.correct / td.total * 100);
@@ -3129,9 +3146,9 @@ function updateStatsDisplay() {
 }
 
 function updateStreak() {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getKSTToday();
   if (state.lastDate !== today && state.stats.total > 0) {
-    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    const yesterday = getKSTDate(new Date(Date.now() - 86400000));
     if (state.lastDate === yesterday) {
       state.streak++;
     } else if (state.lastDate !== today) {
