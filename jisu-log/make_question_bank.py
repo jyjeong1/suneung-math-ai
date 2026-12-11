@@ -58,7 +58,7 @@ def q_card(q, idx):
     prob = q.get("problem","")
     expl = q.get("explanation","")
     choices = q.get("choices",[])
-    ans  = q.get("answer",0) + 1   # 0-indexed → 1-indexed
+    ans  = int(q.get("answer",0)) + 1   # 0-indexed → 1-indexed
 
     src_badge = ""
     if src == "기출":
