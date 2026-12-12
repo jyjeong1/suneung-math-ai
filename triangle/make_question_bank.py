@@ -44,8 +44,8 @@ def q_card(q, idx):
     expl = q.get("explanation","")
     choices = q.get("choices",[])
     ans_raw = q.get("answer", -1)
-    ans  = ans_raw + 1 if isinstance(ans_raw, int) else ans_raw   # 0-indexed → 1-indexed
     atype = q.get("answerType","choice")
+    ans  = ans_raw + 1 if (atype == "choice" and isinstance(ans_raw, int)) else ans_raw   # 객관식만 0-indexed → 1-indexed
     img   = q.get("img","")
     year  = q.get("year","")
     exam  = q.get("exam","")
