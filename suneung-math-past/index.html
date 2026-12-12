@@ -965,8 +965,8 @@ var LEVEL_LABELS = {
 
 var LEVEL_TIMER = { lv1: 60, lv2: 120, lv3: 180 };
 
-var FREE_DAILY_LIMIT = 5;    // 무료: 수학 전체 하루 5문제 (Firebase 공유)
-var PREMIUM_DAILY_LIMIT = 30;
+var FREE_DAILY_LIMIT = 3;    // 무료: 수학 전체 하루 5문제 (Firebase 공유)
+var PREMIUM_DAILY_LIMIT = 9999;
 
 var DIFFICULTY_SCORE = { lv1: 1, lv2: 2, lv3: 3 };
 
@@ -1640,6 +1640,7 @@ function closePaymentModal() {
 }
 
 async function checkFreeLimit() {
+  if (isMaster) return true;
   return true;
 }
 

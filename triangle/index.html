@@ -2038,7 +2038,7 @@ async function startMasterUnit(type) {
   const adaptiveLv = getAdaptiveDifficulty(type);
   const targetLv = lv === 'done' ? adaptiveLv : lv;
   // lv3, lv4는 프리미엄 필요
-  if ((targetLv === 'lv3' || targetLv === 'lv4') && !state.isPremium) {
+  if ((targetLv === 'lv3' || targetLv === 'lv4') && !state.isPremium && !isMaster) {
     document.getElementById('paymentModal').classList.add('active');
     return;
   }
@@ -2119,7 +2119,7 @@ function closePanel() {
 
 function setDailyLevel(lv) {
   // lv3, lv4는 프리미엄 필요
-  if ((lv === 'lv3' || lv === 'lv4') && !state.isPremium) {
+  if ((lv === 'lv3' || lv === 'lv4') && !state.isPremium && !isMaster) {
     document.getElementById('paymentModal').classList.add('active');
     return;
   }
