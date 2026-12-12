@@ -1936,7 +1936,7 @@ function requireLogin() {
 // 수능 대비: 프리미엄만 가능
 async function tryStartExam() {
   if (requireLogin()) return;
-  if (!state.isPremium) {
+  if (!state.isPremium && !isMaster) {
     document.getElementById('paymentModal').classList.add('active');
     return;
   }
