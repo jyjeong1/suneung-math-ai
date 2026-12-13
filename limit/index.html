@@ -2122,7 +2122,7 @@ function renderMasterCurriculum() {
         + '<span style="font-size:24px;">' + emoji + '</span>'
         + '<div style="flex:1;">'
         + '<div style="font-size:13px;font-weight:700;">' + (i+1) + '. ' + u.name + ' <span style="font-size:11px;color:var(--sub);font-weight:400;">' + u.desc + '</span></div>'
-        + '<div style="margin-top:5px;">' + dots + (prog2.solved > 0 ? '<span onclick="event.stopPropagation();resetTypeSolved(\'' + u.type + '\')" style="font-size:11px;color:#f97316;cursor:pointer;padding:2px 8px;border:1px solid rgba(249,115,22,0.3);border-radius:6px;margin-left:6px;">복습</span>' : '') + '</div>'
+        + '<div style="margin-top:5px;">' + dots + (true ? '<span onclick="event.stopPropagation();resetTypeSolved(\'' + u.type + '\')" style="font-size:11px;color:#f97316;cursor:pointer;padding:2px 8px;border:1px solid rgba(249,115,22,0.3);border-radius:6px;margin-left:6px;">복습</span>' : '') + '</div>'
         + '</div>'
         + '<span style="font-size:12px;font-weight:700;color:' + col + ';">' + label + ' →</span>'
         + '</div></button>';
