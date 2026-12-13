@@ -558,10 +558,11 @@ body {
 
   <!-- ═══ 시작 버튼 2개 ═══ -->
   <div style="display:flex; gap:10px; margin-bottom:14px;">
-    <button onclick="tryStartExam()" style="flex:1;padding:20px 12px;border:1.5px solid rgba(6,182,212,0.6);border-radius:16px;background:linear-gradient(135deg,#06b6d4,#0284c7);color:#fff;cursor:pointer;box-shadow:0 4px 20px rgba(6,182,212,0.4);text-align:center;">
+    <button onclick="tryStartExam()" style="flex:1;padding:20px 12px;border:1.5px solid rgba(6,182,212,0.6);border-radius:16px;background:linear-gradient(135deg,#06b6d4,#0284c7);color:#fff;cursor:pointer;box-shadow:0 4px 20px rgba(6,182,212,0.4);text-align:center;position:relative;">
       <div style="font-size:28px;margin-bottom:6px;">🎯</div>
       <div style="font-size:16px;font-weight:800;">수능 대비</div>
       <div style="font-size:11px;opacity:0.85;margin-top:4px;">💎 프리미엄 전용</div>
+      <div onclick="event.stopPropagation();resetAllSolved()" style="position:absolute;top:6px;right:8px;font-size:10px;color:rgba(255,255,255,0.7);cursor:pointer;padding:2px 6px;border:1px solid rgba(255,255,255,0.3);border-radius:4px;">복습</div>
     </button>
     <button onclick="tryStartUnit()" style="flex:1;padding:20px 12px;border:1.5px solid rgba(232,121,249,0.6);border-radius:16px;background:linear-gradient(135deg,#e879f9,#ec4899);color:#fff;cursor:pointer;box-shadow:0 4px 20px rgba(232,121,249,0.3);text-align:center;">
       <div style="font-size:28px;margin-bottom:6px;">📚</div>
@@ -1777,6 +1778,30 @@ function saveSolvedQuestion(q) {
   }
 }
 
+function resetTypeSolved(type) {
+  if (!confirm(TYPE_NAMES[type] + ' 유형의 풀이 기록을 초기화합니다.\n다시 처음부터 풀 수 있습니다.')) return;
+  const qidMap = window._questionMap || {};
+  solvedQuestions = solvedQuestions.filter(qid => {
+    const q = qidMap[qid];
+    return !q || q._type !== type;
+  });
+  localStorage.setItem('solvedQ', JSON.stringify(solvedQuestions));
+  if (db && fbUser) {
+    db.collection('users').doc(fbUser.uid).set({ solvedQ: solvedQuestions }, { merge: true }).catch(() => {});
+  }
+  renderMasterCurriculum();
+}
+
+function resetAllSolved() {
+  if (!confirm('모든 풀이 기록을 초기화합니다.\n모든 문제를 처음부터 다시 풀 수 있습니다.')) return;
+  solvedQuestions = [];
+  localStorage.setItem('solvedQ', JSON.stringify(solvedQuestions));
+  if (db && fbUser) {
+    db.collection('users').doc(fbUser.uid).set({ solvedQ: [] }, { merge: true }).catch(() => {});
+  }
+  renderMasterCurriculum();
+}
+
 // ═══════════════════════════════════════
 // 적응형 난이도 자동 조절
 // ═══════════════════════════════════════
@@ -2098,12 +2123,14 @@ function renderMasterCurriculum() {
       const label = done ? '✅ 완료' : (lvN[adaptLv] || '시작');
       const emoji = done ? '✅' : u.emoji;
 
+      const reviewBtn = prog2.solved > 0 ? '<span onclick="event.stopPropagation();resetTypeSolved(\'' + u.type + '\')" style="font-size:11px;color:#f97316;cursor:pointer;padding:2px 8px;border:1px solid rgba(249,115,22,0.3);border-radius:6px;margin-left:6px;">복습</span>' : '';
+
       html += '<button onclick="startMasterUnit(\'' + u.type + '\')" style="width:100%;padding:14px 16px;border:none;border-radius:14px;background:var(--card);text-align:left;cursor:pointer;box-shadow:var(--shadow);border-left:4px solid ' + col + ';">'
         + '<div style="display:flex;align-items:center;gap:10px;">'
         + '<span style="font-size:24px;">' + emoji + '</span>'
         + '<div style="flex:1;">'
         + '<div style="font-size:13px;font-weight:700;">' + (i+1) + '. ' + u.name + ' <span style="font-size:11px;color:var(--sub);font-weight:400;">' + u.desc + '</span></div>'
-        + '<div style="margin-top:5px;">' + dots + '</div>'
+        + '<div style="margin-top:5px;">' + dots + reviewBtn + '</div>'
         + '</div>'
         + '<span style="font-size:12px;font-weight:700;color:' + col + ';">' + label + ' →</span>'
         + '</div></button>';
