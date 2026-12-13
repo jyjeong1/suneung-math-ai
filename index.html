@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google" content="notranslate">
 <meta http-equiv="Content-Language" content="ko">
-<title>Prof.AI 수학:확률&amp;통계</title>
+<title>Prof.AI 수학:함수의 극한과 연속</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#003366">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Prof.AI 수학:확률&amp;통계">
+<meta name="apple-mobile-web-app-title" content="Prof.AI 극한연속">
 <link rel="apple-touch-icon" href="icon-192.png">
 <!-- KaTeX CDN -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
@@ -48,22 +48,20 @@ if (firebaseConfig.apiKey) {
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
 * { margin:0; padding:0; box-sizing:border-box; }
 :root {
-  --primary: #a855f7;
-  --primary-light: #c084fc;
-  --accent: #06d6a0;
-  --bg: #0f0f1a;
-  --card: rgba(255,255,255,0.12);
+  --primary: #6366f1;
+  --primary-light: #818cf8;
+  --accent: #f59e0b;
+  --bg: #0a0f1a;
+  --card: rgba(255,255,255,0.06);
   --text: #f0f0f5;
-  --sub: #8888aa;
-  --correct: #06d6a0;
-  --wrong: #ff6b6b;
+  --sub: #8899aa;
+  --correct: #22c55e;
+  --wrong: #ef4444;
   --border: rgba(255,255,255,0.08);
   --shadow: 0 2px 12px rgba(0,0,0,0.3);
   --shadow-hover: 0 6px 24px rgba(0,0,0,0.4);
-  --neon-pink: #ff2d78;
-  --neon-cyan: #00f0ff;
-  --neon-green: #06d6a0;
-  --neon-purple: #a855f7;
+  --neon-green: #6366f1;
+  --neon-gold: #f59e0b;
 }
 body {
   font-family: 'Noto Sans KR', -apple-system, sans-serif;
@@ -105,7 +103,7 @@ body {
 
 /* ── 헤더 ── */
 .header {
-  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  background: linear-gradient(135deg, #0a0520, #15102a, #0a0520);
   padding: 16px 20px;
   display: flex;
   justify-content: space-between;
@@ -113,12 +111,12 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 1px solid rgba(168,85,247,0.3);
+  border-bottom: 1px solid rgba(99,102,241,0.4);
   min-height: 80px;
 }
 .header h1 { color: #fff; font-size: 17px; font-weight: 700; letter-spacing: -0.4px; }
 .header .streak {
-  color: var(--neon-green);
+  color: var(--neon-gold);
   font-size: 13px;
   font-weight: 600;
 }
@@ -140,7 +138,7 @@ body {
   background: rgba(15,15,26,0.92);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-top: 1px solid rgba(168,85,247,0.2);
+  border-top: 1px solid rgba(99,102,241,0.3);
 }
 .tab-bar button {
   flex: 1;
@@ -280,9 +278,9 @@ body {
 .badge .badge-date { font-size: 9px; color: var(--accent); margin-top: 4px; }
 .badge-toast {
   position: fixed; top: 80px; left: 50%; transform: translateX(-50%);
-  background: linear-gradient(135deg, #a855f7, #ec4899); color: #fff;
+  background: linear-gradient(135deg, #6366f1, #f59e0b); color: #fff;
   padding: 14px 24px; border-radius: 16px; font-size: 15px; font-weight: 700;
-  box-shadow: 0 6px 24px rgba(255,170,0,0.4); z-index: 2000;
+  box-shadow: 0 6px 24px rgba(99,102,241,0.4); z-index: 2000;
   animation: badgeIn 0.5s ease-out;
 }
 @keyframes badgeIn {
@@ -323,13 +321,14 @@ body {
 .pause-resume { background: var(--primary); color: #fff; }
 .pause-quit { background: var(--border); color: var(--text); }
 .passage {
-  background: var(--card);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
   border-radius: 12px;
   padding: 20px;
   font-size: 14px;
   line-height: 1.9;
+  color: var(--text);
   margin-bottom: 16px;
-  box-shadow: var(--shadow);
 }
 .passage .blank {
   background: #e8eaf6;
@@ -341,30 +340,30 @@ body {
 }
 .choices { display: flex; flex-direction: column; gap: 10px; }
 .choice-btn {
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
   border-radius: 12px;
   padding: 14px 16px;
   font-size: 14px;
   line-height: 1.6;
+  color: var(--text);
   cursor: pointer;
   text-align: left;
   transition: all 0.2s;
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  box-shadow: var(--shadow);
-  color: var(--text);
 }
 .choice-btn:active { transform: scale(0.98); }
-.choice-btn.selected { background: rgba(168,85,247,0.25); border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary); color: var(--primary-light); font-weight: 700; }
-.choice-btn.correct { background: rgba(6,214,160,0.2); border-color: var(--correct); box-shadow: 0 0 0 2px var(--correct); color: var(--correct); }
-.choice-btn.wrong { background: rgba(255,107,107,0.2); border-color: var(--wrong); box-shadow: 0 0 0 2px var(--wrong); color: var(--wrong); animation: wrongShake 0.3s; }
+.choice-btn.selected { background: rgba(99,102,241,0.15); border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary); color: #fff; }
+.choice-btn.correct { background: rgba(34,197,94,0.15); border-color: var(--correct); box-shadow: 0 0 0 2px var(--correct); color: var(--correct); }
+.choice-btn.wrong { background: rgba(239,68,68,0.15); border-color: var(--wrong); box-shadow: 0 0 0 2px var(--wrong); color: var(--wrong); animation: wrongShake 0.3s; }
 .choice-btn .num {
   min-width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--border);
+  background: rgba(255,255,255,0.1);
+  color: var(--text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -389,7 +388,7 @@ body {
 .submit-btn:active { transform: scale(0.97); opacity: 0.85; }
 .submit-btn.primary { background: var(--primary); color: #fff; }
 .submit-btn.next { background: var(--correct); color: #fff; }
-.submit-btn:disabled { background: #e5e5ea; color: #aeaeb2; cursor: not-allowed; }
+.submit-btn:disabled { background: rgba(255,255,255,0.08); color: #555; cursor: not-allowed; }
 
 /* ── AI 해설 ── */
 .explanation {
@@ -544,7 +543,7 @@ body {
 
 <!-- 헤더 -->
 <div class="header">
-  <div><h1 style="margin:0;">Prof.AI 수학:확률&amp;통계</h1><div style="font-size:9px;color:#c084fc;font-weight:500;margin-top:3px;letter-spacing:-0.1px;">AI 수능 10개년 기출 분석 500문항 · 기출 포함<br>RPI 공학박사 · 삼성전자/GE 연구원 · 29년 교수 감수</div></div>
+  <div><h1 style="margin:0;">Prof.AI 수학<br>함수의 극한과 연속</h1><div style="font-size:9px;color:#818cf8;font-weight:500;margin-top:3px;letter-spacing:-0.1px;">AI 수능 10개년 기출 분석 · 극한과 연속 기출 포함<br>RPI 공학박사 · 삼성전자/GE 연구원 · 29년 교수 감수</div></div>
   <div style="display:flex; align-items:center; gap:10px;">
     <div class="streak" id="streakDisplay">🔥 0일 연속</div>
     <div style="font-size:11px; color:#ffd700; opacity:0.9;" id="badgeSummary"></div>
@@ -559,12 +558,13 @@ body {
 
   <!-- ═══ 시작 버튼 2개 ═══ -->
   <div style="display:flex; gap:10px; margin-bottom:14px;">
-    <button onclick="tryStartExam()" style="flex:1;padding:20px 12px;border:1.5px solid rgba(236,72,153,0.6);border-radius:16px;background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;cursor:pointer;box-shadow:0 4px 20px rgba(168,85,247,0.4);text-align:center;">
+    <button onclick="tryStartExam()" style="flex:1;padding:20px 12px;position:relative;border:1.5px solid rgba(99,102,241,0.6);border-radius:16px;background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;cursor:pointer;box-shadow:0 4px 20px rgba(99,102,241,0.4);text-align:center;">
       <div style="font-size:28px;margin-bottom:6px;">🎯</div>
       <div style="font-size:16px;font-weight:800;">수능 대비</div>
       <div style="font-size:11px;opacity:0.85;margin-top:4px;">💎 프리미엄 전용</div>
+      <div onclick="event.stopPropagation();resetAllSolved()" style="position:absolute;top:6px;right:8px;font-size:10px;color:rgba(255,255,255,0.7);cursor:pointer;padding:2px 6px;border:1px solid rgba(255,255,255,0.3);border-radius:4px;">Reset</div>
     </button>
-    <button onclick="tryStartUnit()" style="flex:1;padding:20px 12px;border:1.5px solid rgba(0,180,216,0.6);border-radius:16px;background:linear-gradient(135deg,#06d6a0,#00b4d8);color:#fff;cursor:pointer;box-shadow:0 4px 20px rgba(6,214,160,0.3);text-align:center;">
+    <button onclick="tryStartUnit()" style="flex:1;padding:20px 12px;border:1.5px solid rgba(251,191,36,0.6);border-radius:16px;background:linear-gradient(135deg,#f59e0b,#f59e0b);color:#fff;cursor:pointer;box-shadow:0 4px 20px rgba(251,191,36,0.3);text-align:center;">
       <div style="font-size:28px;margin-bottom:6px;">📚</div>
       <div style="font-size:16px;font-weight:800;">단원 학습</div>
       <div style="font-size:11px;opacity:0.85;margin-top:4px;">처음부터 단계별로</div>
@@ -590,9 +590,9 @@ body {
 
   <!-- 공식집 바로가기 (프리미엄 배너 아래) -->
   <div style="margin-top:12px;">
-    <button onclick="switchPage('formulas');document.querySelectorAll('.tab-bar button')[3].classList.add('active');" style="width:100%;padding:14px;border:none;border-radius:14px;background:rgba(6,214,160,0.08);border:1.5px solid rgba(6,214,160,0.4);cursor:pointer;display:flex;align-items:center;gap:10px;">
+    <button onclick="switchPage('formulas');document.querySelectorAll('.tab-bar button')[3].classList.add('active');" style="width:100%;padding:14px;border:none;border-radius:14px;background:rgba(99,102,241,0.08);border:1.5px solid rgba(99,102,241,0.4);cursor:pointer;display:flex;align-items:center;gap:10px;">
       <span style="font-size:24px;">📐</span>
-      <div><div style="font-size:14px;font-weight:700;color:#06d6a0;">공식집</div><div style="font-size:11px;color:var(--sub);">핵심 공식 한눈에 보기</div></div>
+      <div><div style="font-size:14px;font-weight:700;color:#6366f1;">공식집</div><div style="font-size:11px;color:var(--sub);">핵심 공식 한눈에 보기</div></div>
     </button>
   </div>
 
@@ -615,11 +615,11 @@ body {
   </div>
   <div id="quizContent" style="display:none;">
     <div class="question-header">
-      <span class="type-badge" id="quizTypeBadge">순열</span>
+      <span class="type-badge" id="quizTypeBadge">함수의 극한 기본</span>
       <span class="timer" id="quizTimer">01:30</span>
     </div>
     <p style="font-size:13px; color:var(--sub); margin-bottom:12px;" id="quizInstruction">
-      다음 순열 문제를 풀어보세요.
+      다음 극한과 연속 문제를 풀어보세요.
     </p>
     <div class="passage" id="quizPassage"></div>
     <div class="choices" id="quizChoices"></div>
@@ -800,13 +800,13 @@ body {
     </div>
   </div>
   <p style="font-size:12px; color:var(--sub); margin-top:16px; text-align:center;">
-    Prof.AI 수학:확률&amp;통계 v1.0<br>
+    Prof.AI 수학:함수의 극한과 연속 v1.0<br>
     오류 발견 시 알려주세요.
   </p>
 
   <!-- 저자 소개 -->
-  <div style="background:rgba(168,85,247,0.06);border:1px solid rgba(168,85,247,0.2);border-radius:14px;padding:16px;margin-top:16px;">
-    <div style="font-size:14px;font-weight:700;color:#c084fc;margin-bottom:8px;">저자 · 감수</div>
+  <div style="background:rgba(99,102,241,0.06);border:1px solid rgba(99,102,241,0.2);border-radius:14px;padding:16px;margin-top:16px;">
+    <div style="font-size:14px;font-weight:700;color:#6366f1;margin-bottom:8px;">저자 · 감수</div>
     <div style="font-size:13px;color:var(--sub);line-height:1.8;">
       <b style="color:var(--text);">정주영 박사</b><br>
       Prof.AI 교재 총괄 집필 · AI 학습 시스템 설계<br><br>
@@ -863,6 +863,12 @@ function renderKaTeX(element) {
     });
   }
 }
+function mdToHtml(text) {
+  if (!text) return '';
+  return text
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/\n/g, '<br>');
+}
 
 // ═══════════════════════════════════════
 // 한국시간(KST) 기준 오늘 날짜
@@ -899,7 +905,7 @@ let state = {
   timerSeconds: 90,
   badges: JSON.parse(localStorage.getItem('badges') || '{}'),
   hasServerKey: false,
-  isPremium: localStorage.getItem(ukey('isPremium_probstat')) === 'true',
+  isPremium: localStorage.getItem(ukey('isPremium_limit')) === 'true',
 };
 
 // ═══════════════════════════════════════
@@ -988,34 +994,10 @@ function initFirebase() {
   }
   document.getElementById('loginBtn').style.display = 'block';
 
-  // SSO: 허브에서 전달받은 auth_token으로 자동 로그인
-  (async function ssoAutoLogin() {
-    const params = new URLSearchParams(window.location.search);
-    const authToken = params.get('auth_token');
-    if (authToken && auth && !auth.currentUser) {
-      try {
-        const res = await fetch('/api/auth-exchange', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ id_token: authToken })
-        });
-        if (res.ok) {
-          const { custom_token } = await res.json();
-          await auth.signInWithCustomToken(custom_token);
-          // URL에서 token 파라미터 제거 (보안)
-          const cleanUrl = window.location.origin + window.location.pathname;
-          window.history.replaceState({}, '', cleanUrl);
-        }
-      } catch(e) {
-        console.error('SSO 자동 로그인 실패:', e);
-      }
-    }
-  })();
-
   auth.onAuthStateChanged(user => {
     fbUser = user;
-    isMaster = user && MASTER_EMAILS.includes(user.email);
     if (user) {
+      isMaster = MASTER_EMAILS.includes(user.email);
       document.getElementById('loginBtn').style.display = 'none';
       document.getElementById('userBadge').style.display = 'block';
       const name = user.displayName || user.email;
@@ -1023,6 +1005,7 @@ function initFirebase() {
       loadUserLocalData();
       loadFromFirestore();
       loadSolvedFromFirestore();
+      if (isMaster) { state.isPremium = true; }
       checkPremiumStatus();
       setTimeout(() => {
         ALL_TYPES.forEach(t => prefetchNextQuestion(t));
@@ -1052,7 +1035,6 @@ async function handleLogout() {
   if (confirm('로그아웃 하시겠습니까?')) {
     await auth.signOut();
     fbUser = null;
-    isMaster = false;
     state.stats = {total:0,correct:0,types:{},daily:{}};
     state.streak = 0;
     state.lastDate = '';
@@ -1069,8 +1051,7 @@ function loadUserLocalData() {
   state.streak = parseInt(localStorage.getItem(ukey('streak')) || '0');
   state.lastDate = localStorage.getItem(ukey('lastDate')) || '';
   state.badges = JSON.parse(localStorage.getItem(ukey('badges')) || '{}');
-  if (isMaster) { state.isPremium = true; }
-  else { state.isPremium = localStorage.getItem(ukey('isPremium_probstat')) === 'true'; }
+  state.isPremium = localStorage.getItem(ukey('isPremium_limit')) === 'true';
   updateStatsDisplay();
   updateStreak();
   updateFreeLimitStatus();
@@ -1146,7 +1127,7 @@ async function submitReferralCode() {
       rpScore: currentRP,
       referralCount: referralCount,
       premiumExpiry: premiumExpiry.toISOString(),
-      isPremium_probstat: true,
+      isPremium_limit: true,
       ...(giftEligible ? { pendingGift: firebase.firestore.FieldValue.increment(1) } : {}),
     });
 
@@ -1323,18 +1304,28 @@ async function loadFromFirestore() {
     const doc = await db.collection('users').doc(fbUser.uid).get();
     if (doc.exists) {
       const d = doc.data();
-      if (d.stats && d.stats.total > state.stats.total) {
-        state.stats.total = d.stats.total;
-        state.stats.correct = d.stats.correct;
-        state.stats.types = d.stats.types || {};
-        state.streak = d.streak || 0;
-        state.lastDate = d.lastDate || '';
-        localStorage.setItem(ukey('stats'), JSON.stringify(state.stats));
-        localStorage.setItem(ukey('streak'), state.streak);
-        localStorage.setItem(ukey('lastDate'), state.lastDate);
-        updateStatsDisplay();
-        updateStreak();
+      // Firestore를 항상 신뢰 소스로 사용
+      const serverTotal = (d.stats && d.stats.total) || 0;
+      const localTotal = state.stats.total || 0;
+      state.stats.total = serverTotal;
+      state.stats.correct = (d.stats && d.stats.correct) || 0;
+      state.stats.types = (d.stats && d.stats.types) || {};
+      state.streak = d.streak || 0;
+      state.lastDate = d.lastDate || '';
+      localStorage.setItem(ukey('stats'), JSON.stringify(state.stats));
+      localStorage.setItem(ukey('streak'), state.streak);
+      localStorage.setItem(ukey('lastDate'), state.lastDate);
+      if (serverTotal < localTotal) {
+        localStorage.removeItem('solvedQ');
+        localStorage.removeItem('wrongNotes');
+        localStorage.removeItem('adaptiveHistory');
+        localStorage.removeItem('masterProg');
+        localStorage.removeItem('badges');
       }
+      updateStatsDisplay();
+      updateStreak();
+      try { updateWeakTypeCard(); } catch(e) {}
+      try { updateFreeLimitStatus(); } catch(e) {}
       // 오늘의 daily 데이터 복원 (카운터 리셋 방지)
       const today = getKSTToday();
       if (d.todayTotal && d.todayTotal > 0) {
@@ -1386,6 +1377,8 @@ async function init() {
     const status = await res.json();
     state.hasServerKey = status.hasServerKey || false;
     state.questionCount = status.questionCount || 0;
+    window._questionCounts = status.typeCounts || {};
+    window._questionMap = status.qidTypeMap || {};
   } catch(e) {
     state.hasServerKey = false;
   }
@@ -1416,7 +1409,7 @@ function switchPage(pageId) {
   document.querySelectorAll('.tab-bar button').forEach(b => b.classList.remove('active'));
   document.getElementById('page-' + pageId).classList.add('active');
   if (event && event.currentTarget) event.currentTarget.classList.add('active');
-  if (pageId === 'home') { updateWeakTypeCard(); updateFreeLimitStatus(); updatePremiumBanner(); }
+  if (pageId === 'home') { state._typeTrainingMode = null; updateWeakTypeCard(); updateFreeLimitStatus(); updatePremiumBanner(); }
   if (pageId === 'stats') { updateStatsDisplay(); renderBadges(); updateReferralUI(); }
   if (pageId === 'wrong') renderWrongNotes();
   if (pageId === 'rank') loadLeaderboard();
@@ -1435,17 +1428,17 @@ function renderFormulas() {
   container.innerHTML = FORMULA_BANK.map((cat, ci) => `
     <div style="margin-bottom:16px;">
       <button onclick="toggleFormulaCategory(${ci})"
-        style="width:100%;text-align:left;padding:14px 16px;background:var(--card);border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:var(--shadow);color:var(--text);">
+        style="width:100%;text-align:left;padding:14px 16px;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.3);border-radius:12px;font-size:15px;font-weight:700;color:var(--text);cursor:pointer;">
         ${cat.category} (${cat.formulas.length})
       </button>
       <div id="formulaCat${ci}" style="display:none;margin-top:8px;">
         ${cat.formulas.map(f => `
-          <div style="background:var(--card);border-radius:10px;padding:14px;margin-bottom:8px;box-shadow:var(--shadow);">
-            <div style="font-size:14px;font-weight:700;color:var(--primary);margin-bottom:6px;">${f.name}</div>
-            <div style="font-size:16px;margin-bottom:6px;color:var(--text);line-height:1.6;">${f.formula}</div>
+          <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:14px;margin-bottom:8px;">
+            <div style="font-size:14px;font-weight:700;color:#6366f1;margin-bottom:6px;">${f.name}</div>
+            <div style="font-size:16px;margin-bottom:6px;color:var(--text);">${f.formula}</div>
             <div style="font-size:12px;color:var(--sub);margin-bottom:4px;">${f.description}</div>
-            <div style="font-size:12px;color:var(--accent);">예) ${f.example}</div>
-            ${f.tip ? `<div style="font-size:11px;color:#ffab40;margin-top:4px;">💡 ${f.tip}</div>` : ''}
+            <div style="font-size:12px;color:#f59e0b;">예) ${f.example}</div>
+            ${f.tip ? `<div style="font-size:11px;color:#6366f1;margin-top:4px;">💡 ${f.tip}</div>` : ''}
           </div>
         `).join('')}
       </div>
@@ -1475,7 +1468,6 @@ async function callClaude(prompt) {
   }
   if (fbUser) {
     headers['x-user-id'] = fbUser.uid;
-    headers['x-user-email'] = fbUser.email || '';
   }
 
   const response = await fetch('/api/claude', {
@@ -1500,114 +1492,124 @@ async function callClaude(prompt) {
 // ═══════════════════════════════════════
 // 문제 생성 프롬프트
 // ═══════════════════════════════════════
-const ALL_TYPES = ['permutation','combination','repeated','binomial','prob_basic','cond_prob','discrete_dist','normal_dist','estimation','killer'];
+const ALL_TYPES = ['limit_basic','limit_calc','limit_inf','limit_coeff','continuity','cont_property','intermediate','limit_special','composite','killer'];
 
 const PROMPTS = {
-  permutation: `한국 수능 수학 확률과통계 영역의 순열 문제를 1개 생성하세요.
-${getDifficultyPrompt('permutation')}
+  limit_basic: `한국 수능 수학 함수의 극한과 연속 영역의 함수의 극한 기본 문제를 1개 생성하세요.
+${getDifficultyPrompt('limit_basic')}
 ★ 규칙:
-- 서로 다른 n개에서 r개를 선택하여 나열하는 문제
-- 계산이 정확해야 함
-- KaTeX 수식 사용: $, $$, \\frac, \\binom, _nP_r 등
+- 좌극한, 우극한, 극한의 존재 조건
+- $\\lim_{x \\to a^-} f(x)$, $\\lim_{x \\to a^+} f(x)$
+- 극한이 존재할 조건: 좌극한 = 우극한
+- KaTeX 수식 사용: $, $$, \\lim, \\frac 등
 - 고등학교 ${state.grade}학년 수준
 
 반드시 아래 JSON으로만 출력:
-{"_type":"permutation","type":"순열","problem":"문제 본문 (KaTeX 수식 포함)","answerType":"choice 또는 short","choices":["①...","②...","③...","④...","⑤..."] 또는 null,"answer":정답인덱스(choice) 또는 정수(short),"explanation":"풀이 (KaTeX 수식 포함)"}`,
+{"_type":"limit_basic","type":"함수의 극한 기본","problem":"문제 본문 (KaTeX 수식 포함)","answerType":"choice 또는 short","choices":["①...","②...","③...","④...","⑤..."] 또는 null,"answer":정답인덱스(choice) 또는 정수(short),"explanation":"풀이 (KaTeX 수식 포함)"}`,
 
-  combination: `한국 수능 수학 확률과통계 영역의 조합 문제를 1개 생성하세요.
-${getDifficultyPrompt('combination')}
+  limit_calc: `한국 수능 수학 함수의 극한과 연속 영역의 극한값 계산 문제를 1개 생성하세요.
+${getDifficultyPrompt('limit_calc')}
 ★ 규칙:
-- 서로 다른 n개에서 r개를 선택하는 문제
-- 조건이 있는 조합 문제 (특정 원소 포함/제외 등)
+- 인수분해를 통한 0/0 부정형 해결
+- 유리화를 통한 극한값 계산
+- 치환을 활용한 극한 계산
 - KaTeX 수식 사용
 - 고등학교 ${state.grade}학년 수준
 
 반드시 아래 JSON으로만 출력:
-{"_type":"combination","type":"조합","problem":"문제 본문","answerType":"choice 또는 short","choices":["①...","②...","③...","④...","⑤..."] 또는 null,"answer":정답인덱스 또는 정수,"explanation":"풀이"}`,
+{"_type":"limit_calc","type":"극한값 계산","problem":"문제 본문","answerType":"choice 또는 short","choices":["①...","②...","③...","④...","⑤..."] 또는 null,"answer":정답인덱스 또는 정수,"explanation":"풀이"}`,
 
-  repeated: `한국 수능 수학 확률과통계 영역의 중복순열 또는 중복조합 문제를 1개 생성하세요.
-${getDifficultyPrompt('repeated')}
+  limit_inf: `한국 수능 수학 함수의 극한과 연속 영역의 무한대 극한 문제를 1개 생성하세요.
+${getDifficultyPrompt('limit_inf')}
 ★ 규칙:
-- 중복을 허용하여 선택/나열하는 문제
-- $_n\\Pi_r$ 또는 $_nH_r$ 활용
+- $x \\to \\infty$ 또는 $x \\to -\\infty$일 때 극한
+- 다항함수의 차수 비교, 최고차항 계수비
+- 무리함수의 무한대 극한 (유리화)
+- 발산 판정
 - KaTeX 수식 사용
 - 고등학교 ${state.grade}학년 수준
 
 반드시 아래 JSON으로만 출력:
-{"_type":"repeated","type":"중복순열·조합","problem":"문제 본문","answerType":"choice 또는 short","choices":["①...","②...","③...","④...","⑤..."] 또는 null,"answer":정답인덱스 또는 정수,"explanation":"풀이"}`,
+{"_type":"limit_inf","type":"무한대 극한","problem":"문제 본문","answerType":"choice 또는 short","choices":["①...","②...","③...","④...","⑤..."] 또는 null,"answer":정답인덱스 또는 정수,"explanation":"풀이"}`,
 
-  binomial: `한국 수능 수학 확률과통계 영역의 이항정리 문제를 1개 생성하세요.
-${getDifficultyPrompt('binomial')}
+  limit_coeff: `한국 수능 수학 함수의 극한과 연속 영역의 미정계수 결정 문제를 1개 생성하세요.
+${getDifficultyPrompt('limit_coeff')}
 ★ 규칙:
-- $(a+b)^n$ 전개에서 특정 항의 계수, 이항계수의 성질 활용
-- KaTeX 수식 사용: \\binom{n}{r}, $(x+y)^n$ 등
-- 고등학교 ${state.grade}학년 수준
-
-반드시 아래 JSON으로만 출력:
-{"_type":"binomial","type":"이항정리","problem":"문제 본문","answerType":"choice 또는 short","choices":["①...","②...","③...","④...","⑤..."] 또는 null,"answer":정답인덱스 또는 정수,"explanation":"풀이"}`,
-
-  prob_basic: `한국 수능 수학 확률과통계 영역의 확률 덧셈/곱셈 문제를 1개 생성하세요.
-${getDifficultyPrompt('prob_basic')}
-★ 규칙:
-- 확률의 덧셈정리, 곱셈정리, 여사건, 배반사건 활용
-- $P(A \\cup B)$, $P(A \\cap B)$, $P(A^c)$ 등
+- 극한이 존재하기 위한 조건에서 미정계수 결정
+- 0/0 부정형 조건: 분자가 0이어야 하는 조건
+- ∞/∞ 부정형에서 계수 결정
 - KaTeX 수식 사용
 - 고등학교 ${state.grade}학년 수준
 
 반드시 아래 JSON으로만 출력:
-{"_type":"prob_basic","type":"확률 덧셈·곱셈","problem":"문제 본문","answerType":"choice 또는 short","choices":["①...","②...","③...","④...","⑤..."] 또는 null,"answer":정답인덱스 또는 정수,"explanation":"풀이"}`,
+{"_type":"limit_coeff","type":"미정계수 결정","problem":"문제 본문","answerType":"choice 또는 short","choices":["①...","②...","③...","④...","⑤..."] 또는 null,"answer":정답인덱스 또는 정수,"explanation":"풀이"}`,
 
-  cond_prob: `한국 수능 수학 확률과통계 영역의 조건부 확률 문제를 1개 생성하세요.
-${getDifficultyPrompt('cond_prob')}
+  continuity: `한국 수능 수학 함수의 극한과 연속 영역의 함수의 연속 문제를 1개 생성하세요.
+${getDifficultyPrompt('continuity')}
 ★ 규칙:
-- 조건부 확률 $P(B|A) = \\frac{P(A \\cap B)}{P(A)}$
-- 베이즈 정리 활용 가능
-- 표 또는 트리 다이어그램으로 풀 수 있는 문제
+- 연속의 3조건: (1) $f(a)$ 존재, (2) $\\lim_{x \\to a} f(x)$ 존재, (3) $f(a) = \\lim_{x \\to a} f(x)$
+- 불연속점 찾기, 연속이 되기 위한 조건
+- 구간별로 정의된 함수의 연속성
 - KaTeX 수식 사용
 - 고등학교 ${state.grade}학년 수준
 
 반드시 아래 JSON으로만 출력:
-{"_type":"cond_prob","type":"조건부 확률","problem":"문제 본문","answerType":"choice 또는 short","choices":["①...","②...","③...","④...","⑤..."] 또는 null,"answer":정답인덱스 또는 정수,"explanation":"풀이"}`,
+{"_type":"continuity","type":"함수의 연속","problem":"문제 본문","answerType":"choice 또는 short","choices":["①...","②...","③...","④...","⑤..."] 또는 null,"answer":정답인덱스 또는 정수,"explanation":"풀이"}`,
 
-  discrete_dist: `한국 수능 수학 확률과통계 영역의 이산확률분포 문제를 1개 생성하세요.
-${getDifficultyPrompt('discrete_dist')}
+  cont_property: `한국 수능 수학 함수의 극한과 연속 영역의 연속함수의 성질 문제를 1개 생성하세요.
+${getDifficultyPrompt('cont_property')}
 ★ 규칙:
-- 확률변수 X의 확률분포표, 기댓값 $E(X)$, 분산 $V(X)$, 표준편차 $\\sigma(X)$
-- 이항분포 $B(n,p)$: $E(X)=np$, $V(X)=npq$
+- 닫힌 구간에서 연속함수의 최대·최소 정리
+- 구간별로 정의된 함수의 연속 조건
+- 연속함수의 사칙연산, 합성
 - KaTeX 수식 사용
 - 고등학교 ${state.grade}학년 수준
 
 반드시 아래 JSON으로만 출력:
-{"_type":"discrete_dist","type":"이산확률분포","problem":"문제 본문","answerType":"choice 또는 short","choices":["①...","②...","③...","④...","⑤..."] 또는 null,"answer":정답인덱스 또는 정수,"explanation":"풀이"}`,
+{"_type":"cont_property","type":"연속함수의 성질","problem":"문제 본문","answerType":"choice 또는 short","choices":["①...","②...","③...","④...","⑤..."] 또는 null,"answer":정답인덱스 또는 정수,"explanation":"풀이"}`,
 
-  normal_dist: `한국 수능 수학 확률과통계 영역의 정규분포 문제를 1개 생성하세요.
-${getDifficultyPrompt('normal_dist')}
+  intermediate: `한국 수능 수학 함수의 극한과 연속 영역의 중간값 정리 문제를 1개 생성하세요.
+${getDifficultyPrompt('intermediate')}
 ★ 규칙:
-- 정규분포 $N(m, \\sigma^2)$와 표준정규분포 $N(0,1)$
-- 표준화: $Z = \\frac{X-m}{\\sigma}$
-- 표준정규분포표 활용 ($P(0 \\leq Z \\leq z)$ 값 제시)
+- 중간값 정리: 연속함수 $f$가 $f(a) \\neq f(b)$이면 $f(a)$와 $f(b)$ 사이 모든 값을 가짐
+- 근의 존재성 증명, 방정식의 실근 개수
+- 부동점 정리: $f(x) = x$인 점의 존재
 - KaTeX 수식 사용
 - 고등학교 ${state.grade}학년 수준
 
 반드시 아래 JSON으로만 출력:
-{"_type":"normal_dist","type":"정규분포","problem":"문제 본문 (표준정규분포표 값 포함)","answerType":"choice 또는 short","choices":["①...","②...","③...","④...","⑤..."] 또는 null,"answer":정답인덱스 또는 정수,"explanation":"풀이"}`,
+{"_type":"intermediate","type":"중간값 정리","problem":"문제 본문","answerType":"choice 또는 short","choices":["①...","②...","③...","④...","⑤..."] 또는 null,"answer":정답인덱스 또는 정수,"explanation":"풀이"}`,
 
-  estimation: `한국 수능 수학 확률과통계 영역의 통계적 추정 문제를 1개 생성하세요.
-${getDifficultyPrompt('estimation')}
+  limit_special: `한국 수능 수학 함수의 극한과 연속 영역의 특수 극한 문제를 1개 생성하세요.
+${getDifficultyPrompt('limit_special')}
 ★ 규칙:
-- 모평균의 추정, 신뢰구간, 표본평균의 분포
-- $\\bar{X} \\sim N(m, \\frac{\\sigma^2}{n})$
-- 신뢰도 95%, 99% 등 활용
+- $\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$
+- $\\lim_{x \\to 0} \\frac{\\tan x}{x} = 1$
+- $\\lim_{x \\to \\infty} (1 + \\frac{1}{x})^x = e$
+- 자연상수 $e$ 관련 극한
 - KaTeX 수식 사용
 - 고등학교 ${state.grade}학년 수준
 
 반드시 아래 JSON으로만 출력:
-{"_type":"estimation","type":"통계적 추정","problem":"문제 본문","answerType":"choice 또는 short","choices":["①...","②...","③...","④...","⑤..."] 또는 null,"answer":정답인덱스 또는 정수,"explanation":"풀이"}`,
+{"_type":"limit_special","type":"특수 극한","problem":"문제 본문","answerType":"choice 또는 short","choices":["①...","②...","③...","④...","⑤..."] 또는 null,"answer":정답인덱스 또는 정수,"explanation":"풀이"}`,
 
-  killer: `한국 수능 수학 확률과통계 영역의 고난도 복합 문제를 1개 생성하세요.
+  composite: `한국 수능 수학 함수의 극한과 연속 영역의 합성함수 극한 문제를 1개 생성하세요.
+${getDifficultyPrompt('composite')}
+★ 규칙:
+- 합성함수 $f(g(x))$의 극한
+- 절댓값 함수 $|f(x)|$의 극한과 연속
+- 가우스 함수 $[x]$의 극한
+- 복합 함수의 좌극한·우극한 분석
+- KaTeX 수식 사용
+- 고등학교 ${state.grade}학년 수준
+
+반드시 아래 JSON으로만 출력:
+{"_type":"composite","type":"합성함수 극한","problem":"문제 본문","answerType":"choice 또는 short","choices":["①...","②...","③...","④...","⑤..."] 또는 null,"answer":정답인덱스 또는 정수,"explanation":"풀이"}`,
+
+  killer: `한국 수능 수학 함수의 극한과 연속 영역의 고난도 복합 문제를 1개 생성하세요.
 ${getDifficultyPrompt('killer')}
 ★ 규칙:
-- 여러 개념이 복합적으로 출제 (순열+확률, 조합+분포 등)
+- 여러 개념이 복합적으로 출제 (극한+연속, 미정계수+중간값 정리 등)
 - 수능 29~30번 수준의 킬러 문항
 - 다단계 풀이가 필요
 - KaTeX 수식 사용
@@ -1618,24 +1620,17 @@ ${getDifficultyPrompt('killer')}
 };
 
 const TYPE_NAMES = {
-  permutation: '순열', combination: '조합',
-  repeated: '중복순열·조합', binomial: '이항정리',
-  prob_basic: '확률 덧셈·곱셈', cond_prob: '조건부 확률',
-  discrete_dist: '이산확률분포', normal_dist: '정규분포',
-  estimation: '통계적 추정', killer: '복합 킬러'
+  limit_basic:'함수의 극한 기본', limit_calc:'극한값 계산', limit_inf:'무한대 극한',
+  limit_coeff:'미정계수 결정', continuity:'함수의 연속', cont_property:'연속함수의 성질',
+  intermediate:'중간값 정리', limit_special:'특수 극한', composite:'합성함수 극한', killer:'복합 킬러'
 };
 
 const TYPE_INSTRUCTIONS = {
-  permutation: '다음 순열 문제를 풀어보세요.',
-  combination: '다음 조합 문제를 풀어보세요.',
-  repeated: '다음 중복순열/중복조합 문제를 풀어보세요.',
-  binomial: '다음 이항정리 문제를 풀어보세요.',
-  prob_basic: '다음 확률 문제를 풀어보세요.',
-  cond_prob: '다음 조건부 확률 문제를 풀어보세요.',
-  discrete_dist: '다음 확률분포 문제를 풀어보세요.',
-  normal_dist: '다음 정규분포 문제를 풀어보세요.',
-  estimation: '다음 통계적 추정 문제를 풀어보세요.',
-  killer: '다음 고난도 문제를 풀어보세요.'
+  limit_basic:'다음 함수의 극한 기본 문제를 풀어보세요.', limit_calc:'다음 극한값 계산 문제를 풀어보세요.',
+  limit_inf:'다음 무한대 극한 문제를 풀어보세요.', limit_coeff:'다음 미정계수 결정 문제를 풀어보세요.',
+  continuity:'다음 함수의 연속 문제를 풀어보세요.', cont_property:'다음 연속함수의 성질 문제를 풀어보세요.',
+  intermediate:'다음 중간값 정리 문제를 풀어보세요.', limit_special:'다음 특수 극한 문제를 풀어보세요.',
+  composite:'다음 합성함수 극한 문제를 풀어보세요.', killer:'다음 고난도 문제를 풀어보세요.'
 };
 
 // ═══════════════════════════════════════
@@ -1667,17 +1662,17 @@ function updateWeakTypeCard() {
 
   card.style.display = 'block';
   const top = weak.slice(0, 3);
-  const typeEmojis = { permutation:'🎲', combination:'🎯', repeated:'🔄', binomial:'📊', prob_basic:'➕', cond_prob:'🔀', discrete_dist:'📈', normal_dist:'🔔', estimation:'📉', killer:'💀' };
+  const typeEmojis = { limit_basic:'📐', limit_calc:'🔢', limit_inf:'♾️', limit_coeff:'🔍', continuity:'📈', cont_property:'⚡', intermediate:'🎯', limit_special:'🌟', composite:'🔗', killer:'💀' };
 
-  card.innerHTML = `<div style="background:linear-gradient(135deg,#fff3e0,#ffe0b2); border-radius:14px; padding:16px; box-shadow:var(--shadow);">
+  card.innerHTML = `<div style="background:rgba(255,152,0,0.08); border:1px solid rgba(255,152,0,0.3); border-radius:14px; padding:16px; box-shadow:var(--shadow);">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h3 style="font-size:15px; font-weight:700; color:#e65100;">⚠️ 취약 유형 발견</h3>
+      <h3 style="font-size:15px; font-weight:700; color:#065f46;">⚠️ 취약 유형 발견</h3>
       <button onclick="startWeakTraining()" style="background:#e65100; color:#fff; border:none; padding:6px 14px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer;">집중 훈련 →</button>
     </div>
     ${top.map(w => `<div style="display:flex; align-items:center; gap:8px; padding:6px 0;">
       <span style="font-size:16px;">${typeEmojis[w.type] || '📝'}</span>
-      <span style="font-size:13px; font-weight:600; flex:1;">${TYPE_NAMES[w.type]}</span>
-      <span style="font-size:13px; font-weight:700; color:${w.pct < 50 ? 'var(--wrong)' : '#e65100'};">${w.pct}%</span>
+      <span style="font-size:13px; font-weight:600; flex:1; color:#e0e0e0;">${TYPE_NAMES[w.type] || w.type}</span>
+      <span style="font-size:13px; font-weight:700; color:${w.pct < 50 ? '#ef4444' : '#fb923c'};">${w.pct}%</span>
       <span style="font-size:11px; color:var(--sub);">(${w.correct}/${w.total})</span>
     </div>`).join('')}
   </div>`;
@@ -1705,6 +1700,11 @@ function getDifficulty(type) {
 
 // 레벨별 타이머
 const LEVEL_TIMER = { lv1: 30, lv2: 60, lv3: 120, lv4: 180 };
+const TYPE_BASE_TIME = {
+  limit_basic: 60, limit_calc: 60, limit_inf: 90, limit_coeff: 90,
+  continuity: 90, cont_property: 120, intermediate: 90,
+  limit_special: 120, composite: 120, killer: 180
+};
 const LEVEL_LABELS = {
   lv1: { icon: '🟢', name: '개념 확인', color: '#2e7d32' },
   lv2: { icon: '🔵', name: '기초 적용', color: '#1565c0' },
@@ -1752,6 +1752,78 @@ function saveSolvedQuestion(q) {
   }
 }
 
+function resetTypeSolved(type) {
+  if (!confirm((TYPE_NAMES[type]||type) + ' 유형의 풀이 기록을 초기화합니다.\n다시 처음부터 풀 수 있습니다.')) return;
+  const qidMap = window._questionMap || {};
+  solvedQuestions = solvedQuestions.filter(qid => {
+    const q = qidMap[qid];
+    return !q || q._type !== type;
+  });
+  localStorage.setItem('solvedQ', JSON.stringify(solvedQuestions));
+  if (db && fbUser) {
+    db.collection('users').doc(fbUser.uid).set({ solvedQ: solvedQuestions }, { merge: true }).catch(() => {});
+  }
+  renderMasterCurriculum();
+}
+
+function resetAllSolved() {
+  if (!confirm('모든 풀이 기록을 초기화합니다.\n모든 문제를 처음부터 다시 풀 수 있습니다.')) return;
+  solvedQuestions = [];
+  localStorage.setItem('solvedQ', JSON.stringify(solvedQuestions));
+  if (db && fbUser) {
+    db.collection('users').doc(fbUser.uid).set({ solvedQ: [] }, { merge: true }).catch(() => {});
+  }
+  renderMasterCurriculum();
+}
+
+// ═══════════════════════════════════════
+// 적응형 난이도 자동 조절
+// ═══════════════════════════════════════
+function getAdaptiveDifficulty(type) {
+  var history = JSON.parse(localStorage.getItem('adaptiveHistory') || '{}');
+  var recent = (history[type] || []).slice(-10);
+  if (recent.length < 3) return 'lv1';
+  var correct = recent.filter(function(x){ return x === 1; }).length;
+  var pct = Math.round(correct / recent.length * 100);
+  if (pct >= 90) return 'lv4';
+  if (pct >= 70) return 'lv3';
+  if (pct >= 50) return 'lv2';
+  return 'lv1';
+}
+
+function getOverallAdaptiveDifficulty() {
+  var history = JSON.parse(localStorage.getItem('adaptiveHistory') || '{}');
+  var all = [];
+  for (var t in history) { all = all.concat(history[t].slice(-10)); }
+  var recent = all.slice(-15);
+  if (recent.length < 3) return 'lv1';
+  var correct = recent.filter(function(x){ return x === 1; }).length;
+  var pct = Math.round(correct / recent.length * 100);
+  if (pct >= 90) return 'lv4';
+  if (pct >= 70) return 'lv3';
+  if (pct >= 50) return 'lv2';
+  return 'lv1';
+}
+
+function recordAdaptiveHistory(type, correct) {
+  var history = JSON.parse(localStorage.getItem('adaptiveHistory') || '{}');
+  if (!history[type]) history[type] = [];
+  history[type].push(correct ? 1 : 0);
+  if (history[type].length > 30) history[type] = history[type].slice(-30);
+  localStorage.setItem('adaptiveHistory', JSON.stringify(history));
+}
+
+function getAdaptiveLabel(type) {
+  var history = JSON.parse(localStorage.getItem('adaptiveHistory') || '{}');
+  var recent = (history[type] || []).slice(-10);
+  if (recent.length < 3) return { diff: 'lv2', label: '🟠 중 (데이터 수집 중)', pct: 0, total: recent.length };
+  var correct = recent.filter(function(x){ return x === 1; }).length;
+  var pct = Math.round(correct / recent.length * 100);
+  var diff = getAdaptiveDifficulty(type);
+  var labels = { lv1: '🟢 하', lv2: '🟠 중', lv3: '🔴 상' };
+  return { diff: diff, label: labels[diff] + ' (최근 ' + recent.length + '문제 ' + pct + '%)', pct: pct, total: recent.length };
+}
+
 async function getFromBank(type) {
   try {
     const uid = fbUser ? fbUser.uid : '';
@@ -1762,7 +1834,7 @@ async function getFromBank(type) {
       body: JSON.stringify({
         type: type, count: 1, uid: uid,
         exclude: solvedQuestions.slice(-500),
-        difficulty: state.currentLevel || '',
+        difficulty: state.currentLevel || (state._masterType ? getAdaptiveDifficulty(type) : getOverallAdaptiveDifficulty()),
       }),
     });
     if (res.ok) {
@@ -1791,7 +1863,7 @@ async function getFromBank(type) {
 }
 
 async function generateOneQuestion(type) {
-  const prompt = PROMPTS[type] || PROMPTS['permutation'];
+  const prompt = PROMPTS[type] || PROMPTS['limit_basic'];
   const response = await callClaude(prompt);
   const jsonMatch = response.match(/\{[\s\S]*\}/);
   if (!jsonMatch) throw new Error('JSON 파싱 실패');
@@ -1911,15 +1983,6 @@ async function checkFreeLimit() {
 function updateFreeLimitStatus() {
   const el = document.getElementById('freeLimitStatus');
   if (!el) return;
-  if (isMaster) {
-    el.innerHTML = '<div style="background:linear-gradient(135deg,rgba(255,215,0,0.15),rgba(255,100,0,0.1));border:1.5px solid rgba(255,215,0,0.4);border-radius:14px;padding:14px 16px;">'
-      + '<div style="display:flex;align-items:center;gap:10px;">'
-      + '<span style="font-size:24px;">🔑</span>'
-      + '<div><div style="font-size:14px;font-weight:800;color:#ffd700;">Master</div>'
-      + '<div style="font-size:12px;color:#aaa;">무제한</div>'
-      + '</div></div></div>';
-    return;
-  }
   const todayCount = getTodayQuizCount();
   const limit = state.isPremium ? PREMIUM_DAILY_LIMIT : FREE_DAILY_LIMIT;
   const remain = Math.max(0, limit - todayCount);
@@ -1946,7 +2009,7 @@ function updateFreeLimitStatus() {
 // 수능 대비: 프리미엄만 가능
 async function tryStartExam() {
   if (requireLogin()) return;
-  if (!state.isPremium) {
+  if (!state.isPremium && !isMaster) {
     document.getElementById('paymentModal').classList.add('active');
     return;
   }
@@ -1965,16 +2028,16 @@ async function tryStartUnit() {
 // 순차 마스터 커리큘럼
 // ═══════════════════════════════════════
 const MASTER_UNITS = [
-  { type: 'permutation',   emoji: '🎲', name: '순열',          desc: '경우의 수와 순열' },
-  { type: 'combination',   emoji: '🎯', name: '조합',          desc: '조합과 이항계수' },
-  { type: 'repeated',      emoji: '🔄', name: '중복순열·조합',  desc: '중복 허용 선택' },
-  { type: 'binomial',      emoji: '📊', name: '이항정리',       desc: '전개식과 계수' },
-  { type: 'prob_basic',    emoji: '➕', name: '확률 덧셈·곱셈', desc: '확률의 기본 성질' },
-  { type: 'cond_prob',     emoji: '🔀', name: '조건부 확률',    desc: '베이즈 정리' },
-  { type: 'discrete_dist', emoji: '📈', name: '이산확률분포',   desc: '기댓값과 분산' },
-  { type: 'normal_dist',   emoji: '🔔', name: '정규분포',       desc: '표준화와 확률' },
-  { type: 'estimation',    emoji: '📉', name: '통계적 추정',    desc: '신뢰구간' },
-  { type: 'killer',        emoji: '💀', name: '복합 킬러',      desc: '개념 융합' },
+  {type:'limit_basic',emoji:'📐',name:'함수의 극한 기본',desc:'좌극한·우극한·극한 존재'},
+  {type:'limit_calc',emoji:'🔢',name:'극한값 계산',desc:'인수분해·유리화·치환'},
+  {type:'limit_inf',emoji:'♾️',name:'무한대 극한',desc:'발산·차수비교·무리함수'},
+  {type:'limit_coeff',emoji:'🔍',name:'미정계수 결정',desc:'0/0조건·∞/∞조건'},
+  {type:'continuity',emoji:'📈',name:'함수의 연속',desc:'연속3조건·불연속점'},
+  {type:'cont_property',emoji:'⚡',name:'연속함수의 성질',desc:'최대최소·구간별정의'},
+  {type:'intermediate',emoji:'🎯',name:'중간값 정리',desc:'근의존재·부동점'},
+  {type:'limit_special',emoji:'🌟',name:'특수 극한',desc:'sinx/x·자연상수e'},
+  {type:'composite',emoji:'🔗',name:'합성함수 극한',desc:'합성·절댓값·가우스'},
+  {type:'killer',emoji:'💀',name:'킬러 문항',desc:'복합 고난도'},
 ];
 
 function getMasterProg() {
@@ -1985,12 +2048,22 @@ function saveMasterProg(p) {
 }
 
 function getUnitLevel(type) {
-  const p = getMasterProg()[type] || {};
-  for (const lv of ['lv1','lv2','lv3','lv4']) {
-    const d = p[lv] || {t:0,c:0};
-    if (d.t < 3 || d.c/d.t < 0.8) return lv;
-  }
-  return 'done';
+  const totalByType = (window._questionCounts || {})[type] || 0;
+  const solvedByType = solvedQuestions.filter(qid => {
+    const q = (window._questionMap || {})[qid];
+    return q && q._type === type;
+  }).length;
+  if (totalByType > 0 && solvedByType >= totalByType) return 'done';
+  return getAdaptiveDifficulty(type);
+}
+
+function getUnitProgress(type) {
+  const totalByType = (window._questionCounts || {})[type] || 0;
+  const solvedByType = solvedQuestions.filter(qid => {
+    const q = (window._questionMap || {})[qid];
+    return q && q._type === type;
+  }).length;
+  return { solved: solvedByType, total: totalByType };
 }
 
 function renderMasterCurriculum() {
@@ -2007,24 +2080,14 @@ function renderMasterCurriculum() {
       const u = MASTER_UNITS[i];
       const curLv = getUnitLevel(u.type);
       const done = curLv === 'done';
-      const ud = prog[u.type] || {};
+      const prog2 = getUnitProgress(u.type);
+      const pct = prog2.total > 0 ? Math.round(prog2.solved / prog2.total * 100) : 0;
 
-      let dots = '';
-      const lvList = ['lv1','lv2','lv3','lv4'];
-      for (let j = 0; j < lvList.length; j++) {
-        const lv = lvList[j];
-        const d = ud[lv] || {t:0,c:0};
-        const ok = d.t >= 3 && (d.t > 0 ? d.c/d.t : 0) >= 0.8;
-        const cur = lv === curLv;
-        let style = 'display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:10px;margin-right:2px;';
-        if (ok) style += 'background:' + lvC[lv] + ';color:#fff;';
-        else if (cur) style += 'border:2px solid ' + lvC[lv] + ';color:' + lvC[lv] + ';background:#fff;';
-        else style += 'background:#eee;color:#ccc;';
-        dots += '<span style="' + style + '">' + (ok ? '✓' : lvI[lv]) + '</span>';
-      }
+      let dots = '<span style="font-size:11px;color:#aaa;">' + prog2.solved + '/' + prog2.total + ' (' + pct + '%)</span>';
 
-      const col = done ? '#2e7d32' : (lvC[curLv] || '#0055d4');
-      const label = done ? '복습' : (lvN[curLv] || '시작');
+      const adaptLv = done ? 'lv1' : curLv;
+      const col = done ? '#2e7d32' : (lvC[adaptLv] || '#0055d4');
+      const label = done ? '✅ 완료' : (lvN[adaptLv] || '시작');
       const emoji = done ? '✅' : u.emoji;
 
       html += '<button onclick="startMasterUnit(\'' + u.type + '\')" style="width:100%;padding:14px 16px;border:none;border-radius:14px;background:var(--card);text-align:left;cursor:pointer;box-shadow:var(--shadow);border-left:4px solid ' + col + ';">'
@@ -2032,7 +2095,7 @@ function renderMasterCurriculum() {
         + '<span style="font-size:24px;">' + emoji + '</span>'
         + '<div style="flex:1;">'
         + '<div style="font-size:13px;font-weight:700;">' + (i+1) + '. ' + u.name + ' <span style="font-size:11px;color:var(--sub);font-weight:400;">' + u.desc + '</span></div>'
-        + '<div style="margin-top:5px;">' + dots + '</div>'
+        + '<div style="margin-top:5px;">' + dots + (true ? '<span onclick="event.stopPropagation();resetTypeSolved(\'' + u.type + '\')" style="font-size:11px;color:#f97316;cursor:pointer;padding:2px 8px;border:1px solid rgba(249,115,22,0.3);border-radius:6px;margin-left:6px;">복습</span>' : '') + '</div>'
         + '</div>'
         + '<span style="font-size:12px;font-weight:700;color:' + col + ';">' + label + ' →</span>'
         + '</div></button>';
@@ -2046,15 +2109,14 @@ function renderMasterCurriculum() {
 }
 
 async function startMasterUnit(type) {
-  if (!checkFreeLimit()) return;
-  const lv = getUnitLevel(type);
-  const targetLv = lv === 'done' ? 'lv1' : lv;
+  if (!(await checkFreeLimit())) return;
+  const adaptiveLv = getAdaptiveDifficulty(type);
   // lv3, lv4는 프리미엄 필요
-  if ((targetLv === 'lv3' || targetLv === 'lv4') && !state.isPremium) {
+  if ((adaptiveLv === 'lv3' || adaptiveLv === 'lv4') && !state.isPremium && !isMaster) {
     document.getElementById('paymentModal').classList.add('active');
     return;
   }
-  state.currentLevel = targetLv;
+  state.currentLevel = adaptiveLv;
   localStorage.setItem('currentLevel', state.currentLevel);
   state._masterType = type;
   state._masterNoExclude = true; // 단원학습은 exclude 없이 (문제 수 적으므로)
@@ -2069,7 +2131,7 @@ async function startMasterUnit(type) {
     const res = await fetch('/api/questions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: type, count: 10, difficulty: targetLv }),
+      body: JSON.stringify({ type: type, count: 10, difficulty: adaptiveLv }),
     });
     let questions = [];
     if (res.ok) questions = await res.json();
@@ -2131,7 +2193,7 @@ function closePanel() {
 
 function setDailyLevel(lv) {
   // lv3, lv4는 프리미엄 필요
-  if ((lv === 'lv3' || lv === 'lv4') && !state.isPremium) {
+  if ((lv === 'lv3' || lv === 'lv4') && !state.isPremium && !isMaster) {
     document.getElementById('paymentModal').classList.add('active');
     return;
   }
@@ -2154,6 +2216,7 @@ async function startDailyRandom(n) {
   quizQueue = [];
   for (let i = 0; i < n; i++) quizQueue.push(pool[Math.floor(Math.random()*pool.length)]);
   state.currentQuestionIndex = 0;
+  state.currentLevel = '';  // 적응형 난이도 사용
   state._masterType = null; state._masterQuestions = null;
   switchToQuizPage();
   await loadQuestion(quizQueue[0]);
@@ -2162,8 +2225,10 @@ async function startDailyRandom(n) {
 async function startDailyQuiz() { await startDailyRandom(5); }
 
 async function startTypeTraining(type) {
-  quizQueue = [type, type, type, type, type];
+  state._typeTrainingMode = type;
+  quizQueue = [type];
   state.currentQuestionIndex = 0;
+  state.currentLevel = '';  // 적응형 난이도 사용
   state._masterType = null; state._masterQuestions = null;
   switchToQuizPage();
   await loadQuestion(type);
@@ -2178,11 +2243,11 @@ async function startLevelTraining(level) {
 // ═══ 실력 진단 프로토콜 ═══
 // 3라운드: basic, intermediate, advanced
 const DIAG_ROUNDS = [
-  ['permutation','combination','repeated'],
-  ['prob_basic','binomial','cond_prob'],
-  ['discrete_dist','normal_dist','estimation'],
+  ['limit_basic','limit_calc','limit_inf'],
+  ['limit_coeff','continuity','cont_property'],
+  ['intermediate','limit_special','composite'],
 ];
-const DIAG_ROUND_NAMES = ['기초 (순열/조합/중복)','중급 (확률/이항/조건부)','고급 (분포/정규/추정)'];
+const DIAG_ROUND_NAMES = ['기초 (극한기본/극한계산/무한대극한)','중급 (미정계수/연속/연속함수성질)','고급 (중간값정리/특수극한/합성함수)'];
 
 async function startDiagnosis() {
   state._diagMode = true;
@@ -2198,21 +2263,21 @@ function showDiagIntro() {
   document.getElementById('quizLoading').innerHTML = `
     <div style="text-align:center;max-width:420px;margin:0 auto;">
       <p style="font-size:48px;margin-bottom:8px;">📋</p>
-      <h2 style="font-size:28px;font-weight:900;color:var(--primary);margin-bottom:8px;">확률과통계 실력 진단</h2>
+      <h2 style="font-size:28px;font-weight:900;color:var(--primary);margin-bottom:8px;">극한과 연속 실력 진단</h2>
       <p style="font-size:14px;color:var(--sub);margin-bottom:20px;">3라운드 9문제로 실력을 진단합니다.</p>
 
       <div style="text-align:left;margin-bottom:20px;">
         <div style="background:rgba(21,101,192,0.1);border-radius:10px;padding:12px;margin-bottom:8px;">
           <span style="font-weight:700;color:#1565c0;">라운드 1 — 기초</span>
-          <p style="font-size:13px;color:var(--sub);margin-top:4px;">순열 · 조합 · 중복순열/조합</p>
+          <p style="font-size:13px;color:var(--sub);margin-top:4px;">함수의 극한 기본 · 극한값 계산 · 무한대 극한</p>
         </div>
         <div style="background:rgba(230,81,0,0.08);border-radius:10px;padding:12px;margin-bottom:8px;">
           <span style="font-weight:700;color:#e65100;">라운드 2 — 중급</span>
-          <p style="font-size:13px;color:var(--sub);margin-top:4px;">확률 덧셈곱셈 · 이항정리 · 조건부확률</p>
+          <p style="font-size:13px;color:var(--sub);margin-top:4px;">미정계수 결정 · 함수의 연속 · 연속함수의 성질</p>
         </div>
         <div style="background:rgba(198,40,40,0.08);border-radius:10px;padding:12px;">
           <span style="font-weight:700;color:#c62828;">라운드 3 — 고급</span>
-          <p style="font-size:13px;color:var(--sub);margin-top:4px;">이산확률분포 · 정규분포 · 통계적추정</p>
+          <p style="font-size:13px;color:var(--sub);margin-top:4px;">중간값 정리 · 특수 극한 · 합성함수 극한</p>
         </div>
       </div>
 
@@ -2570,7 +2635,7 @@ function submitAnswer() {
       <h4>${correct ? '✅ 정답!' : '❌ 오답'}</h4>
       <p><span class="correct-label">정답: ${q.answer}</span></p>
       ${!correct ? `<p><span class="wrong-label">입력한 답: ${state.selectedChoice}</span></p>` : ''}
-      <p>${q.explanation || ''}</p>
+      <div>${mdToHtml(q.explanation || '')}</div>
     `;
     renderKaTeX(expDiv);
 
@@ -2581,7 +2646,8 @@ function submitAnswer() {
     document.getElementById('submitBtn').style.display = 'none';
     document.getElementById('afterAnswerBtns').style.display = 'flex';
     document.getElementById('nextBtn').textContent =
-      state.currentQuestionIndex < quizQueue.length - 1 ? '다음 문제 →' : '완료 🎉';
+      state._typeTrainingMode ? '다음 문제 →' :
+      state.currentQuestionIndex < quizQueue.length - 1 ? '다음 문제 →' : '다음 문제 →';
   } else {
     // 객관식
     if (state.answered || state.selectedChoice < 0) return;
@@ -2603,7 +2669,7 @@ function submitAnswer() {
     expDiv.innerHTML = `
       <h4>${correct ? '✅ 정답!' : '❌ 오답'}</h4>
       <p><span class="correct-label">정답: ${q.choices[q.answer]}</span></p>
-      <p>${q.explanation || ''}</p>
+      <div>${mdToHtml(q.explanation || '')}</div>
       ${!correct && q.wrong_explanations && q.wrong_explanations[state.selectedChoice] ?
         `<p style="margin-top:8px;"><span class="wrong-label">선택한 답이 틀린 이유:</span><br>${q.wrong_explanations[state.selectedChoice]}</p>` : ''}
     `;
@@ -2616,13 +2682,19 @@ function submitAnswer() {
     document.getElementById('submitBtn').style.display = 'none';
     document.getElementById('afterAnswerBtns').style.display = 'flex';
     document.getElementById('nextBtn').textContent =
-      state.currentQuestionIndex < quizQueue.length - 1 ? '다음 문제 →' : '완료 🎉';
+      state._typeTrainingMode ? '다음 문제 →' :
+      state.currentQuestionIndex < quizQueue.length - 1 ? '다음 문제 →' : '다음 문제 →';
   }
 }
 
 async function nextQuestion() {
-  if (!state._diagMode && !checkFreeLimit()) return;
+  if (!state._diagMode && !state._typeTrainingMode && !checkFreeLimit()) return;
   state.currentQuestionIndex++;
+  // 단원학습: 무제한 계속
+  if (state._typeTrainingMode) {
+    await loadQuestion(state._typeTrainingMode);
+    return;
+  }
   if (state.currentQuestionIndex < quizQueue.length) {
     if (state._diagMode) {
       showDiagTypeIntro(state._diagRound, state.currentQuestionIndex);
@@ -2657,6 +2729,14 @@ async function nextQuestion() {
         </div>`;
       return;
     }
+    // 수능대비 모드: 유형 순환하며 계속 출제
+    if (!state._diagMode && !state._typeTrainingMode) {
+      const allTypes = ALL_TYPES;
+      const nextType = allTypes[state.currentQuestionIndex % allTypes.length];
+      quizQueue.push(nextType);
+      await loadQuestion(nextType);
+      return;
+    }
     switchPage('home');
     document.querySelectorAll('.tab-bar button')[0].classList.add('active');
   }
@@ -2682,6 +2762,8 @@ function playWarningBeep() {
 }
 
 function calcTimer(q) {
+  const type = q._type || '';
+  if (TYPE_BASE_TIME[type]) return TYPE_BASE_TIME[type];
   const lv = q.difficulty || state.currentLevel || 'lv2';
   return LEVEL_TIMER[lv] || 90;
 }
@@ -2931,7 +3013,7 @@ async function generateSimilarQuestion() {
   document.getElementById('quizContent').style.display = 'none';
 
   const problemClean = (note.problem || '').replace(/<[^>]*>/g, '').substring(0, 300);
-  const prompt = `아래는 학생이 틀린 한국 수능 수학 확률과통계 문제입니다. 이 문제와 같은 유형, 비슷한 난이도, 비슷한 구조로 새로운 문제를 1개 생성하세요.
+  const prompt = `아래는 학생이 틀린 한국 수능 수학 함수의 극한과 연속 문제입니다. 이 문제와 같은 유형, 비슷한 난이도, 비슷한 구조로 새로운 문제를 1개 생성하세요.
 
 [틀린 문제 정보]
 - 유형: ${note.typeName}
@@ -2973,6 +3055,7 @@ async function generateSimilarQuestion() {
 const DIFFICULTY_SCORE = { lv1: 1, lv2: 2, lv3: 3, lv4: 5 };
 
 function updateStats(type, correct) {
+  recordAdaptiveHistory(type, correct);
   recordDiagResult(type, correct);
   state.stats.total++;
   if (correct) state.stats.correct++;
@@ -3342,7 +3425,7 @@ function updateMembershipUI() {
     info.innerHTML = `
       <div style="background:#fff8e1; border-radius:10px; padding:14px; font-size:13px; line-height:1.7;">
         <div style="font-weight:700; margin-bottom:4px;">💎 프리미엄 회원</div>
-        <div>✅ 수능 대비 + 단원 학습 무제한</div>
+        <div>✅ 수능 대비 + 단원 학습 하루 30문제</div>
         <div>✅ Lv.1~4 전 레벨 사용권</div>
       </div>`;
   } else {
@@ -3371,12 +3454,12 @@ function updatePremiumBanner() {
   var el = document.getElementById('premiumBanner');
   if (!el) return;
   if (state.isPremium) { el.innerHTML = ''; return; }
-  el.innerHTML = '<div style="background:rgba(168,85,247,0.08);border:1.5px solid rgba(168,85,247,0.4);border-radius:14px;padding:14px 16px;cursor:pointer;" onclick="showPaymentInfo()">'
+  el.innerHTML = '<div style="background:rgba(99,102,241,0.08);border:1.5px solid rgba(99,102,241,0.4);border-radius:14px;padding:14px 16px;cursor:pointer;" onclick="showPaymentInfo()">'
     + '<div style="display:flex;align-items:center;gap:12px;">'
     + '<span style="font-size:24px;">💎</span>'
     + '<div style="flex:1;">'
-    + '<div style="font-size:13px;font-weight:700;color:#c084fc;margin-bottom:2px;">프리미엄 · 월 5,500원 (허브에서 구독)</div>'
-    + '<div style="font-size:11px;color:var(--sub);line-height:1.5;">수능 대비 + 무제한 + 전 레벨 · <span style="color:#a855f7;">허브에서 구독</span></div>'
+    + '<div style="font-size:13px;font-weight:700;color:#6366f1;margin-bottom:2px;">프리미엄 · 월 5,500원 (허브에서 구독)</div>'
+    + '<div style="font-size:11px;color:var(--sub);line-height:1.5;">수능 대비 + 하루 30문제 + 전 레벨 · <span style="color:#6366f1;">허브에서 구독</span></div>'
     + '</div>'
     + '</div></div>';
 }
@@ -3398,8 +3481,8 @@ async function requestPayment() {
     await payment.requestPayment({
       method: 'CARD',
       amount: { currency: 'KRW', value: 550 },
-      orderId: 'PROFAI-MATH-' + fbUser.uid.slice(0,8) + '-' + Date.now(),
-      orderName: 'Prof.AI 수학:확률&통계 프리미엄 월 구독',
+      orderId: 'PROFAI-LIMIT-' + fbUser.uid.slice(0,8) + '-' + Date.now(),
+      orderName: 'Prof.AI 수학:함수의 극한과 연속 프리미엄 월 구독',
       customerName: fbUser.displayName || '학생',
       customerEmail: fbUser.email || '',
       successUrl: window.location.origin + '/payment-success.html',
@@ -3412,9 +3495,8 @@ async function requestPayment() {
 }
 
 async function checkPremiumStatus() {
-  if (isMaster) { state.isPremium = true; updateFreeLimitStatus(); updatePremiumBanner(); return; }
   if (!db || !fbUser) return;
-  const THIS_SUBJECT = 'probstat'; // 이 앱의 과목 ID
+  const THIS_SUBJECT = 'limit'; // 이 앱의 과목 ID
   try {
     const doc = await db.collection('users').doc(fbUser.uid).get();
     if (doc.exists) {
@@ -3424,29 +3506,29 @@ async function checkPremiumStatus() {
         const expiry = d.premiumExpiry_unified;
         if (expiry && new Date(expiry) < new Date()) {
           state.isPremium = false;
-          localStorage.removeItem(ukey('isPremium_' + THIS_SUBJECT));
+          localStorage.removeItem(ukey('isPremium_limit'));
         } else {
           // 이 과목이 선택된 과목인지 확인
           const selected = d.selectedMathSubjects || [];
           if (selected.includes(THIS_SUBJECT)) {
             state.isPremium = true;
-            localStorage.setItem(ukey('isPremium_' + THIS_SUBJECT), 'true');
+            localStorage.setItem(ukey('isPremium_limit'), 'true');
           } else {
             state.isPremium = false;
-            localStorage.removeItem(ukey('isPremium_' + THIS_SUBJECT));
+            localStorage.removeItem(ukey('isPremium_limit'));
           }
         }
       }
       // 2. 기존 개별 구독 호환
-      else if (d['isPremium_' + THIS_SUBJECT]) {
-        const expiry = d['premiumExpiry_' + THIS_SUBJECT];
+      else if (d.isPremium_limit) {
+        const expiry = d.premiumExpiry_limit;
         if (expiry && new Date(expiry) < new Date()) {
           state.isPremium = false;
-          localStorage.removeItem(ukey('isPremium_' + THIS_SUBJECT));
-          db.collection('users').doc(fbUser.uid).update({ ['isPremium_' + THIS_SUBJECT]: false });
+          localStorage.removeItem(ukey('isPremium_limit'));
+          db.collection('users').doc(fbUser.uid).update({ isPremium_limit: false });
         } else {
           state.isPremium = true;
-          localStorage.setItem(ukey('isPremium_' + THIS_SUBJECT), 'true');
+          localStorage.setItem(ukey('isPremium_limit'), 'true');
         }
       }
     }
@@ -3500,23 +3582,23 @@ if ('serviceWorker' in navigator) {
 const ONBOARD_SLIDES = [
   {
     emoji: '👋',
-    title: 'Prof.AI 수학:확률&통계에\n오신 것을 환영합니다!',
-    desc: '전문가가 감수한\n500문제로 학습하세요',
+    title: 'Prof.AI 수학:함수의 극한과 연속에\n오신 것을 환영합니다!',
+    desc: '전문가가 감수한\n극한과 연속 문제로 학습하세요',
   },
   {
     emoji: '🤖',
     title: 'AI 맞춤 문제',
-    desc: '확률과통계 10유형을 AI가 실시간 생성\n틀린 문제는 유사문제로 다시 도전!',
+    desc: '극한·연속 10유형을 AI가 실시간 생성\n틀린 문제는 유사문제로 다시 도전!',
   },
   {
     emoji: '📐',
     title: '수식 완벽 지원',
-    desc: 'KaTeX으로 수학 수식을 깔끔하게 표현\n단답형과 객관식 모두 지원합니다',
+    desc: 'KaTeX으로 극한·연속 수식을 깔끔하게 표현\n단답형과 객관식 모두 지원합니다',
   },
   {
     emoji: '📊',
     title: '취약점 자동 분석',
-    desc: '유형별 정답률을 분석하고\n약한 유형을 집중 훈련시켜 드립니다',
+    desc: '함수의 극한부터 복합 킬러까지\n유형별 정답률을 분석하고\n약한 유형을 집중 훈련시켜 드립니다',
   },
   {
     emoji: '🏆',
@@ -3533,7 +3615,7 @@ const ONBOARD_SLIDES = [
 let onboardIdx = 0;
 
 function showOnboarding() {
-  if (localStorage.getItem('onboardDone_math')) return;
+  if (localStorage.getItem('onboardDone_limit')) return;
   const el = document.getElementById('onboarding');
   el.style.display = 'flex';
   onboardIdx = 0;
@@ -3562,7 +3644,7 @@ function nextOnboard() {
   onboardIdx++;
   if (onboardIdx >= ONBOARD_SLIDES.length) {
     document.getElementById('onboarding').style.display = 'none';
-    localStorage.setItem('onboardDone_math', 'true');
+    localStorage.setItem('onboardDone_limit', 'true');
     return;
   }
   renderOnboard();
