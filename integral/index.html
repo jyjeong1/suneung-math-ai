@@ -1590,7 +1590,7 @@ function updateWeakTypeCard() {
   const top = weak.slice(0, 3);
   const typeEmojis = { limit:'📊', continuity:'🔗', derivative_coeff:'📐', derivative_func:'✏️', tangent:'📏', increasing_decreasing:'📈', max_min:'🏔️', equation_ineq:'🔢', velocity:'🚀', killer:'💀' };
 
-  card.innerHTML = `<div style="background:linear-gradient(135deg,#fff3e0,#ffe0b2); border-radius:14px; padding:16px; box-shadow:var(--shadow);">
+  card.innerHTML = `<div style="background:rgba(255,152,0,0.08); border:1px solid rgba(255,152,0,0.3); border-radius:14px; padding:16px; box-shadow:var(--shadow);">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h3 style="font-size:15px; font-weight:700; color:#e65100;">⚠️ 취약 유형 발견</h3>
       <button onclick="startWeakTraining()" style="background:#e65100; color:#fff; border:none; padding:6px 14px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer;">집중 훈련 →</button>
