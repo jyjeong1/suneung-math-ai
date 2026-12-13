@@ -1686,15 +1686,15 @@ function updateWeakTypeCard() {
   const top = weak.slice(0, 3);
   const typeEmojis = { limit_basic:'📏', limit_calc:'🔢', indeterminate:'❓', limit_infinity:'♾️', trig_limit:'📐', continuity:'🔗', continuity_prop:'📊', coeff_determine:'🔍', limit_applied:'🧩', killer:'💀' };
 
-  card.innerHTML = `<div style="background:linear-gradient(135deg,#ecfdf5,#d1fae5); border-radius:14px; padding:16px; box-shadow:var(--shadow);">
+  card.innerHTML = `<div style="background:rgba(255,152,0,0.08); border:1px solid rgba(255,152,0,0.3); border-radius:14px; padding:16px; box-shadow:var(--shadow);">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h3 style="font-size:15px; font-weight:700; color:#065f46;">⚠️ 취약 유형 발견</h3>
-      <button onclick="startWeakTraining()" style="background:#065f46; color:#fff; border:none; padding:6px 14px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer;">집중 훈련 →</button>
+      <button onclick="startWeakTraining()" style="background:#e65100; color:#fff; border:none; padding:6px 14px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer;">집중 훈련 →</button>
     </div>
     ${top.map(w => `<div style="display:flex; align-items:center; gap:8px; padding:6px 0;">
       <span style="font-size:16px;">${typeEmojis[w.type] || '📝'}</span>
-      <span style="font-size:13px; font-weight:600; flex:1;">${TYPE_NAMES[w.type]}</span>
-      <span style="font-size:13px; font-weight:700; color:${w.pct < 50 ? 'var(--wrong)' : '#065f46'};">${w.pct}%</span>
+      <span style="font-size:13px; font-weight:600; flex:1; color:#e0e0e0;">${TYPE_NAMES[w.type] || w.type}</span>
+      <span style="font-size:13px; font-weight:700; color:${w.pct < 50 ? '#ef4444' : '#fb923c'};">${w.pct}%</span>
       <span style="font-size:11px; color:var(--sub);">(${w.correct}/${w.total})</span>
     </div>`).join('')}
   </div>`;
