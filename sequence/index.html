@@ -2097,7 +2097,7 @@ function renderMasterCurriculum() {
 }
 
 async function startMasterUnit(type) {
-  if (!checkFreeLimit()) return;
+  if (!(await checkFreeLimit())) return;
   const adaptiveLv = getAdaptiveDifficulty(type);
   // lv3, lv4는 프리미엄 필요
   if ((adaptiveLv === 'lv3' || adaptiveLv === 'lv4') && !state.isPremium && !isMaster) {
