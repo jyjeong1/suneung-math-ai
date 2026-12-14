@@ -536,7 +536,7 @@ body {
   <div style="display:flex; align-items:center; gap:10px;">
     <div class="streak" id="streakDisplay">🔥 0일 연속</div>
     <div style="font-size:11px; color:#ffd700; opacity:0.9;" id="badgeSummary"></div>
-    <a href="https://suneung-english-ai.onrender.com/hub.html" style="display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#a0a0cc;font-size:11px;padding:4px 10px;border-radius:8px;text-decoration:none;white-space:nowrap;" title="Prof.AI 허브">🏠 허브</a>
+    <a href="https://suneung-english-ai.onrender.com/hub.html?subscribe=1" style="display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#a0a0cc;font-size:11px;padding:4px 10px;border-radius:8px;text-decoration:none;white-space:nowrap;" title="Prof.AI 허브">🏠 허브</a>
     <button id="loginBtn" onclick="handleLogin()" style="background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.4); color:#ffd700; font-size:12px; padding:4px 10px; border-radius:8px; cursor:pointer; display:none;">Google 로그인</button>
     <span id="userBadge" style="font-size:12px; color:#ffd700; display:none; cursor:pointer;" onclick="handleLogout()"></span>
   </div>
@@ -571,13 +571,23 @@ body {
     <div id="masterCurriculum" style="display:flex;flex-direction:column;gap:10px;"></div>
   </div>
 
-  <!-- home stats levels card -->
-  <div onclick="goToStats()" style="margin-top:16px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--border);cursor:pointer;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <span style="font-size:14px;font-weight:700;">📊 난이도별 정답률</span>
-      <span style="font-size:11px;color:var(--sub);">상세 &gt;</span>
+  <!-- 나의 통계 요약 카드 -->
+  <div id="homeStatsCard" style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-top:14px;cursor:pointer;" onclick="goToStats()">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <h3 style="font-size:15px;font-weight:700;">📊 나의 학습</h3>
+      <span style="font-size:12px;color:var(--primary);font-weight:600;">자세히 보기 →</span>
     </div>
-    <div id="homeStatsLevels"></div>
+    <div style="display:flex;justify-content:space-around;text-align:center;">
+      <div>
+        <div id="homeCumulCount" style="font-size:32px;font-weight:900;color:var(--primary);">0</div>
+        <div style="font-size:11px;color:var(--sub);margin-top:2px;">누적 문제수</div>
+      </div>
+      <div style="width:1px;background:var(--border);"></div>
+      <div>
+        <div id="homeCumulAcc" style="font-size:32px;font-weight:900;color:var(--sub);">-</div>
+        <div style="font-size:11px;color:var(--sub);margin-top:2px;">누적 정답률</div>
+      </div>
+    </div>
   </div>
 
   <!-- weak type card -->
@@ -702,35 +712,10 @@ body {
       <div>✅ 전 레벨 · AI 해설 무제한</div>
       <div style="margin-top:8px; color:var(--neon-green);">✅ 기출문제는 무료 무제한!</div>
     </div>
-    <a href="https://suneung-english-ai.onrender.com/hub.html" class="submit-btn primary" style="display:block;text-align:center;font-size:15px;padding:14px;text-decoration:none;background:linear-gradient(135deg,#0055d4,#a855f7);color:#fff;border-radius:12px;font-weight:700;">🏠 Prof.AI 허브에서 구독하기</a>
+    <a href="https://suneung-english-ai.onrender.com/hub.html?subscribe=1" class="submit-btn primary" style="display:block;text-align:center;font-size:15px;padding:14px;text-decoration:none;background:linear-gradient(135deg,#0055d4,#a855f7);color:#fff;border-radius:12px;font-weight:700;">🏠 Prof.AI 허브에서 구독하기</a>
     <button class="submit-btn" style="background:var(--border); color:var(--text); margin-top:8px;" onclick="document.getElementById('paymentModal').classList.remove('active')">닫기</button>
   </div>
 </div>
-      <div style="font-size:14px; line-height:2;">
-        ✅ 단원별 + 랜덤출제 — 하루 <strong>5문제</strong><br>
-        ✅ 🟢🟠🔴 전 난이도 — 무료<br>
-        ✅ 1231문제 정답+해설 — 무료<br>
-        ✅ 오답노트 · 공식집 · 통계 — 무료<br>
-        ✅ 기간 제한 없음 — <strong>영구 무료</strong>
-      </div>
-    </div>
-
-    <p style="text-align:center; font-size:13px; color:var(--accent); font-weight:700; margin-bottom:12px;">내일 다시 3문제가 충전됩니다!</p>
-
-    <!-- 프리미엄 안내 -->
-    <div style="background:rgba(21,101,192,0.1); border:1px solid rgba(21,101,192,0.3); border-radius:14px; padding:16px; margin-bottom:16px;">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-        <span style="font-size:20px;">💎</span>
-        <div style="font-size:14px; font-weight:700; color:#42a5f5;">더 많이 풀고 싶다면? 프리미엄</div>
-      </div>
-      <div style="font-size:13px; line-height:2; color:var(--sub);">
-        📚 단원별 + 랜덤출제 — 하루 <strong style="color:var(--text);">30문제</strong><br>
-        💰 월 <strong style="color:var(--text);">5,500원</strong> · 허브에서 구독
-      </div>
-    </div>
-
-    <a href="https://suneung-english-ai.onrender.com/hub.html" class="submit-btn" style="display:block;text-align:center;font-size:13px;padding:10px;text-decoration:none;background:linear-gradient(135deg,#0055d4,#a855f7);color:#fff;border-radius:10px;font-weight:600;">🏠 Prof.AI 허브에서 구독하기</a>
-    <button class="submit-btn primary" style="margin-top:8px;" onclick="closePaymentModal()">확인 — 내일 다시 풀기</button>
   </div>
 </div>
 
@@ -1142,10 +1127,12 @@ function initFirebase() {
       loadUserLocalData();
       await loadFromFirestore();
       await loadSolvedFromFirestore();
+      if (isMaster) state.isPremium = true;
       await checkPremiumStatus();
       if (isMaster) state.isPremium = true;
       await loadServerQuizCount();
       updateFreeLimitStatus();
+      updateMembershipUI();
     } else {
       document.getElementById('loginBtn').style.display = 'block';
       document.getElementById('userBadge').style.display = 'none';
@@ -1540,7 +1527,7 @@ async function getFromBank(type) {
 var nextQuestionCache = {};
 async function prefetchNextQuestion(type) {
   if (nextQuestionCache[type]) return;
-  try { var q = await getFromBank(type); if (q) nextQuestionCache[type] = q; } catch(e) {}
+  try { var q = await getFromBank(type); if (q) { if (!q._type) q._type = type; nextQuestionCache[type] = q; } } catch(e) {}
 }
 
 // ═══════════════════════════════════════
@@ -1867,7 +1854,8 @@ async function loadQuestion(type) {
     }
   }
   if (nextQuestionCache[type]) {
-    state.currentQuiz = nextQuestionCache[type]; delete nextQuestionCache[type];
+    state.currentQuiz = nextQuestionCache[type]; if (!state.currentQuiz._type) state.currentQuiz._type = type;
+    delete nextQuestionCache[type];
     state.selectedChoice = -1; state.answered = false; renderQuestion();
     prefetchNextQuestion(quizQueue[state.currentQuestionIndex + 1] || type); return;
   }
@@ -1876,6 +1864,7 @@ async function loadQuestion(type) {
   document.getElementById('quizContent').style.display = 'none';
   var bankQ = await getFromBank(type);
   if (bankQ) {
+    if (!bankQ._type) bankQ._type = type;
     state.currentQuiz = bankQ; state.selectedChoice = -1; state.answered = false; renderQuestion();
     prefetchNextQuestion(quizQueue[state.currentQuestionIndex + 1] || type); return;
   }
@@ -1966,10 +1955,10 @@ function submitAnswer() {
     renderKaTeX(expDiv);
     if (!correct && q._retryIndex === undefined) saveWrongNote(q, state.selectedChoice);
     if (q._retryIndex !== undefined) updateRetryResult(correct);
-    updateStats(q._type, correct);
     document.getElementById('submitBtn').style.display = 'none';
     document.getElementById('afterAnswerBtns').style.display = 'flex';
-    document.getElementById('nextBtn').textContent = state._typeTrainingMode ? '다음 문제 →' : state.currentQuestionIndex < quizQueue.length - 1 ? '다음 문제 →' : '다음 문제 →';
+    document.getElementById('nextBtn').textContent = '다음 문제 →';
+    updateStats(q._type || q.type || '', correct);
   } else {
     if (state.answered || state.selectedChoice < 0) return;
     state.answered = true; stopTimer();
@@ -1991,10 +1980,10 @@ function submitAnswer() {
     renderKaTeX(expDiv2);
     if (!correct2 && q._retryIndex === undefined) saveWrongNote(q, state.selectedChoice);
     if (q._retryIndex !== undefined) updateRetryResult(correct2);
-    updateStats(q._type, correct2);
     document.getElementById('submitBtn').style.display = 'none';
     document.getElementById('afterAnswerBtns').style.display = 'flex';
-    document.getElementById('nextBtn').textContent = state._typeTrainingMode ? '다음 문제 →' : state.currentQuestionIndex < quizQueue.length - 1 ? '다음 문제 →' : '다음 문제 →';
+    document.getElementById('nextBtn').textContent = '다음 문제 →';
+    updateStats(q._type || q.type || '', correct2);
   }
 }
 
@@ -2355,33 +2344,18 @@ function goToStats() {
 }
 
 function updateHomeStats() {
-  var div = document.getElementById('homeStatsLevels');
-  if (!div) return;
-  var today = getKSTToday();
-  var td = (state.stats.daily || {})[today] || {};
-  var todayLevels = td.levels || {};
-  var cumulLevels = state.stats.appLevels || {};
-  var LEVELS = [
-    { id: 'lv1', name: '개념 확인', icon: '🟢', color: '#2e7d32' },
-    { id: 'lv2', name: '기초 적용', icon: '🔵', color: '#1565c0' },
-    { id: 'lv3', name: '수능 2등급', icon: '🟠', color: '#e65100' },
-    { id: 'lv4', name: '동경대급', icon: '🔴', color: '#c62828' }
-  ];
-  var html = '<table style="width:100%;border-collapse:collapse;font-size:13px;">';
-  html += '<tr style="border-bottom:1px solid var(--border);"><th style="text-align:left;padding:6px 4px;font-weight:600;color:var(--sub);font-size:11px;">난이도</th><th style="text-align:center;padding:6px 4px;font-weight:600;color:var(--sub);font-size:11px;">오늘 정답률</th><th style="text-align:center;padding:6px 4px;font-weight:600;color:var(--sub);font-size:11px;">누적 정답률</th></tr>';
-  LEVELS.forEach(function(lv) {
-    var tData = todayLevels[lv.id] || { total: 0, correct: 0 };
-    var cData = cumulLevels[lv.id] || { total: 0, correct: 0 };
-    var tPct = tData.total > 0 ? Math.round(tData.correct / tData.total * 100) : -1;
-    var cPct = cData.total > 0 ? Math.round(cData.correct / cData.total * 100) : -1;
-    var tColor = tPct < 0 ? 'var(--sub)' : tPct >= 70 ? '#2e7d32' : tPct >= 50 ? '#1565c0' : '#c62828';
-    var cColor = cPct < 0 ? 'var(--sub)' : cPct >= 70 ? '#2e7d32' : cPct >= 50 ? '#1565c0' : '#c62828';
-    html += '<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 4px;"><span style="color:' + lv.color + ';font-weight:600;">' + lv.icon + ' ' + lv.name + '</span></td>';
-    html += '<td style="text-align:center;padding:8px 4px;">' + (tPct >= 0 ? '<span style="font-weight:700;color:' + tColor + ';">' + tPct + '%</span> <span style="font-size:10px;color:var(--sub);">(' + tData.correct + '/' + tData.total + ')</span>' : '<span style="color:var(--sub);">-</span>') + '</td>';
-    html += '<td style="text-align:center;padding:8px 4px;">' + (cPct >= 0 ? '<span style="font-weight:700;color:' + cColor + ';">' + cPct + '%</span> <span style="font-size:10px;color:var(--sub);">(' + cData.correct + '/' + cData.total + ')</span>' : '<span style="color:var(--sub);">-</span>') + '</td></tr>';
+  var total = 0, correct = 0;
+  Object.entries(state.stats.types || {}).forEach(function(entry) {
+    if (APP_TYPES[entry[0]]) { total += entry[1].total || 0; correct += entry[1].correct || 0; }
   });
-  html += '</table>';
-  div.innerHTML = html;
+  var acc = total > 0 ? Math.round(correct / total * 100) : -1;
+  var el1 = document.getElementById('homeCumulCount');
+  if (el1) el1.textContent = total;
+  var el2 = document.getElementById('homeCumulAcc');
+  if (el2) {
+    el2.textContent = acc >= 0 ? acc + '%' : '-';
+    el2.style.color = acc < 0 ? 'var(--sub)' : acc >= 70 ? '#2e7d32' : acc >= 50 ? '#1565c0' : '#c62828';
+  }
 }
 
 function updateStreak() {
@@ -2486,7 +2460,7 @@ function updateMembershipUI() {
     info.innerHTML = '<div style="background:rgba(21,101,192,0.08); border-radius:10px; padding:14px; font-size:13px; line-height:1.7;"><div style="font-weight:700; margin-bottom:4px;">💎 프리미엄 회원</div><div>✅ 단원별 + 랜덤출제 하루 30문제</div><div>✅ 전 난이도 사용</div></div>';
   } else {
     badge.textContent = '무료'; badge.style.background = 'var(--border)'; badge.style.color = 'var(--sub)';
-    info.innerHTML = '<div style="background:var(--bg); border-radius:10px; padding:14px; font-size:13px; line-height:1.7;"><div style="font-weight:700; margin-bottom:8px;">현재: 무료 회원</div><div style="margin-bottom:4px;">📚 단원별 + 랜덤출제 — 하루 <strong>5문제</strong></div><div style="margin-bottom:12px;">🟢🟠🔴 전 난이도 — 무료</div><div style="background:rgba(21,101,192,0.1); border-radius:8px; padding:12px; margin-bottom:12px;"><div style="font-weight:700; color:#1565c0; margin-bottom:6px;">💎 <a href=\"https://suneung-english-ai.onrender.com/hub.html\" style=\"display:block;text-align:center;font-size:13px;padding:10px;text-decoration:none;background:linear-gradient(135deg,#0055d4,#a855f7);color:#fff;border-radius:10px;font-weight:600;margin-top:8px;\">🏠 허브에서 구독하기</a></div>';
+    info.innerHTML = '<div style="background:var(--bg); border-radius:10px; padding:14px; font-size:13px; line-height:1.7;"><div style="font-weight:700; margin-bottom:8px;">현재: 무료 회원</div><div style="margin-bottom:4px;">📚 단원별 + 랜덤출제 — 하루 <strong>5문제</strong></div><div style="margin-bottom:12px;">🟢🟠🔴 전 난이도 — 무료</div><div style="background:rgba(21,101,192,0.1); border-radius:8px; padding:12px; margin-bottom:12px;"><div style="font-weight:700; color:#1565c0; margin-bottom:6px;">💎 <a href=\"https://suneung-english-ai.onrender.com/hub.html?subscribe=1\" style=\"display:block;text-align:center;font-size:13px;padding:10px;text-decoration:none;background:linear-gradient(135deg,#0055d4,#a855f7);color:#fff;border-radius:10px;font-weight:600;margin-top:8px;\">🏠 허브에서 구독하기</a></div>';
   }
 }
 
