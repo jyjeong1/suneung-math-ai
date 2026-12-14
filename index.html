@@ -2855,6 +2855,8 @@ function startTimer() {
             document.getElementById('page-home').classList.add('active');
             document.querySelectorAll('.tab-bar button').forEach(b => b.classList.remove('active'));
             document.querySelectorAll('.tab-bar button')[0].classList.add('active');
+            updateHomeStats();
+            updateFreeLimitStatus();
           }
         }, 1500);
       }
@@ -2885,6 +2887,8 @@ function quitQuiz() {
   document.getElementById('page-home').classList.add('active');
   document.querySelectorAll('.tab-bar button').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.tab-bar button')[0].classList.add('active');
+  updateHomeStats();
+  updateFreeLimitStatus();
 }
 
 function updateTimerDisplay() {
