@@ -3339,6 +3339,7 @@ function updateStatsDisplay() {
   const typeStatsDiv = document.getElementById('typeStats');
   typeStatsDiv.innerHTML = '';
   for (const [type, data] of Object.entries(state.stats.types)) {
+    if (!APP_TYPES.has(type)) continue;
     const pct = data.total > 0 ? Math.round(data.correct / data.total * 100) : 0;
     const name = TYPE_NAMES[type] || type;
     const color = pct >= 70 ? 'var(--correct)' : pct >= 50 ? 'var(--accent)' : 'var(--wrong)';
@@ -3370,8 +3371,10 @@ function updateStatsDisplay() {
       <div style="text-align:center;"><div style="font-size:24px; font-weight:700; color:var(--correct);">${td.correct}</div><div style="font-size:11px; color:var(--sub);">정답</div></div>
       <div style="text-align:center;"><div style="font-size:24px; font-weight:700; color:${tAcc >= 70 ? 'var(--correct)' : 'var(--wrong)'};">${tAcc}%</div><div style="font-size:11px; color:var(--sub);">정답률</div></div>
     </div>`;
-    if (td.types) {
-      for (const [type, d] of Object.entries(td.types)) {
+    const rawToday = daily[today];
+    if (rawToday && rawToday.types) {
+      for (const [type, d] of Object.entries(rawToday.types)) {
+        if (!APP_TYPES.has(type)) continue;
         const p = d.total > 0 ? Math.round(d.correct / d.total * 100) : 0;
         const name = TYPE_NAMES[type] || type;
         html += `<div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--border); font-size:13px;">
