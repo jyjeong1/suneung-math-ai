@@ -53,8 +53,6 @@ def load_question_bank():
         end = content.rfind(']') + 1
         if start >= 0 and end > 0:
             json_str = content[start:end]
-            # JS 주석 제거 (// 한 줄 주석)
-            json_str = re.sub(r'//.*?$', '', json_str, flags=re.MULTILINE)
             question_bank = json.loads(json_str)
 
             # 인덱스 미리 계산
@@ -93,9 +91,13 @@ def load_question_bank():
                   f"{len(question_by_type)}유형, "
                   f"{len(question_by_year)}년도, "
                   f"{len(question_by_exam)}시험, "
-                  f"{len(question_by_diff)}난이도")
+                  f"{len(question_by_diff)}난이도", flush=True)
+        else:
+            print(f"⚠️ questions.js 파싱 실패: start={start}, end={end}", flush=True)
     except Exception as e:
-        print(f"⚠️ 문제은행 로드 실패: {e}")
+        import traceback
+        print(f"⚠️ 문제은행 로드 실패: {e}", flush=True)
+        traceback.print_exc()
 
 
 load_question_bank()
@@ -178,6 +180,14 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
             self.send_header('Content-Type', 'application/json')
             self.send_header('Access-Control-Allow-Origin', '*')
             self.end_headers()
+            type_counts = {}
+            qid_type_map = {}
+            for q in question_bank:
+                t = q.get('_type', '')
+                type_counts[t] = type_counts.get(t, 0) + 1
+                qid = q.get('_qid', '')
+                if qid:
+                    qid_type_map[qid] = {'_type': t}
             self.wfile.write(json.dumps({
                 'hasServerKey': bool(SERVER_API_KEY),
                 'dailyLimit': DAILY_LIMIT,
@@ -186,6 +196,8 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
                 'years': sorted(question_by_year.keys()),
                 'exams': sorted(question_by_exam.keys()),
                 'difficulties': sorted(question_by_diff.keys()),
+                'typeCounts': type_counts,
+                'qidTypeMap': qid_type_map,
             }).encode())
             return
 
