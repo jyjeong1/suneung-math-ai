@@ -2047,6 +2047,7 @@ async function checkFreeLimit() {
   if (isMaster) return true;
   if (state.isPremium) return true;
   const todayCount = await getMathDailyTotal();
+  console.log('[FREE_LIMIT] todayCount:', todayCount, 'limit:', FREE_DAILY_LIMIT, 'email:', fbUser.email);
   if (todayCount >= FREE_DAILY_LIMIT) {
     document.getElementById('paymentModal').classList.add('active');
     return false;
