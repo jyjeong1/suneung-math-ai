@@ -1598,7 +1598,7 @@ const QUESTION_BANK = [
   {
     "_type": "sigma",
     "type": "시그마",
-    "problem": "$\\displaystyle\\sum_{k=1}^{5} (2k-1)$의 값은?\n\n① 15\n② 20\n③ 25\n④ 30\n⑤ 35",
+    "problem": "$\\displaystyle\\sum_{k=1}^{5} (2k-1)$의 값은?",
     "answerType": "choice",
     "choices": [
       "① 15",
@@ -1636,7 +1636,7 @@ const QUESTION_BANK = [
   {
     "_type": "sigma",
     "type": "시그마",
-    "problem": "$\\displaystyle\\sum_{k=1}^{8} k^2$의 값은?\n\n① 168\n② 192\n③ 204\n④ 216\n⑤ 240",
+    "problem": "$\\displaystyle\\sum_{k=1}^{8} k^2$의 값은?",
     "answerType": "choice",
     "choices": [
       "① 168",
@@ -1674,7 +1674,7 @@ const QUESTION_BANK = [
   {
     "_type": "sigma",
     "type": "시그마",
-    "problem": "$\\displaystyle\\sum_{k=1}^{n} (4k-3) = 276$일 때, 자연수 $n$의 값은?\n\n① 10\n② 11\n③ 12\n④ 13\n⑤ 14",
+    "problem": "$\\displaystyle\\sum_{k=1}^{n} (4k-3) = 276$일 때, 자연수 $n$의 값은?",
     "answerType": "choice",
     "choices": [
       "① 10",
@@ -1693,7 +1693,7 @@ const QUESTION_BANK = [
   {
     "_type": "sigma",
     "type": "시그마",
-    "problem": "$\\displaystyle\\sum_{k=1}^{6} k(k+1)$의 값은?\n\n① 98\n② 112\n③ 126\n④ 140\n⑤ 154",
+    "problem": "$\\displaystyle\\sum_{k=1}^{6} k(k+1)$의 값은?",
     "answerType": "choice",
     "choices": [
       "① 98",
@@ -1750,7 +1750,7 @@ const QUESTION_BANK = [
   {
     "_type": "sigma",
     "type": "시그마",
-    "problem": "$\\displaystyle\\sum_{k=1}^{10} \\frac{1}{k(k+1)}$의 값은?\n\n① $\\dfrac{9}{11}$\n② $\\dfrac{10}{11}$\n③ $\\dfrac{9}{10}$\n④ $\\dfrac{10}{12}$\n⑤ $\\dfrac{11}{12}$",
+    "problem": "$\\displaystyle\\sum_{k=1}^{10} \\frac{1}{k(k+1)}$의 값은?",
     "answerType": "choice",
     "choices": [
       "① 9/11",
@@ -1807,7 +1807,7 @@ const QUESTION_BANK = [
   {
     "_type": "sigma",
     "type": "시그마",
-    "problem": "$\\displaystyle\\sum_{k=1}^{10} (k^3 - k)$의 값은?\n\n① 2970\n② 2985\n③ 2970\n④ 3000\n⑤ 2970",
+    "problem": "$\\displaystyle\\sum_{k=1}^{10} (k^3 - k)$의 값은?",
     "answerType": "choice",
     "choices": [
       "① 2640",
@@ -1845,7 +1845,7 @@ const QUESTION_BANK = [
   {
     "_type": "sigma",
     "type": "시그마",
-    "problem": "$a_n = 2n-1$일 때, $\\displaystyle\\sum_{k=1}^{n} a_k \\cdot a_{k+1}$을 $n$에 대한 식으로 나타내면?\n\n① $\\dfrac{n(2n-1)(2n+1)}{3}$\n② $\\dfrac{n(4n^2-1)}{3}$\n③ $\\dfrac{n(2n+1)(2n-1)}{3}$\n④ $\\dfrac{n(4n^2+2n-1)}{3}$\n⑤ $\\dfrac{n(4n^2+6n-1)}{3}$",
+    "problem": "$a_n = 2n-1$일 때, $\\displaystyle\\sum_{k=1}^{n} a_k \\cdot a_{k+1}$을 $n$에 대한 식으로 나타내면?",
     "answerType": "choice",
     "choices": [
       "① n(2n-1)(2n+1)/3",
@@ -1883,7 +1883,7 @@ const QUESTION_BANK = [
   {
     "_type": "sigma",
     "type": "시그마",
-    "problem": "$f(x) = x^2+x$일 때, $\\displaystyle\\sum_{k=1}^{n}\\{f(k)-f(k-1)\\}$의 값은?\n\n① $n^2$\n② $n^2+n$\n③ $n^2-n$\n④ $n^2+2n$\n⑤ $2n^2+n$",
+    "problem": "$f(x) = x^2+x$일 때, $\\displaystyle\\sum_{k=1}^{n}\\{f(k)-f(k-1)\\}$의 값은?",
     "answerType": "choice",
     "choices": [
       "① n²",
@@ -1921,7 +1921,7 @@ const QUESTION_BANK = [
   {
     "_type": "series_conv",
     "type": "급수의 수렴",
-    "problem": "급수 $\\displaystyle\\sum_{n=1}^{\\infty} \\left(\\frac{1}{3}\\right)^n$의 합은?\n\n① $\\dfrac{1}{3}$\n② $\\dfrac{1}{2}$\n③ $\\dfrac{2}{3}$\n④ $1$\n⑤ $\\dfrac{3}{2}$",
+    "problem": "급수 $\\displaystyle\\sum_{n=1}^{\\infty} \\left(\\frac{1}{3}\\right)^n$의 합은?",
     "answerType": "choice",
     "choices": [
       "① 1/3",
@@ -1959,7 +1959,7 @@ const QUESTION_BANK = [
   {
     "_type": "series_conv",
     "type": "급수의 수렴",
-    "problem": "급수 $\\displaystyle\\sum_{n=1}^{\\infty} \\frac{(-1)^{n+1}}{2^n}$의 합은?\n\n① $\\dfrac{1}{4}$\n② $\\dfrac{1}{3}$\n③ $\\dfrac{1}{2}$\n④ $\\dfrac{2}{3}$\n⑤ $1$",
+    "problem": "급수 $\\displaystyle\\sum_{n=1}^{\\infty} \\frac{(-1)^{n+1}}{2^n}$의 합은?",
     "answerType": "choice",
     "choices": [
       "① 1/4",
@@ -1997,7 +1997,7 @@ const QUESTION_BANK = [
   {
     "_type": "series_conv",
     "type": "급수의 수렴",
-    "problem": "급수 $\\displaystyle\\sum_{n=1}^{\\infty} \\frac{1}{n(n+2)}$의 합은?\n\n① $\\dfrac{1}{2}$\n② $\\dfrac{3}{4}$\n③ $1$\n④ $\\dfrac{5}{4}$\n⑤ $\\dfrac{3}{2}$",
+    "problem": "급수 $\\displaystyle\\sum_{n=1}^{\\infty} \\frac{1}{n(n+2)}$의 합은?",
     "answerType": "choice",
     "choices": [
       "① 1/2",
@@ -2035,7 +2035,7 @@ const QUESTION_BANK = [
   {
     "_type": "series_conv",
     "type": "급수의 수렴",
-    "problem": "$\\displaystyle\\sum_{n=1}^{\\infty} a_n$이 수렴할 때, $\\displaystyle\\lim_{n\\to\\infty} a_n$의 값은?\n\n① 0\n② 1\n③ $\\infty$\n④ 알 수 없다\n⑤ -1",
+    "problem": "$\\displaystyle\\sum_{n=1}^{\\infty} a_n$이 수렴할 때, $\\displaystyle\\lim_{n\\to\\infty} a_n$의 값은?",
     "answerType": "choice",
     "choices": [
       "① 0",
@@ -2073,7 +2073,7 @@ const QUESTION_BANK = [
   {
     "_type": "series_conv",
     "type": "급수의 수렴",
-    "problem": "등비급수 $\\displaystyle\\sum_{n=1}^{\\infty} a \\cdot r^{n-1}$이 수렴하기 위한 $r$의 조건은?\n\n① $r < 1$\n② $|r| < 1$\n③ $r \\leq 1$\n④ $|r| \\leq 1$\n⑤ $0 < r < 1$",
+    "problem": "등비급수 $\\displaystyle\\sum_{n=1}^{\\infty} a \\cdot r^{n-1}$이 수렴하기 위한 $r$의 조건은?",
     "answerType": "choice",
     "choices": [
       "① r<1",
@@ -2092,7 +2092,7 @@ const QUESTION_BANK = [
   {
     "_type": "series_conv",
     "type": "급수의 수렴",
-    "problem": "$\\displaystyle\\sum_{n=1}^{\\infty}\\left(\\frac{1}{n}-\\frac{1}{n+3}\\right)$의 합은?\n\n① $\\dfrac{7}{6}$\n② $\\dfrac{11}{6}$\n③ $\\dfrac{13}{6}$\n④ $2$\n⑤ $\\dfrac{5}{3}$",
+    "problem": "$\\displaystyle\\sum_{n=1}^{\\infty}\\left(\\frac{1}{n}-\\frac{1}{n+3}\\right)$의 합은?",
     "answerType": "choice",
     "choices": [
       "① 7/6",
@@ -2111,7 +2111,7 @@ const QUESTION_BANK = [
   {
     "_type": "series_conv",
     "type": "급수의 수렴",
-    "problem": "$\\displaystyle\\sum_{n=1}^{\\infty} a_n$이 수렴하고 $\\displaystyle\\sum_{n=1}^{\\infty} b_n$이 발산할 때, $\\displaystyle\\sum_{n=1}^{\\infty}(a_n+b_n)$은?\n\n① 항상 수렴\n② 항상 발산\n③ 수렴할 수도 발산할 수도 있다\n④ 0으로 수렴\n⑤ 판정 불가",
+    "problem": "$\\displaystyle\\sum_{n=1}^{\\infty} a_n$이 수렴하고 $\\displaystyle\\sum_{n=1}^{\\infty} b_n$이 발산할 때, $\\displaystyle\\sum_{n=1}^{\\infty}(a_n+b_n)$은?",
     "answerType": "choice",
     "choices": [
       "① 항상 수렴",
@@ -2130,7 +2130,7 @@ const QUESTION_BANK = [
   {
     "_type": "series_conv",
     "type": "급수의 수렴",
-    "problem": "$\\displaystyle\\sum_{n=1}^{\\infty} \\frac{1}{n^2+3n+2}$의 합은?\n\n① $\\dfrac{1}{4}$\n② $\\dfrac{1}{3}$\n③ $\\dfrac{1}{2}$\n④ $\\dfrac{2}{3}$\n⑤ $1$",
+    "problem": "$\\displaystyle\\sum_{n=1}^{\\infty} \\frac{1}{n^2+3n+2}$의 합은?",
     "answerType": "choice",
     "choices": [
       "① 1/4",
@@ -2149,7 +2149,7 @@ const QUESTION_BANK = [
   {
     "_type": "series_conv",
     "type": "급수의 수렴",
-    "problem": "$\\displaystyle\\sum_{n=1}^{\\infty} a_n$이 수렴하고 $\\sum_{n=1}^{\\infty} a_n = S$일 때, $\\displaystyle\\sum_{n=1}^{\\infty}(a_{2n-1}+a_{2n})$의 값은?\n\n① $S$\n② $2S$\n③ $\\dfrac{S}{2}$\n④ $S^2$\n⑤ 알 수 없다",
+    "problem": "$\\displaystyle\\sum_{n=1}^{\\infty} a_n$이 수렴하고 $\\sum_{n=1}^{\\infty} a_n = S$일 때, $\\displaystyle\\sum_{n=1}^{\\infty}(a_{2n-1}+a_{2n})$의 값은?",
     "answerType": "choice",
     "choices": [
       "① S",
@@ -2187,7 +2187,7 @@ const QUESTION_BANK = [
   {
     "_type": "series_conv",
     "type": "급수의 수렴",
-    "problem": "$x$에 대한 등비급수 $\\displaystyle\\sum_{n=0}^{\\infty}(2x-1)^n$이 수렴하도록 하는 $x$의 범위는?\n\n① $0 < x < 1$\n② $-1 < x < 1$\n③ $0 < x < \\dfrac{1}{2}$\n④ $\\dfrac{1}{2} < x < 1$\n⑤ $-\\dfrac{1}{2} < x < \\dfrac{1}{2}$",
+    "problem": "$x$에 대한 등비급수 $\\displaystyle\\sum_{n=0}^{\\infty}(2x-1)^n$이 수렴하도록 하는 $x$의 범위는?",
     "answerType": "choice",
     "choices": [
       "① 0<x<1",
@@ -2244,7 +2244,7 @@ const QUESTION_BANK = [
   {
     "_type": "partial_sum",
     "type": "부분합과 일반항",
-    "problem": "수열 $\\{a_n\\}$의 첫째항부터 제$n$항까지의 합 $S_n = 2n^2-n$일 때, $a_1$의 값은?\n\n① 0\n② 1\n③ 2\n④ 3\n⑤ 4",
+    "problem": "수열 $\\{a_n\\}$의 첫째항부터 제$n$항까지의 합 $S_n = 2n^2-n$일 때, $a_1$의 값은?",
     "answerType": "choice",
     "choices": [
       "① 0",
@@ -2301,7 +2301,7 @@ const QUESTION_BANK = [
   {
     "_type": "partial_sum",
     "type": "부분합과 일반항",
-    "problem": "$S_n = n^3$일 때, $a_n$을 구하면? ($n \\geq 2$)\n\n① $3n^2-3n+1$\n② $3n^2-n+1$\n③ $3n^2+3n-1$\n④ $n^2-n+1$\n⑤ $3n^2-2n$",
+    "problem": "$S_n = n^3$일 때, $a_n$을 구하면? ($n \\geq 2$)",
     "answerType": "choice",
     "choices": [
       "① 3n²-3n+1",
@@ -2320,7 +2320,7 @@ const QUESTION_BANK = [
   {
     "_type": "partial_sum",
     "type": "부분합과 일반항",
-    "problem": "$S_n = 2^n - 1$일 때, $a_n$을 구하면? ($n \\geq 2$)\n\n① $2^n$\n② $2^{n-1}$\n③ $2^n-1$\n④ $2^{n-1}-1$\n⑤ $2^{n+1}$",
+    "problem": "$S_n = 2^n - 1$일 때, $a_n$을 구하면? ($n \\geq 2$)",
     "answerType": "choice",
     "choices": [
       "① 2ⁿ",
@@ -2358,7 +2358,7 @@ const QUESTION_BANK = [
   {
     "_type": "partial_sum",
     "type": "부분합과 일반항",
-    "problem": "$S_n = 3 \\cdot 2^n - 3$일 때, $a_1 + a_2 + a_3$의 값은?\n\n① 18\n② 21\n③ 24\n④ 27\n⑤ 30",
+    "problem": "$S_n = 3 \\cdot 2^n - 3$일 때, $a_1 + a_2 + a_3$의 값은?",
     "answerType": "choice",
     "choices": [
       "① 18",
@@ -2415,7 +2415,7 @@ const QUESTION_BANK = [
   {
     "_type": "partial_sum",
     "type": "부분합과 일반항",
-    "problem": "$S_n = \\dfrac{n}{n+1}$일 때, $a_n$ ($n \\geq 2$)은?\n\n① $\\dfrac{1}{n(n+1)}$\n② $\\dfrac{1}{n+1}$\n③ $\\dfrac{n}{n+1}$\n④ $\\dfrac{2}{n(n+1)}$\n⑤ $\\dfrac{1}{n}$",
+    "problem": "$S_n = \\dfrac{n}{n+1}$일 때, $a_n$ ($n \\geq 2$)은?",
     "answerType": "choice",
     "choices": [
       "① 1/n(n+1)",
@@ -2453,7 +2453,7 @@ const QUESTION_BANK = [
   {
     "_type": "partial_sum",
     "type": "부분합과 일반항",
-    "problem": "$S_n = pn^2+qn$에서 $\\{a_n\\}$이 첫째항 3, 공차 4인 등차수열일 때, $p+q$의 값은?\n\n① 2\n② 3\n③ 4\n④ 5\n⑤ 6",
+    "problem": "$S_n = pn^2+qn$에서 $\\{a_n\\}$이 첫째항 3, 공차 4인 등차수열일 때, $p+q$의 값은?",
     "answerType": "choice",
     "choices": [
       "① 2",
@@ -2491,7 +2491,7 @@ const QUESTION_BANK = [
   {
     "_type": "partial_sum",
     "type": "부분합과 일반항",
-    "problem": "수열 $\\{a_n\\}$에서 $S_n = 2a_n - 2$일 때, $a_n$을 구하면?\n\n① $2^n$\n② $2^{n-1}$\n③ $2^{n+1}$\n④ $3 \\cdot 2^{n-1}$\n⑤ $2^n-1$",
+    "problem": "수열 $\\{a_n\\}$에서 $S_n = 2a_n - 2$일 때, $a_n$을 구하면?",
     "answerType": "choice",
     "choices": [
       "① 2ⁿ",
@@ -2548,7 +2548,7 @@ const QUESTION_BANK = [
   {
     "_type": "seq_applied",
     "type": "수열 응용",
-    "problem": "등차수열 $\\{a_n\\}$에서 $a_5 + a_{15} = 40$일 때, $a_{10}$의 값은?\n\n① 15\n② 18\n③ 20\n④ 22\n⑤ 25",
+    "problem": "등차수열 $\\{a_n\\}$에서 $a_5 + a_{15} = 40$일 때, $a_{10}$의 값은?",
     "answerType": "choice",
     "choices": [
       "① 15",
@@ -2586,7 +2586,7 @@ const QUESTION_BANK = [
   {
     "_type": "seq_applied",
     "type": "수열 응용",
-    "problem": "등차수열 $\\{a_n\\}$에서 $S_{10} = 100$, $S_{20} = 400$일 때, $S_{30}$의 값은?\n\n① 700\n② 800\n③ 900\n④ 1000\n⑤ 1100",
+    "problem": "등차수열 $\\{a_n\\}$에서 $S_{10} = 100$, $S_{20} = 400$일 때, $S_{30}$의 값은?",
     "answerType": "choice",
     "choices": [
       "① 700",
@@ -2643,7 +2643,7 @@ const QUESTION_BANK = [
   {
     "_type": "seq_applied",
     "type": "수열 응용",
-    "problem": "등차수열 $\\{a_n\\}$에서 $a_1 > 0$, $a_8 < 0$, $S_n$의 최댓값이 $S_7$일 때, $a_1 = 14$이면 공차 $d$의 범위는?\n\n① $-\\dfrac{14}{7} < d < -\\dfrac{14}{8}$\n② $-\\dfrac{14}{6} < d < -\\dfrac{14}{7}$\n③ $-\\dfrac{7}{3} < d < -2$\n④ $-3 < d < -2$\n⑤ $-2 < d < -\\dfrac{7}{4}$",
+    "problem": "등차수열 $\\{a_n\\}$에서 $a_1 > 0$, $a_8 < 0$, $S_n$의 최댓값이 $S_7$일 때, $a_1 = 14$이면 공차 $d$의 범위는?",
     "answerType": "choice",
     "choices": [
       "① -2<d<-7/4",
@@ -2662,7 +2662,7 @@ const QUESTION_BANK = [
   {
     "_type": "seq_applied",
     "type": "수열 응용",
-    "problem": "수열 $\\{a_n\\}$이 $a_1 = 2$, $a_{n+1} = 3a_n$을 만족할 때, $a_1 + a_2 + \\cdots + a_8$의 값은?\n\n① 6560\n② 6561\n③ 8748\n④ 13120\n⑤ 13122",
+    "problem": "수열 $\\{a_n\\}$이 $a_1 = 2$, $a_{n+1} = 3a_n$을 만족할 때, $a_1 + a_2 + \\cdots + a_8$의 값은?",
     "answerType": "choice",
     "choices": [
       "① 6560",
@@ -2757,7 +2757,7 @@ const QUESTION_BANK = [
   {
     "_type": "seq_applied",
     "type": "수열 응용",
-    "problem": "$a_1 = 1$, $na_{n+1} = (n+1)a_n + n(n+1)$일 때, $\\dfrac{a_{10}}{10}$의 값은?\n\n① 45\n② 46\n③ 50\n④ 55\n⑤ 56",
+    "problem": "$a_1 = 1$, $na_{n+1} = (n+1)a_n + n(n+1)$일 때, $\\dfrac{a_{10}}{10}$의 값은?",
     "answerType": "choice",
     "choices": [
       "① 8",
@@ -2795,7 +2795,7 @@ const QUESTION_BANK = [
   {
     "_type": "seq_applied",
     "type": "수열 응용",
-    "problem": "자연수 $n$에 대하여 $n^2 \\leq k < (n+1)^2$을 만족하는 자연수 $k$의 개수를 $a_n$이라 할 때, $\\displaystyle\\sum_{n=1}^{10} a_n$의 값은?\n\n① 100\n② 110\n③ 120\n④ 121\n⑤ 131",
+    "problem": "자연수 $n$에 대하여 $n^2 \\leq k < (n+1)^2$을 만족하는 자연수 $k$의 개수를 $a_n$이라 할 때, $\\displaystyle\\sum_{n=1}^{10} a_n$의 값은?",
     "answerType": "choice",
     "choices": [
       "① 100",
@@ -2814,7 +2814,7 @@ const QUESTION_BANK = [
   {
     "_type": "killer",
     "type": "킬러",
-    "problem": "등차수열 $\\{a_n\\}$에서 $a_3 = 5$이고 등비수열 $\\{b_n\\}$에서 $b_1 = 1$, $b_4 = 27$일 때, $a_{b_2}$의 값은?\n\n① 5\n② 7\n③ 9\n④ 11\n⑤ 13",
+    "problem": "등차수열 $\\{a_n\\}$에서 $a_3 = 5$이고 등비수열 $\\{b_n\\}$에서 $b_1 = 1$, $b_4 = 27$일 때, $a_{b_2}$의 값은?",
     "answerType": "choice",
     "choices": [
       "① 5",
@@ -2833,7 +2833,7 @@ const QUESTION_BANK = [
   {
     "_type": "killer",
     "type": "킬러",
-    "problem": "$\\displaystyle\\sum_{k=1}^{n} \\frac{1}{k(k+1)(k+2)} = \\frac{n(n+3)}{4(n+1)(n+2)}$일 때, $\\displaystyle\\sum_{k=1}^{\\infty}\\frac{1}{k(k+1)(k+2)}$의 값은?\n\n① $\\dfrac{1}{6}$\n② $\\dfrac{1}{4}$\n③ $\\dfrac{1}{3}$\n④ $\\dfrac{1}{2}$\n⑤ $1$",
+    "problem": "$\\displaystyle\\sum_{k=1}^{n} \\frac{1}{k(k+1)(k+2)} = \\frac{n(n+3)}{4(n+1)(n+2)}$일 때, $\\displaystyle\\sum_{k=1}^{\\infty}\\frac{1}{k(k+1)(k+2)}$의 값은?",
     "answerType": "choice",
     "choices": [
       "① 1/6",
@@ -2852,7 +2852,7 @@ const QUESTION_BANK = [
   {
     "_type": "killer",
     "type": "킬러",
-    "problem": "등차수열 $\\{a_n\\}$에서 $S_{20} = 200$일 때, $a_3 + a_8 + a_{13} + a_{18}$의 값은?\n\n① 30\n② 35\n③ 40\n④ 45\n⑤ 50",
+    "problem": "등차수열 $\\{a_n\\}$에서 $S_{20} = 200$일 때, $a_3 + a_8 + a_{13} + a_{18}$의 값은?",
     "answerType": "choice",
     "choices": [
       "① 30",
@@ -2890,7 +2890,7 @@ const QUESTION_BANK = [
   {
     "_type": "killer",
     "type": "킬러",
-    "problem": "수열 $\\{a_n\\}$이 $a_1 = 1$, $S_n = n^2 a_n$ ($n \\geq 1$)을 만족할 때, $a_n$을 구하면?\n\n① $\\dfrac{2}{n(n+1)}$\n② $\\dfrac{1}{n(n+1)}$\n③ $\\dfrac{2}{n^2}$\n④ $\\dfrac{1}{n}$\n⑤ $\\dfrac{n+1}{n}$",
+    "problem": "수열 $\\{a_n\\}$이 $a_1 = 1$, $S_n = n^2 a_n$ ($n \\geq 1$)을 만족할 때, $a_n$을 구하면?",
     "answerType": "choice",
     "choices": [
       "① 2/n(n+1)",
@@ -2947,7 +2947,7 @@ const QUESTION_BANK = [
   {
     "_type": "killer",
     "type": "킬러",
-    "problem": "수열 $\\{a_n\\}$에서 $a_1 = 1$, $a_2 = 3$이고 $a_{n+2} = 3a_{n+1}-2a_n$일 때, $a_n$의 일반항은?\n\n① $2^n-1$\n② $2^n+1$\n③ $2^{n-1}+1$\n④ $2^n-n$\n⑤ $3 \\cdot 2^{n-1}-1$",
+    "problem": "수열 $\\{a_n\\}$에서 $a_1 = 1$, $a_2 = 3$이고 $a_{n+2} = 3a_{n+1}-2a_n$일 때, $a_n$의 일반항은?",
     "answerType": "choice",
     "choices": [
       "① 2ⁿ-1",
@@ -2985,7 +2985,7 @@ const QUESTION_BANK = [
   {
     "_type": "killer",
     "type": "킬러",
-    "problem": "수열 $\\{a_n\\}$에서 $a_n = n \\cdot 3^n$일 때, $S_n = \\displaystyle\\sum_{k=1}^{n} a_k$를 $n$에 대한 식으로 나타내면?\n\n① $\\dfrac{(2n-1)\\cdot 3^{n+1}+3}{4}$\n② $\\dfrac{(2n-1)\\cdot 3^{n+1}-3}{4}$\n③ $\\dfrac{(n-1)\\cdot 3^{n+1}+3}{4}$\n④ $\\dfrac{(n+1)\\cdot 3^{n+1}+3}{4}$\n⑤ $\\dfrac{n \\cdot 3^{n+1}+3}{4}$",
+    "problem": "수열 $\\{a_n\\}$에서 $a_n = n \\cdot 3^n$일 때, $S_n = \\displaystyle\\sum_{k=1}^{n} a_k$를 $n$에 대한 식으로 나타내면?",
     "answerType": "choice",
     "choices": [
       "① (2n-1)·3ⁿ⁺¹+3)/4",
