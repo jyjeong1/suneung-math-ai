@@ -4952,7 +4952,7 @@ const QUESTION_BANK = [
       "발산"
     ],
     "answer": 0,
-    "explanation": "**[풀이]**\n\n**기본 개념:** 일반항을 구한 후 $na_n$의 극한을 계산한다.\n\n**Step 1. 일반항**\n$a_n = \\frac{n}{n+1} - \\frac{n-1}{n} = \\frac{1}{n(n+1)}$\n\n**Step 2. 극한**\n$na_n = \\frac{1}{n+1} \\to 0$\n\n**∴ 답: ① $0$**\n\n②~⑤는 극한값이 다릅니다.\n\n**💡 포인트:** $S_n = \\frac{n}{n+1}$이면 $a_n = \\frac{1}{n(n+1)}$이다.",
+    "explanation": "**[풀이]**\n\n**핵심 개념:** $S_n$이 주어지면 $a_n = S_n - S_{n-1}$으로 일반항을 구한 뒤 극한을 계산한다.\n\n**Step 1. 일반항 구하기** ($n \\geq 2$)\n\n$$a_n = S_n - S_{n-1} = \\frac{n}{n+1} - \\frac{n-1}{n}$$\n\n통분하면:\n\n$$= \\frac{n \\cdot n - (n-1)(n+1)}{n(n+1)} = \\frac{n^2 - (n^2 - 1)}{n(n+1)} = \\frac{1}{n(n+1)}$$\n\n**Step 2. $n=1$ 확인**\n\n$$a_1 = S_1 = \\frac{1}{2} = \\frac{1}{1 \\cdot 2} \\quad \\text{✓ 일반항과 일치}$$\n\n**Step 3. $na_n$의 극한**\n\n$$na_n = n \\cdot \\frac{1}{n(n+1)} = \\frac{1}{n+1}$$\n\n$$\\lim_{n \\to \\infty} na_n = \\lim_{n \\to \\infty} \\frac{1}{n+1} = 0$$\n\n**검산:** $n=100$일 때 $na_{100} = \\frac{1}{101} \\approx 0.0099 \\to 0$ ✓\n\n**∴ 답: ① $0$**\n\n**💡 포인트:** $a_n = \\frac{1}{n(n+1)}$은 $\\frac{1}{n^2}$보다 빨리 감소하므로, $na_n = \\frac{1}{n+1} \\to 0$이다. 만약 $a_n \\sim \\frac{1}{n}$이었다면 $na_n \\to 1$이 되었을 것이다.",
     "difficulty": "lv3",
     "_qid": "R-0353",
     "_reviewed": true,
