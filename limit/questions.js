@@ -3042,25 +3042,6 @@ const QUESTION_BANK = [
   {
     "_type": "continuity",
     "type": "함수의 연속",
-    "problem": "$f(x) = \\dfrac{x^2-x}{x}$에서 $x=0$에서의 함수값의 존재 여부와 극한을 설명하시오.",
-    "answerType": "choice",
-    "choices": [
-      "연속이다",
-      "불연속 (정의 안됨)",
-      "불연속 (극한 없음)",
-      "불연속 (값 불일치)",
-      "판단 불가"
-    ],
-    "answer": 1,
-    "explanation": "1단계　분모 x가 0이다.\n\n2단계　x≠0이면 x−1로 약분되므로 극한은 −1이다.",
-    "difficulty": "lv1",
-    "_qid": "R-0163",
-    "_reviewed": true,
-    "_source": "original"
-  },
-  {
-    "_type": "continuity",
-    "type": "함수의 연속",
     "problem": "$f(x)=\\begin{cases} x^2+ax+b & (x<1) \\\\ 3 & (x=1) \\\\ 2x+1 & (x>1) \\end{cases}$이 연속일 때, $a+b$의 값을 구하시오.",
     "answerType": "choice",
     "choices": [
@@ -3188,24 +3169,6 @@ const QUESTION_BANK = [
     "explanation": "**[풀이]**\n\n**[핵심 개념]:** $x=1$에서 연속이면 좌극한 = $f(1)$이어야 한다. $a=2$가 주어져 있으므로 좌극한을 바로 구한다.\n\n**Step 1.** 좌극한을 구한다.\n$\\lim_{x \\to 1^-}(2x^2+1) = 2+1 = 3$\n\n**Step 2.** $f(1) = 2(1)+b = 2+b$\n\n**Step 3.** 연속 조건: $2+b = 3 \\implies b = 1$\n\n**∴ 답: ③ $1$**\n\n① $-1$: $2+b = 1$로 좌극한을 $1$로 잘못 구한 경우이다.\n② $0$: $2+b = 2$로 잘못 계산한 경우이다.\n④ $2$: $b = a = 2$로 착각한 경우이다.\n⑤ $3$: $b = 3$으로 잘못 계산한 경우이다.\n\n**💡 포인트:** $a=2$를 대입하면 좌극한이 $3$, $f(1) = 2+b$이므로 $b = 1$이다.",
     "difficulty": "lv2",
     "_qid": "R-0171",
-    "_reviewed": true,
-    "_source": "original"
-  },
-  {
-    "_type": "continuity",
-    "type": "함수의 연속",
-    "problem": "함수의 연속의 세 조건이 아닌 것은?",
-    "answerType": "choice",
-    "choices": [
-      "$f(a)$가 정의되어 있다",
-      "$\\lim_{x \\to a}f(x)$가 존재한다",
-      "$\\lim_{x \\to a}f(x) = f(a)$이다",
-      "$f'(a)$가 존재한다"
-    ],
-    "answer": 3,
-    "explanation": "1단계　연속이려면 함수값과 극한값이 각각 존재하고 두 값이 같아야 한다. ①~③은 이 세 조건이다.\n\n2단계　④의 미분가능성은 필요하지 않다. 예를 들어 f(x)=|x|는 0에서 연속이지만 좌우 기울기가 다르다.\n\n3단계　⑤도 연속 조건을 나타내지 않는다. 현재 보기로는 ④만 정답으로 고를 수 없다.",
-    "difficulty": "lv1",
-    "_qid": "R-0172",
     "_reviewed": true,
     "_source": "original"
   },
@@ -3497,25 +3460,6 @@ const QUESTION_BANK = [
   {
     "_type": "continuity_prop",
     "type": "연속함수 성질",
-    "problem": "$f$가 $[0,2]$에서 연속, $f(0)=-1$, $f(2)=3$일 때, $f(c)=0$인 $c$가 존재하는 구간은?",
-    "answerType": "choice",
-    "choices": [
-      "$(-1,0)$",
-      "$(0,2)$",
-      "$(2,3)$",
-      "$(3,4)$",
-      "$(0,1)$"
-    ],
-    "answer": 1,
-    "explanation": "1단계　끝점의 함수값은 −1과 3이다. 연속이므로 0&lt;c&lt;2인 근이 있다.\n\n2단계　같은 c가 −1&lt;c&lt;3도 만족한다. 구간 전체에서 함수가 정의될 필요는 없다.\n\n3단계　따라서 현재 보기에서 ②와 ④가 모두 성립한다.",
-    "difficulty": "lv1",
-    "_qid": "R-0189",
-    "_reviewed": true,
-    "_source": "original"
-  },
-  {
-    "_type": "continuity_prop",
-    "type": "연속함수 성질",
     "problem": "$f(x)=x^3-3x+1$에서 $f(x)=0$이 $(0,1)$에서 근을 가지는가?",
     "answerType": "choice",
     "choices": [
@@ -3782,44 +3726,6 @@ const QUESTION_BANK = [
   {
     "_type": "continuity_prop",
     "type": "연속함수 성질",
-    "problem": "$f(x)=1/x$가 $(0,1)$에서 최댓값을 갖지 않는 이유는?",
-    "answerType": "choice",
-    "choices": [
-      "연속이 아니기 때문",
-      "개구간이고 위로 유계가 아니기 때문",
-      "$f>0$이기 때문",
-      "정의역이 유한하기 때문",
-      "함수값이 모두 정수이기 때문"
-    ],
-    "answer": 1,
-    "explanation": "1단계　0&lt;x&lt;1에서 x가 0에 오른쪽으로 가까워지면 1/x는 한없이 커진다. 따라서 ②가 성립한다.\n\n2단계　임의의 0&lt;x&lt;1에 대해 x/2도 같은 구간에 있다.\n\n3단계　f(x/2)=2/x&gt;1/x이므로 어떤 x에서도 최댓값을 가질 수 없다.\n\n4단계　열린 구간에서 이 함수가 엄격히 감소한다는 ⑤도 이유가 된다.",
-    "difficulty": "lv2",
-    "_qid": "R-0205",
-    "_reviewed": true,
-    "_source": "original"
-  },
-  {
-    "_type": "continuity_prop",
-    "type": "연속함수 성질",
-    "problem": "$f(x)=x^3-x$에 대하여, 구간 $(0,2)$에 방정식 $x^3-x=2$의 실근이 적어도 하나 존재함을 보이시오. (사잇값의 정리 이용)",
-    "answerType": "choice",
-    "choices": [
-      "① 0",
-      "② 2",
-      "③ 5",
-      "④ 7",
-      "⑤ 12"
-    ],
-    "answer": 1,
-    "explanation": "1단계　다항함수 x³−x는 [0,2]에서 연속이다.\n\n2단계　f(0)=0&lt;2&lt;6=f(2)이므로 f(c)=2인 c가 (0,2)에 존재한다.\n\n3단계　원문에서 마지막으로 묻는 양은 0+2이므로 답은 2이다. 이 덧셈은 근의 존재를 보이는 단계와 별개이다.",
-    "difficulty": "lv2",
-    "_qid": "R-0206",
-    "_reviewed": true,
-    "_source": "original"
-  },
-  {
-    "_type": "continuity_prop",
-    "type": "연속함수 성질",
     "problem": "연속함수 $f$에서 $f(a)>0$이면 $x=a$ 근방에서 $f(x)>0$인 구간이 존재하는가?",
     "answerType": "choice",
     "choices": [
@@ -3890,25 +3796,6 @@ const QUESTION_BANK = [
     "explanation": "**[핵심 개념]** 최대·최소 정리(극값 정리): 닫힌 구간 $[a,b]$에서 연속인 함수는 반드시 최댓값과 최솟값을 모두 가진다.\n\n**Step 1. 연속성 확인**\n\n$f(x) = e^{-x^2}$은 지수함수 $e^t$와 다항함수 $-x^2$의 합성이다. 두 함수 모두 $\\mathbb{R}$ 전체에서 연속이므로, 합성함수 $f(x)$도 $\\mathbb{R}$ 전체에서 연속이다.\n\n특히 닫힌 구간 $[-1,1]$에서 연속이다.\n\n**Step 2. 최대·최소 정리 적용**\n\n닫힌 구간에서 연속 → 최댓값과 최솟값이 **모두** 존재한다. (정리의 결론)\n\n**Step 3. 실제 최대·최소 구하기**\n\n$f'(x) = -2xe^{-x^2}$. $f'(x) = 0$이면 $x = 0$ (유일한 임계점).\n\n$[-1, 1]$에서 함수값 비교:\n- $f(-1) = e^{-1} \\approx 0.368$\n- $f(0) = e^{0} = 1$ ← **최댓값**\n- $f(1) = e^{-1} \\approx 0.368$ ← **최솟값** (양 끝점에서 동시 달성)\n\n$$\\text{최댓값} = 1, \\quad \\text{최솟값} = e^{-1}$$\n\n**Step 4. 그래프 직관**\n\n$f(x) = e^{-x^2}$은 종모양(가우시안)으로, $x=0$에서 최고점, 양쪽으로 대칭 감소한다.\n\n**검산:** 열린 구간 $(0,1)$에서 $1/x$를 생각하면 최댓값이 없다 — 이는 구간이 **열려** 있기 때문. 이 문제는 **닫힌** 구간이므로 항상 최대·최소가 보장된다.\n\n**∴ 답: ③ 둘 다**\n\n**💡 포인트:** 최대·최소 정리의 두 조건을 반드시 확인:\n(1) 함수가 **연속**인가?\n(2) 구간이 **닫힌** 구간 $[a,b]$인가?\n두 조건 중 하나라도 빠지면 정리를 적용할 수 없다.",
     "difficulty": "lv4",
     "_qid": "R-0210",
-    "_reviewed": true,
-    "_source": "original"
-  },
-  {
-    "_type": "continuity_prop",
-    "type": "연속함수 성질",
-    "problem": "$f(x)=x-\\cos x$에서 $f(0)=-1$, $f(\\pi)=\\pi+1$이면, $x=\\cos x$의 근이 있는 구간은?",
-    "answerType": "choice",
-    "choices": [
-      "$(-\\pi,0)$",
-      "$(0,\\pi)$",
-      "$(\\pi,2\\pi)$",
-      "$(-1,0)$",
-      "$(1,2)$"
-    ],
-    "answer": 1,
-    "explanation": "1단계　f(0)=−1이고 f(1)=1−cos 1&gt;0이다.\n\n2단계　연속이므로 (0,1)에 근이 있다. 이 근은 (0,π)에도 속한다.\n\n3단계　π&lt;x&lt;2π에서는 x&gt;1≥cos x이므로 근이 있을 수 없다는 점도 해설에 반영한다.\n\n4단계　따라서 현재 보기에서 ②와 ⑤가 모두 성립한다.",
-    "difficulty": "lv2",
-    "_qid": "R-0211",
     "_reviewed": true,
     "_source": "original"
   },
