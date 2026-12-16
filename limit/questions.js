@@ -2130,7 +2130,7 @@ const QUESTION_BANK = [
   {
     "_type": "limit_infinity",
     "type": "무한대 극한",
-    "problem": "$\\lim_{x \\to \\infty}\\dfrac{x^2+2x}{x+1}-x$의 값을 구하시오.",
+    "problem": "$\\lim_{x \\to \\infty}\\left(\\dfrac{x^2+2x}{x+1}-x\\right)$의 값을 구하시오.",
     "answerType": "choice",
     "choices": [
       "① -1",
@@ -2900,7 +2900,7 @@ const QUESTION_BANK = [
       "$0$"
     ],
     "answer": 1,
-    "explanation": "**[풀이]**\n\n**[핵심 개념]:** $\\lim_{x \\to 0}\\dfrac{\\sin ax}{\\sin bx} = \\dfrac{a}{b}$는 삼각함수 극한의 핵심 공식이다. $\\sin ax \\approx ax$, $\\sin bx \\approx bx$ ($x \\to 0$)이므로 $\\dfrac{ax}{bx} = \\dfrac{a}{b}$로 이해할 수 있다.\n\n**Step 1.** 식을 분리한다.\n$\\dfrac{\\sin ax}{\\sin bx} = \\dfrac{\\sin ax}{ax} \\cdot \\dfrac{bx}{\\sin bx} \\cdot \\dfrac{a}{b}$\n\n**Step 2.** $x \\to 0$이면\n$1 \\cdot 1 \\cdot \\dfrac{a}{b} = \\dfrac{a}{b}$\n\n**∴ 답: ② $\\dfrac{a}{b}$**\n\n① $1$: $\\sin$ 안의 계수가 다르다는 것을 무시한 경우이다.\n③ $\\dfrac{b}{a}$: 분자·분모의 계수를 뒤집은 경우이다.\n④ $ab$: 계수를 곱한 경우이다.\n⑤ $0$: 극한값이 존재한다.\n\n**💡 포인트:** $\\dfrac{\\sin ax}{\\sin bx} \\to \\dfrac{a}{b}$는 가장 기본적인 삼각함수 극한 공식이다. 반드시 암기한다.",
+    "explanation": "**[풀이]**\n\n**[핵심 개념]:** $\\lim_{x \\to 0}\\dfrac{\\sin ax}{\\sin bx} = \\dfrac{a}{b}$는 삼각함수 극한의 핵심 공식이다. $\\sin ax \\approx ax$, $\\sin bx \\approx bx$ ($x \\to 0$)이므로 $\\dfrac{ax}{bx} = \\dfrac{a}{b}$로 이해할 수 있다.\n\n**Step 1.** 식을 분리한다.\n$\\dfrac{\\sin ax}{\\sin bx} = \\dfrac{\\sin ax}{ax} \\cdot \\dfrac{bx}{\\sin bx} \\cdot \\dfrac{a}{b}$\n\n**Step 2.** $x \\to 0$이면\n$1 \\cdot 1 \\cdot \\dfrac{a}{b} = \\dfrac{a}{b}$\n\n**∴ 답: ② $\\dfrac{a}{b}$**\n\n① $1$: $\\sin$ 안의 계수가 다르다는 것을 무시한 경우이다.\n③ $\\dfrac{b}{a}$: 분자·분모의 계수를 뒤집은 경우이다.\n④ $ab$: 계수를 곱한 경우이다.\n⑤ $0$: 극한값이 존재한다.\n\n**💡 포인트:** $\\dfrac{\\sin ax}{\\sin bx} \\to \\dfrac{a}{b}$는 가장 기본적인 삼각함수 극한 공식이다. 반드시 암기한다.\n\n**참고:** $a=0$이면 분자가 $\\sin 0 = 0$이므로 극한은 $0 = a/b$이다. $a \\neq 0$이면 $\\frac{\\sin(ax)}{ax} \\cdot \\frac{bx}{\\sin(bx)} \\cdot \\frac{a}{b} \\to 1 \\cdot 1 \\cdot \\frac{a}{b}$이다.",
     "difficulty": "lv2",
     "_qid": "R-0155",
     "_reviewed": true,
@@ -2909,7 +2909,7 @@ const QUESTION_BANK = [
   {
     "_type": "continuity",
     "type": "함수의 연속",
-    "problem": "함수 $f(x)=\\dfrac{x^2-1}{x-1}$이 $x=1$에서 연속이 되려면 $f(1)$의 값은?",
+    "problem": "$x \\neq 1$에서 $f(x) = \\dfrac{x^2-1}{x-1}$이다. 이 함수를 $x=1$까지 연속으로 확장할 때, $f(1)$의 값은?",
     "answerType": "choice",
     "choices": [
       "$0$",
@@ -3042,7 +3042,7 @@ const QUESTION_BANK = [
   {
     "_type": "continuity",
     "type": "함수의 연속",
-    "problem": "$f(x)=\\dfrac{x^2-x}{x}$은 $x=0$에서 연속인가?",
+    "problem": "$f(x) = \\dfrac{x^2-x}{x}$에서 $x=0$에서의 함수값의 존재 여부와 극한을 설명하시오.",
     "answerType": "choice",
     "choices": [
       "연속이다",
@@ -3194,14 +3194,13 @@ const QUESTION_BANK = [
   {
     "_type": "continuity",
     "type": "함수의 연속",
-    "problem": "함수 연속의 세 조건이 아닌 것은?",
+    "problem": "함수의 연속의 세 조건이 아닌 것은?",
     "answerType": "choice",
     "choices": [
-      "$f(a)$ 정의",
-      "$\\lim_{x \\to a}f(x)$ 존재",
-      "극한값$=$함수값",
-      "$f'(a)$ 존재",
-      "위의 세 조건은 함수의 연속 정의와 무관하다"
+      "$f(a)$가 정의되어 있다",
+      "$\\lim_{x \\to a}f(x)$가 존재한다",
+      "$\\lim_{x \\to a}f(x) = f(a)$이다",
+      "$f'(a)$가 존재한다"
     ],
     "answer": 3,
     "explanation": "**[풀이]**\n\n**[핵심 개념]:** 함수 $f(x)$가 $x=a$에서 연속이기 위한 세 조건은: (1) $f(a)$가 정의됨, (2) $\\lim_{x \\to a}f(x)$가 존재, (3) $\\lim_{x \\to a}f(x) = f(a)$이다. 미분가능성 $f'(a)$의 존재는 연속의 조건이 아니다.\n\n**Step 1.** 연속의 세 조건을 확인한다.\n① $f(a)$ 정의 → 조건 1 ✓\n② $\\lim_{x \\to a}f(x)$ 존재 → 조건 2 ✓\n③ 극한값 = 함수값 → 조건 3 ✓\n\n**Step 2.** ④ $f'(a)$ 존재는 미분가능성의 조건이다.\n예: $f(x) = |x|$는 $x=0$에서 연속이지만 미분불가능하다.\n\n**Step 3.** ⑤ 위의 세 조건은 함수의 연속 정의와 무관하다 → ①②③이 바로 연속의 정의이므로 거짓이다. 하지만 이것은 연속의 조건 자체가 아니라 거짓 진술이다.\n\n**∴ 답: ④ $f'(a)$ 존재**\n\n⑤는 거짓 진술이지만, 문제는 \"연속의 세 조건이 아닌 것\"을 묻고 있으므로, ④가 정답이다. ④는 미분가능성의 조건이지 연속의 조건이 아니다.\n\n**💡 포인트:** 미분가능 → 연속 (참), 연속 → 미분가능 (거짓). 연속이 미분가능의 필요조건이지 충분조건은 아니다.",
@@ -3289,7 +3288,7 @@ const QUESTION_BANK = [
   {
     "_type": "continuity",
     "type": "함수의 연속",
-    "problem": "$f(x)=\\dfrac{x^2-x-2}{x-2}$의 불연속점의 개수는?",
+    "problem": "유리식 $f(x) = \\dfrac{x^2-x-2}{x-2}$가 정의되지 않는 실수의 개수는?",
     "answerType": "choice",
     "choices": [
       "$0$",
@@ -3327,7 +3326,7 @@ const QUESTION_BANK = [
   {
     "_type": "continuity",
     "type": "함수의 연속",
-    "problem": "$f(x)=\\begin{cases} \\dfrac{\\tan 3x}{x} & (x \\neq 0) \\\\ a & (x=0) \\end{cases}$이 연속일 때, $a$의 값을 구하시오.",
+    "problem": "$f(x)=\\begin{cases} \\dfrac{\\tan 3x}{x} & (x \\neq 0) \\\\ a & (x=0) \\end{cases}$이 $x=0$에서 연속일 때, $a$의 값을 구하시오.",
     "answerType": "choice",
     "choices": [
       "① 1",
@@ -3403,7 +3402,7 @@ const QUESTION_BANK = [
   {
     "_type": "continuity",
     "type": "함수의 연속",
-    "problem": "$f(x)=\\begin{cases} \\dfrac{\\sqrt{x+4}-2}{x} & (x \\neq 0) \\\\ k & (x=0) \\end{cases}$이 연속일 때, $k$의 값은?",
+    "problem": "$f(x)=\\begin{cases} \\dfrac{\\sqrt{x+4}-2}{x} & (x \\neq 0) \\\\ k & (x=0) \\end{cases}$이 $x=0$에서 연속일 때, $k$의 값은?",
     "answerType": "choice",
     "choices": [
       "$\\dfrac{1}{8}$",
@@ -3441,7 +3440,7 @@ const QUESTION_BANK = [
   {
     "_type": "continuity",
     "type": "함수의 연속",
-    "problem": "$f(x)=\\dfrac{1}{x^2-4}$의 불연속점의 개수는?",
+    "problem": "유리식 $f(x) = \\dfrac{1}{x^2-4}$가 정의되지 않는 실수의 개수는?",
     "answerType": "choice",
     "choices": [
       "$0$",
@@ -3460,7 +3459,7 @@ const QUESTION_BANK = [
   {
     "_type": "continuity",
     "type": "함수의 연속",
-    "problem": "$f(x)=\\begin{cases} \\dfrac{\\ln(1+3x)}{x} & (x \\neq 0) \\\\ k & (x=0) \\end{cases}$이 연속일 때, $k$의 값은?",
+    "problem": "$f(x)=\\begin{cases} \\dfrac{\\ln(1+3x)}{x} & (x \\neq 0) \\\\ k & (x=0) \\end{cases}$이 $x=0$에서 연속일 때, $k$의 값은?",
     "answerType": "choice",
     "choices": [
       "$1$",
@@ -3504,7 +3503,7 @@ const QUESTION_BANK = [
       "$(-1,0)$",
       "$(0,2)$",
       "$(2,3)$",
-      "$(-1,3)$",
+      "$(3,4)$",
       "$(0,1)$"
     ],
     "answer": 1,
@@ -3790,7 +3789,7 @@ const QUESTION_BANK = [
       "개구간이고 위로 유계가 아니기 때문",
       "$f>0$이기 때문",
       "정의역이 유한하기 때문",
-      "함수가 단조감소이기 때문"
+      "함수값이 모두 정수이기 때문"
     ],
     "answer": 1,
     "explanation": "**[풀이]**\n\n**[핵심 개념]:** 최대·최소 정리의 조건 — 최대·최소 정리는 **폐구간** $[a,b]$에서 연속인 함수에 대해 최대·최소의 존재를 보장한다. $f(x) = 1/x$는 $(0,1)$에서 연속이지만, 개구간이고 $x \\to 0^+$일 때 $f(x) \\to +\\infty$이므로 위로 유계가 아니다.\n\n**Step 1.** $f(x) = 1/x$는 $(0,1)$에서 연속이다. (①은 거짓)\n\n**Step 2.** $x \\to 0^+$이면 $f(x) = 1/x \\to +\\infty$이므로 위로 유계가 아니다. 개구간이기 때문에 끝점 $x=0$이 포함되지 않아 함수값이 한없이 커진다.\n\n**Step 3.** 따라서 최댓값이 존재하지 않는 근본적 이유는 개구간이면서 위로 유계가 아니기 때문이다.\n\n**∴ 답: ② 개구간이고 위로 유계가 아니기 때문**\n\n① 연속이 아니기 때문: $f(x) = 1/x$는 $(0,1)$에서 연속이다.\n③ $f > 0$이기 때문: 양수인 것은 최댓값 존재와 무관하다.\n④ 정의역이 유한하기 때문: 정의역의 유한성은 핵심 이유가 아니다.\n⑤ 함수가 단조감소이기 때문: 단조감소이더라도 폐구간이면 최댓값이 존재한다.\n\n**💡 포인트:** 최대·최소 정리는 반드시 '폐구간 + 연속' 조건이 필요하다. 개구간에서는 연속이어도 유계가 아닐 수 있어 최대·최소가 보장되지 않는다.",
@@ -3802,7 +3801,7 @@ const QUESTION_BANK = [
   {
     "_type": "continuity_prop",
     "type": "연속함수 성질",
-    "problem": "$f(x)=x^3-x$에서 $f(0)=0, f(2)=6$일 때, $(0,2)$에서 $f(c)=2$를 보이면 $0+2$의 값을 구하시오.",
+    "problem": "$f(x)=x^3-x$에 대하여, 구간 $(0,2)$에 방정식 $x^3-x=2$의 실근이 적어도 하나 존재함을 보이시오. (사잇값의 정리 이용)",
     "answerType": "choice",
     "choices": [
       "① 0",
@@ -3904,7 +3903,7 @@ const QUESTION_BANK = [
       "$(0,\\pi)$",
       "$(\\pi,2\\pi)$",
       "$(-1,0)$",
-      "$(0,1)$"
+      "$(1,2)$"
     ],
     "answer": 1,
     "explanation": "**[풀이]**\n\n**[핵심 개념]:** 사잇값의 정리를 이용한 근의 존재 증명 — 방정식 $x = \\cos x$를 $f(x) = x - \\cos x = 0$으로 변환한다. $f$가 연속이고 $f(a) < 0 < f(b)$이면, $(a, b)$에서 $f(c) = 0$인 $c$가 존재한다.\n\n**Step 1.** $f(x) = x - \\cos x$로 놓으면, $x = \\cos x$의 근은 $f(x) = 0$의 근과 같다.\n\n**Step 2.** $f(0) = 0 - \\cos 0 = 0 - 1 = -1 < 0$\n$f(\\pi) = \\pi - \\cos \\pi = \\pi - (-1) = \\pi + 1 > 0$\n\n**Step 3.** $f(0) < 0 < f(\\pi)$이고 $f$는 연속이므로, 사잇값의 정리에 의해 $(0, \\pi)$에서 $f(c) = 0$인 $c$가 존재한다.\n\n**∴ 답: ② $(0,\\pi)$**\n\n① $(-\\pi, 0)$: $f(-\\pi) = -\\pi + 1 < 0$, $f(0) = -1 < 0$이므로 부호 변화가 없다.\n③ $(\\pi, 2\\pi)$: 이 구간에서도 근이 있을 수 있지만, 주어진 정보로 직접 확인되는 것은 $(0, \\pi)$이다.\n④ $(-1, 0)$, ⑤ $(0, 1)$: 더 좁은 구간이지만 주어진 정보로는 확인하기 어렵다.\n\n**💡 포인트:** 방정식의 근의 존재를 보이려면 $g(x) = 0$ 형태로 변환한 뒤, 부호가 바뀌는 구간을 찾아 사잇값의 정리를 적용한다.",
@@ -4391,7 +4390,7 @@ const QUESTION_BANK = [
   {
     "_type": "coeff_determine",
     "type": "미정계수 결정",
-    "problem": "$\\lim_{x \\to 0}\\dfrac{\\cos(a+x)-\\cos a}{x}=-\\dfrac{\\sqrt{3}}{2}$일 때, $0<a<\\pi$에서 $a \\cdot \\dfrac{3}{\\pi}$의 값을 구하시오.",
+    "problem": "$\\lim_{x \\to 0}\\dfrac{\\cos(a+x)-\\cos a}{x}=-\\dfrac{\\sqrt{3}}{2}$일 때, $0<a<\\dfrac{\\pi}{2}$에서 $a \\cdot \\dfrac{3}{\\pi}$의 값을 구하시오.",
     "answerType": "choice",
     "choices": [
       "① -9",
@@ -4429,7 +4428,7 @@ const QUESTION_BANK = [
   {
     "_type": "coeff_determine",
     "type": "미정계수 결정",
-    "problem": "$\\lim_{x \\to 0}\\dfrac{af(x)+bg(x)}{x}=5$이고 $\\lim\\dfrac{f(x)}{x}=1$, $\\lim\\dfrac{g(x)}{x}=2$일 때 성립하는 것은?",
+    "problem": "$\\lim_{x \\to 0}\\dfrac{af(x)+bg(x)}{x}=5$이고 $\\lim_{x \\to 0}\\dfrac{f(x)}{x}=1$, $\\lim_{x \\to 0}\\dfrac{g(x)}{x}=2$일 때 성립하는 것은?",
     "answerType": "choice",
     "choices": [
       "$a+2b=5$",
@@ -4543,7 +4542,7 @@ const QUESTION_BANK = [
   {
     "_type": "limit_applied",
     "type": "극한 활용",
-    "problem": "$\\lim_{x \\to 2}\\dfrac{f(x)-f(2)}{x-2}=5$의 의미는?",
+    "problem": "$\\lim_{x \\to 2}\\dfrac{f(x)-f(2)}{x-2}=5$의 좌변은 어떤 미분계수를 나타내는가?",
     "answerType": "choice",
     "choices": [
       "$f(2)$",
@@ -4980,7 +4979,7 @@ const QUESTION_BANK = [
   {
     "_type": "killer",
     "type": "복합 킬러",
-    "problem": "$f(x)=\\begin{cases} \\dfrac{x^2\\sin(1/x)}{\\sin x} & (x \\neq 0) \\\\ a & (x=0) \\end{cases}$이 연속이면 $a$를 구하시오.",
+    "problem": "$f(x)=\\begin{cases} \\dfrac{x^2\\sin(1/x)}{\\sin x} & (x \\neq 0) \\\\ a & (x=0) \\end{cases}$이 $x=0$에서 연속일 때, $a$의 값을 구하시오.",
     "answerType": "choice",
     "choices": [
       "① -5",
@@ -5332,7 +5331,7 @@ const QUESTION_BANK = [
       "$\\dfrac{3}{2}$"
     ],
     "answer": 2,
-    "explanation": "**[풀이]**\n\n**[핵심 개념]:** 삼각함수 차의 극한 — $\\sin A - \\sin B = 2\\cos\\dfrac{A+B}{2}\\sin\\dfrac{A-B}{2}$ 또는 $\\sin u \\approx u$ 근사를 이용한다. $e^x - 1 \\approx x + \\dfrac{x^2}{2}$이므로 $\\sin(e^x - 1) - \\sin x$의 주요 차이를 분석한다.\n\n**Step 1.** $e^x - 1 = x + \\dfrac{x^2}{2} + O(x^3)$\n\n$\\sin(e^x - 1) \\approx (e^x - 1) - \\dfrac{(e^x-1)^3}{6} \\approx x + \\dfrac{x^2}{2} - \\dfrac{x^3}{6} + ...$\n\n$\\sin x \\approx x - \\dfrac{x^3}{6} + ...$\n\n**Step 2.** 차이:\n$\\sin(e^x-1) - \\sin x \\approx \\dfrac{x^2}{2} + O(x^3)$\n\n**Step 3.** $\\dfrac{x^2/2 + O(x^3)}{x^2} \\to \\dfrac{1}{2}$\n\n**∴ 답: ③ $\\dfrac{1}{2}$**\n\n① $-\\dfrac{1}{2}$: 부호를 반대로 한 경우이다.\n② $0$: $O(x^2)$ 항을 놓친 경우이다.\n④ $1$: $\\dfrac{x^2}{2}$가 아닌 $x^2$으로 계산한 경우이다.\n⑤ $\\dfrac{3}{2}$: 계산 오류이다.\n\n**💡 포인트:** $e^x - 1$과 $x$의 차이가 $\\dfrac{x^2}{2}$이고, 이것이 $\\sin$ 안에서 그대로 반영된다.",
+    "explanation": "**[풀이]**\n\n**핵심 개념:** 테일러 전개를 이용하여 $x \\to 0$에서 분자를 $x^2$까지 전개한다.\n\n**Step 1. $e^x - 1$ 전개**\n$$u = e^x - 1 = x + \\frac{x^2}{2} + \\frac{x^3}{6} + O(x^4)$$\n\n**Step 2. $\\sin(e^x - 1)$ 전개**\n$$\\sin u = u - \\frac{u^3}{6} + O(u^5) = x + \\frac{x^2}{2} + O(x^3)$$\n(3차 이상은 $x^2$으로 나눌 때 사라짐)\n\n**Step 3. 분자 계산**\n$$\\sin(e^x-1) - \\sin x = \\left(x + \\frac{x^2}{2} + O(x^3)\\right) - \\left(x - \\frac{x^3}{6} + O(x^5)\\right) = \\frac{x^2}{2} + O(x^3)$$\n\n**Step 4. 극한**\n$$\\lim_{x \\to 0}\\frac{\\sin(e^x-1)-\\sin x}{x^2} = \\frac{1}{2}$$\n\n**∴ 답: ③ $\\dfrac{1}{2}$**\n\n**💡 포인트:** $e^x - 1$의 전개에서 생기는 $x^3/6$과 $\\sin$의 $-u^3/6$이 상쇄되어, $x^2$ 계수만 남는다.",
     "difficulty": "lv4",
     "_qid": "R-0291",
     "_reviewed": true,
