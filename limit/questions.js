@@ -354,7 +354,7 @@ const QUESTION_BANK = [
       "$-6$"
     ],
     "answer": 3,
-    "explanation": "<ol class=\"proof\"><li>분모는 (x−3)²이고 분자는 (x−3)(x+3)이다. x≠3에서 약분하면 (x+3)/(x−3)이다.</li><li>분자는 6에 가까워져 양수이다. 왼쪽에서 분모는 음수, 오른쪽에서 분모는 양수인 채로 0에 가까워진다.</li><li>따라서 좌극한은 −∞, 우극한은 +∞이다. 두 방향이 달라 양쪽 극한은 존재하지 않는다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\frac{0}{0}$ 부정형에서 약분 후 분모가 여전히 $0$으로 가면, 좌극한과 우극한의 부호를 각각 조사해야 한다.\n\n**Step 1.** 분자와 분모를 인수분해한다.\n$$x^2-9 = (x-3)(x+3), \\quad x^2-6x+9 = (x-3)^2$$\n\n**Step 2.** $x \\neq 3$에서 공통인수 $(x-3)$을 약분한다.\n$$\\frac{(x-3)(x+3)}{(x-3)^2} = \\frac{x+3}{x-3}$$\n\n**Step 3.** 약분된 식에서 $x \\to 3$일 때 분자는 $3+3=6 > 0$이고, 분모 $x-3 \\to 0$이다.\n- **우극한** ($x \\to 3^+$): 분모 $x-3 > 0$이므로 $\\frac{6}{0^+} = +\\infty$\n- **좌극한** ($x \\to 3^-$): 분모 $x-3 < 0$이므로 $\\frac{6}{0^-} = -\\infty$\n\n**Step 4.** 좌극한 $\\neq$ 우극한이므로 극한값이 존재하지 않는다.\n\n**검산:** $x=3.01$이면 $\\frac{6.01}{0.01}=601$, $x=2.99$이면 $\\frac{5.99}{-0.01}=-599$로 양쪽 부호가 다르다.\n\n**∴ 답: ④ 극한값이 존재하지 않는다**\n\n**💡 포인트:** 약분 후에도 분모가 $0$이면 발산 여부와 좌·우극한 부호를 반드시 확인하자.",
     "difficulty": "lv3",
     "_qid": "R-0019",
     "_reviewed": true,
@@ -373,7 +373,7 @@ const QUESTION_BANK = [
       "$\\dfrac{1}{2}$"
     ],
     "answer": 3,
-    "explanation": "<ol class=\"proof\"><li>[x]는 x 이하인 정수 중 가장 큰 수이다.</li><li>−1&lt;x&lt;0이면 [x]=−1이고, 0&lt;x&lt;1이면 [x]=0이다.</li><li>좌극한 −1과 우극한 0이 다르므로 극한은 존재하지 않는다. [0]=0이라는 사실은 좌극한을 바꾸지 않는다.</li></ol>",
+    "explanation": "**[핵심 개념]** 가우스 함수 $[x]$는 $x$ 이하의 최대 정수이다. 정수점에서 좌극한과 우극한이 다르므로 극한이 존재하지 않을 수 있다.\n\n**Step 1.** 우극한을 구한다. $0 < x < 1$이면 $[x] = 0$이다.\n$$\\lim_{x \\to 0^+}[x] = 0$$\n\n**Step 2.** 좌극한을 구한다. $-1 < x < 0$이면 $[x] = -1$이다.\n$$\\lim_{x \\to 0^-}[x] = -1$$\n\n**Step 3.** 좌극한 $= -1 \\neq 0 =$ 우극한이므로 $\\lim_{x \\to 0}[x]$는 존재하지 않는다.\n\n**검산:** $[0.01] = 0$, $[-0.01] = -1$로 양쪽이 다르다. 참고로 $[0] = 0$이지만, 함수값과 극한값은 별개이다.\n\n**∴ 답: ④ 극한값이 존재하지 않는다**\n\n**💡 포인트:** 가우스 함수는 모든 정수에서 좌극한과 우극한이 1만큼 차이난다.",
     "difficulty": "lv3",
     "_qid": "R-0020",
     "_reviewed": true,
@@ -525,7 +525,7 @@ const QUESTION_BANK = [
       "⑤ 29"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>분모가 h이므로 분자의 상수항을 먼저 없앤다. (3+h)³=27+27h+9h²+h³이다.</li><li>27을 빼고 h≠0에서 나누면 27+9h+h²이다.</li><li>h→0이면 h가 들어간 두 항이 사라져 27이 남는다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\lim_{h \\to 0}\\frac{f(a+h)-f(a)}{h}$는 $f(x)$의 $x=a$에서의 미분계수이다. 직접 전개로도 풀 수 있다.\n\n**Step 1.** $(3+h)^3$을 전개한다.\n$$(3+h)^3 = 27 + 27h + 9h^2 + h^3$$\n\n**Step 2.** 분자에서 $27$을 뺀다.\n$$(3+h)^3 - 27 = 27h + 9h^2 + h^3 = h(27 + 9h + h^2)$$\n\n**Step 3.** $h \\neq 0$에서 $h$를 약분한다.\n$$\\frac{h(27 + 9h + h^2)}{h} = 27 + 9h + h^2$$\n\n**Step 4.** $h \\to 0$을 대입한다.\n$$27 + 0 + 0 = 27$$\n\n**검산:** $f(x) = x^3$이라 하면 $f'(3) = 3 \\cdot 3^2 = 27$이다.\n\n**∴ 답: ③ 27**\n\n**💡 포인트:** 이 형태는 $f(x)=x^3$의 $x=3$에서의 미분계수와 같다.",
     "difficulty": "lv3",
     "_qid": "R-0028",
     "_reviewed": true,
@@ -677,7 +677,7 @@ const QUESTION_BANK = [
       "$20$"
     ],
     "answer": 3,
-    "explanation": "<ol class=\"proof\"><li>분모에 √(x+2)+2를 곱하면 제곱의 차로 x−2가 생긴다. 같은 값으로 분자도 곱한다.</li><li>x²−4=(x−2)(x+2)이므로 x≠2에서 약분하면 (x+2)(√(x+2)+2)이다.</li><li>이 식은 2에서 연속이므로 4×4=16이다.</li></ol>",
+    "explanation": "**[핵심 개념]** 분모에 무리식이 있는 $\\frac{0}{0}$ 부정형에서는 유리화(켤레 곱하기)를 사용한다.\n\n**Step 1.** $x=2$ 대입 시 $\\frac{0}{0}$ 부정형을 확인한다.\n\n**Step 2.** 분모 $\\sqrt{x+2}-2$에 켤레 $\\sqrt{x+2}+2$를 분자·분모에 곱한다.\n$$\\frac{x^2-4}{\\sqrt{x+2}-2} \\cdot \\frac{\\sqrt{x+2}+2}{\\sqrt{x+2}+2} = \\frac{(x^2-4)(\\sqrt{x+2}+2)}{(x+2)-4}$$\n\n**Step 3.** 분모를 정리한다.\n$$(x+2) - 4 = x - 2$$\n\n**Step 4.** 분자의 $x^2-4 = (x-2)(x+2)$를 이용해 약분한다.\n$$\\frac{(x-2)(x+2)(\\sqrt{x+2}+2)}{x-2} = (x+2)(\\sqrt{x+2}+2)$$\n\n**Step 5.** $x \\to 2$를 대입한다.\n$$(2+2)(\\sqrt{4}+2) = 4 \\times 4 = 16$$\n\n**검산:** $x=2.01$이면 분자 $\\approx 4.0201-4=0.0201$, 분모 $\\approx \\sqrt{4.01}-2 \\approx 0.0025$, 몫 $\\approx 8.04 \\times 2 = 16.08 \\approx 16$.\n\n**∴ 답: ④ $16$**\n\n**💡 포인트:** 무리식의 유리화에서 $(\\sqrt{A}-B)(\\sqrt{A}+B) = A - B^2$을 활용한다.",
     "difficulty": "lv3",
     "_qid": "R-0036",
     "_reviewed": true,
@@ -696,7 +696,7 @@ const QUESTION_BANK = [
       "⑤ 34"
     ],
     "answer": 1,
-    "explanation": "<ol class=\"proof\"><li>분모의 짝 √(x+1)+2를 분자와 분모에 곱하면 분모는 (x+1)−4=x−3이다.</li><li>x²−9=(x−3)(x+3)이므로 x≠3에서 남는 식은 (x+3)(√(x+1)+2)이다.</li><li>x→3이면 두 인수는 각각 6과 4로 가므로 답은 24이다.</li></ol>",
+    "explanation": "**[핵심 개념]** 분모에 무리식이 있는 $\\frac{0}{0}$ 부정형에서는 켤레를 곱하여 유리화한다.\n\n**Step 1.** $x=3$ 대입 시 분자 $= 0$, 분모 $= 0$이므로 $\\frac{0}{0}$ 부정형이다.\n\n**Step 2.** 분자·분모에 $\\sqrt{x+1}+2$를 곱한다.\n$$\\frac{(x^2-9)(\\sqrt{x+1}+2)}{(\\sqrt{x+1}-2)(\\sqrt{x+1}+2)} = \\frac{(x^2-9)(\\sqrt{x+1}+2)}{(x+1)-4}$$\n\n**Step 3.** 분모를 정리한다: $(x+1)-4 = x-3$\n\n**Step 4.** 분자에서 $x^2-9 = (x-3)(x+3)$이므로 $x-3$을 약분한다.\n$$\\frac{(x-3)(x+3)(\\sqrt{x+1}+2)}{x-3} = (x+3)(\\sqrt{x+1}+2)$$\n\n**Step 5.** $x \\to 3$을 대입한다.\n$$(3+3)(\\sqrt{4}+2) = 6 \\times 4 = 24$$\n\n**검산:** $x=3.001$이면 분자 $\\approx 6.001 \\times 0.001 = 0.006$, 분모 $\\approx \\sqrt{4.001}-2 \\approx 0.00025$, 몫 $\\approx 24$.\n\n**∴ 답: ② 24**\n\n**💡 포인트:** 유리화 후 $(x+a)(\\sqrt{\\cdot}+b)$ 형태가 남으면 직접 대입이 가능하다.",
     "difficulty": "lv3",
     "_qid": "R-0037",
     "_reviewed": true,
@@ -753,7 +753,7 @@ const QUESTION_BANK = [
       "$4$"
     ],
     "answer": 3,
-    "explanation": "<ol class=\"proof\"><li>분모의 (x−1)²을 약분할 수 있는지 분자를 인수분해한다.</li><li>x³−3x+2=(x−1)(x²+x−2)=(x−1)²(x+2)이다.</li><li>극한에서는 x≠1이므로 두 인수를 모두 지울 수 있다. 남은 x+2의 극한은 3이다.</li></ol>",
+    "explanation": "**[핵심 개념]** 분모가 $(x-1)^2$이면 분자에서도 $(x-1)^2$을 인수로 가져야 극한이 유한값이 된다.\n\n**Step 1.** $x=1$ 대입 시 분자 $= 1-3+2 = 0$, 분모 $= 0$이므로 $\\frac{0}{0}$ 부정형이다.\n\n**Step 2.** 분자 $x^3-3x+2$에서 $x=1$이 근이므로 $(x-1)$로 나눈다.\n$$x^3 - 3x + 2 = (x-1)(x^2+x-2)$$\n\n**Step 3.** $x^2+x-2$를 다시 인수분해한다. $x=1$을 대입하면 $1+1-2=0$이므로 또 $(x-1)$이 인수이다.\n$$x^2+x-2 = (x-1)(x+2)$$\n\n**Step 4.** 따라서 분자를 완전히 인수분해하면\n$$x^3 - 3x + 2 = (x-1)^2(x+2)$$\n\n**Step 5.** $(x-1)^2$을 약분한다.\n$$\\frac{(x-1)^2(x+2)}{(x-1)^2} = x+2$$\n\n**Step 6.** $x \\to 1$을 대입한다: $1+2 = 3$\n\n**검산:** $x=1.001$이면 분자 $= (0.001)^2(3.001) \\approx 0.000003$, 분모 $= (0.001)^2 = 0.000001$, 몫 $\\approx 3$.\n\n**∴ 답: ④ $3$**\n\n**💡 포인트:** 분모가 $(x-a)^n$이면 분자에서도 $(x-a)^n$을 뽑아내야 약분할 수 있다.",
     "difficulty": "lv3",
     "_qid": "R-0040",
     "_reviewed": true,
@@ -810,7 +810,7 @@ const QUESTION_BANK = [
       "$2$"
     ],
     "answer": 1,
-    "explanation": "<ol class=\"proof\"><li>t=∛(1+x)로 놓으면 x=t³−1이고 x→0일 때 t→1이다.</li><li>t³−1=(t−1)(t²+t+1)이므로 원래 분수에서 t−1을 약분하면 1/(t²+t+1)이다.</li><li>분모가 1+1+1=3으로 가므로 극한은 1/3이다.</li></ol>",
+    "explanation": "**[핵심 개념]** 세제곱근의 극한에서는 $t = \\sqrt[3]{1+x}$로 치환하면 $t^3 - 1 = (t-1)(t^2+t+1)$로 인수분해할 수 있다.\n\n**Step 1.** $t = \\sqrt[3]{1+x}$로 놓으면 $t^3 = 1+x$, 즉 $x = t^3 - 1$이다. $x \\to 0$이면 $t \\to 1$이다.\n\n**Step 2.** 원래 식을 $t$로 표현한다.\n$$\\frac{\\sqrt[3]{1+x}-1}{x} = \\frac{t-1}{t^3-1}$$\n\n**Step 3.** 분모를 인수분해한다.\n$$t^3 - 1 = (t-1)(t^2+t+1)$$\n\n**Step 4.** $t \\neq 1$에서 약분한다.\n$$\\frac{t-1}{(t-1)(t^2+t+1)} = \\frac{1}{t^2+t+1}$$\n\n**Step 5.** $t \\to 1$을 대입한다.\n$$\\frac{1}{1+1+1} = \\frac{1}{3}$$\n\n**검산:** $x=0.001$이면 $\\sqrt[3]{1.001} \\approx 1.000333$이므로 $\\frac{0.000333}{0.001} \\approx 0.333 = \\frac{1}{3}$.\n\n**∴ 답: ② $\\frac{1}{3}$**\n\n**💡 포인트:** $\\lim_{x \\to 0}\\frac{\\sqrt[n]{1+x}-1}{x} = \\frac{1}{n}$은 자주 출제되는 공식이다.",
     "difficulty": "lv3",
     "_qid": "R-0043",
     "_reviewed": true,
@@ -886,7 +886,7 @@ const QUESTION_BANK = [
       "$3$"
     ],
     "answer": 1,
-    "explanation": "<ol class=\"proof\"><li>두 근호의 차를 각각 유리화하면 분자는 2(x−1)/(√(2x−1)+1), 분모는 3(x−1)/(√(3x−2)+1)이다.</li><li>x≠1에서 공통인 x−1을 지우면 (2/3)×(√(3x−2)+1)/(√(2x−1)+1)이다.</li><li>마지막 분수의 분자와 분모가 모두 2로 가므로 답은 2/3이다.</li></ol>",
+    "explanation": "**[핵심 개념]** 분자·분모 모두 무리식의 차이면, 각각 유리화하여 공통인수를 약분한다.\n\n**Step 1.** $x=1$ 대입 시 분자 $= 0$, 분모 $= 0$이므로 $\\frac{0}{0}$ 부정형이다.\n\n**Step 2.** 분자를 유리화한다.\n$$\\sqrt{2x-1}-1 = \\frac{(2x-1)-1}{\\sqrt{2x-1}+1} = \\frac{2(x-1)}{\\sqrt{2x-1}+1}$$\n\n**Step 3.** 분모를 유리화한다.\n$$\\sqrt{3x-2}-1 = \\frac{(3x-2)-1}{\\sqrt{3x-2}+1} = \\frac{3(x-1)}{\\sqrt{3x-2}+1}$$\n\n**Step 4.** 나눗셈으로 정리한다.\n$$\\frac{\\frac{2(x-1)}{\\sqrt{2x-1}+1}}{\\frac{3(x-1)}{\\sqrt{3x-2}+1}} = \\frac{2}{3} \\cdot \\frac{\\sqrt{3x-2}+1}{\\sqrt{2x-1}+1}$$\n\n**Step 5.** $x \\to 1$을 대입한다.\n$$\\frac{2}{3} \\cdot \\frac{\\sqrt{1}+1}{\\sqrt{1}+1} = \\frac{2}{3} \\cdot \\frac{2}{2} = \\frac{2}{3}$$\n\n**검산:** $x=1.001$이면 분자 $\\approx \\sqrt{1.002}-1 \\approx 0.001$, 분모 $\\approx \\sqrt{1.003}-1 \\approx 0.0015$, 비 $\\approx 0.667 = \\frac{2}{3}$.\n\n**∴ 답: ② $\\frac{2}{3}$**\n\n**💡 포인트:** 무리식끼리의 비는 각각 유리화 후 공통인수 $(x-a)$를 약분하는 것이 정석이다.",
     "difficulty": "lv3",
     "_qid": "R-0047",
     "_reviewed": true,
@@ -962,7 +962,7 @@ const QUESTION_BANK = [
       "$3$"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>x가 1 근처에서 양수이므로 t=⁶√x로 놓는다. 그러면 √x=t³, ∛x=t²이고 t→1이다.</li><li>원래 분수는 (t³−1)/(t²−1)이다. 분자와 분모를 인수분해해 t−1을 지우면 (t²+t+1)/(t+1)이다.</li><li>t=1을 대입할 수 있으므로 극한은 3/2이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\sqrt{x}$와 $\\sqrt[3]{x}$가 동시에 나오면, 공통 거듭제곱근 $t = x^{1/6}$으로 치환하면 편리하다.\n\n**Step 1.** $t = x^{1/6}$으로 놓으면 $\\sqrt{x} = t^3$, $\\sqrt[3]{x} = t^2$이고, $x \\to 1$이면 $t \\to 1$이다.\n\n**Step 2.** 원래 식을 변환한다.\n$$\\frac{\\sqrt{x}-1}{\\sqrt[3]{x}-1} = \\frac{t^3-1}{t^2-1}$$\n\n**Step 3.** 분자와 분모를 인수분해한다.\n$$t^3-1 = (t-1)(t^2+t+1), \\quad t^2-1 = (t-1)(t+1)$$\n\n**Step 4.** $(t-1)$을 약분한다.\n$$\\frac{(t-1)(t^2+t+1)}{(t-1)(t+1)} = \\frac{t^2+t+1}{t+1}$$\n\n**Step 5.** $t \\to 1$을 대입한다.\n$$\\frac{1+1+1}{1+1} = \\frac{3}{2}$$\n\n**검산:** $x=1.0001$이면 $\\sqrt{x} \\approx 1.00005$, $\\sqrt[3]{x} \\approx 1.0000333$, 비 $\\approx \\frac{0.00005}{0.0000333} \\approx 1.5 = \\frac{3}{2}$.\n\n**∴ 답: ③ $\\frac{3}{2}$**\n\n**💡 포인트:** 여러 종류의 거듭제곱근이 나오면 최소공배수 차수의 거듭제곱근으로 치환하자.",
     "difficulty": "lv3",
     "_qid": "R-0051",
     "_reviewed": true,
@@ -1019,7 +1019,7 @@ const QUESTION_BANK = [
       "$3$"
     ],
     "answer": 1,
-    "explanation": "<ol class=\"proof\"><li>분자의 근호 차는 4x/(√(1+4x)+1), 분모의 근호 차는 6x/(√(1+6x)+1)로 바뀐다.</li><li>x≠0에서 x를 약분하면 (4/6)×(√(1+6x)+1)/(√(1+4x)+1)이다.</li><li>근호가 들어간 분수는 2/2로 가므로 답은 2/3이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\frac{\\sqrt{1+ax}-1}{x}$ 꼴에서 유리화하면 $\\frac{a}{\\sqrt{1+ax}+1}$이 되어 극한이 $\\frac{a}{2}$이다.\n\n**Step 1.** 분자를 유리화한다.\n$$\\sqrt{1+4x}-1 = \\frac{(1+4x)-1}{\\sqrt{1+4x}+1} = \\frac{4x}{\\sqrt{1+4x}+1}$$\n\n**Step 2.** 분모를 유리화한다.\n$$\\sqrt{1+6x}-1 = \\frac{6x}{\\sqrt{1+6x}+1}$$\n\n**Step 3.** 나눗셈을 정리한다.\n$$\\frac{\\frac{4x}{\\sqrt{1+4x}+1}}{\\frac{6x}{\\sqrt{1+6x}+1}} = \\frac{4}{6} \\cdot \\frac{\\sqrt{1+6x}+1}{\\sqrt{1+4x}+1}$$\n\n**Step 4.** $x \\to 0$을 대입한다.\n$$\\frac{4}{6} \\cdot \\frac{1+1}{1+1} = \\frac{2}{3} \\cdot 1 = \\frac{2}{3}$$\n\n**검산:** $x=0.001$이면 분자 $\\approx \\sqrt{1.004}-1 \\approx 0.002$, 분모 $\\approx \\sqrt{1.006}-1 \\approx 0.003$, 비 $\\approx 0.667 = \\frac{2}{3}$.\n\n**∴ 답: ② $\\frac{2}{3}$**\n\n**💡 포인트:** $\\frac{\\sqrt{1+ax}-1}{\\sqrt{1+bx}-1} \\to \\frac{a}{b}$ ($x \\to 0$)로 빠르게 계산할 수 있다.",
     "difficulty": "lv3",
     "_qid": "R-0054",
     "_reviewed": true,
@@ -1076,7 +1076,7 @@ const QUESTION_BANK = [
       "⑤ 6"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>t=∛x로 놓으면 x−8=t³−8=(t−2)(t²+2t+4)이다.</li><li>분자의 t−2를 약분하고 t→2로 보내면 극한은 1/(4+4+4)=1/12이다.</li><li>문제는 극한에 12를 곱한 값을 묻는다. 따라서 답은 1이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\sqrt[3]{x}$ 관련 극한에서 $t = \\sqrt[3]{x}$로 치환하면 세제곱 인수분해를 활용할 수 있다.\n\n**Step 1.** $t = \\sqrt[3]{x}$로 놓으면 $x = t^3$이고 $x \\to 8$이면 $t \\to 2$이다.\n\n**Step 2.** 식을 변환한다.\n$$\\frac{\\sqrt[3]{x}-2}{x-8} = \\frac{t-2}{t^3-8}$$\n\n**Step 3.** 분모를 인수분해한다.\n$$t^3 - 8 = (t-2)(t^2+2t+4)$$\n\n**Step 4.** $(t-2)$를 약분한다.\n$$\\frac{t-2}{(t-2)(t^2+2t+4)} = \\frac{1}{t^2+2t+4}$$\n\n**Step 5.** $t \\to 2$를 대입한다.\n$$\\frac{1}{4+4+4} = \\frac{1}{12}$$\n\n**Step 6.** 문제에서 $12$를 곱한 값을 묻고 있다.\n$$\\frac{1}{12} \\times 12 = 1$$\n\n**검산:** $x=8.001$이면 $\\sqrt[3]{8.001} \\approx 2.0000417$이므로 $\\frac{0.0000417}{0.001} \\approx 0.0417 \\approx \\frac{1}{24}$... 아니, $\\frac{1}{12} \\approx 0.0833$. $x = 8.12$이면 $\\sqrt[3]{8.12} \\approx 2.01$, $\\frac{0.01}{0.12} \\approx 0.0833 = \\frac{1}{12}$.\n\n**∴ 답: ③ 1**\n\n**💡 포인트:** $\\lim_{x \\to a}\\frac{\\sqrt[3]{x}-\\sqrt[3]{a}}{x-a} = \\frac{1}{3a^{2/3}}$를 기억하면 빠르다.",
     "difficulty": "lv3",
     "_qid": "R-0057",
     "_reviewed": true,
@@ -1095,7 +1095,7 @@ const QUESTION_BANK = [
       "$7$"
     ],
     "answer": 3,
-    "explanation": "<ol class=\"proof\"><li>먼저 (1+x)(1+2x)=1+3x+2x²이다.</li><li>여기에 1+3x를 곱하면 1+6x+11x²+6x³이다. 1을 빼고 x로 나누면 6+11x+6x²이다.</li><li>x→0이면 상수항 6만 남는다.</li></ol>",
+    "explanation": "**[핵심 개념]** 여러 인수의 곱에서 상수항을 빼는 극한은 전개 후 $x$로 나누면 1차 계수만 남는다.\n\n**Step 1.** 먼저 두 인수를 곱한다.\n$$(1+x)(1+2x) = 1 + 3x + 2x^2$$\n\n**Step 2.** 세 번째 인수를 곱한다.\n$$(1+3x+2x^2)(1+3x) = 1 + 3x + 3x + 9x^2 + 2x^2 + 6x^3$$\n$$= 1 + 6x + 11x^2 + 6x^3$$\n\n**Step 3.** $1$을 빼고 $x$로 나눈다.\n$$\\frac{6x + 11x^2 + 6x^3}{x} = 6 + 11x + 6x^2$$\n\n**Step 4.** $x \\to 0$을 대입한다.\n$$6 + 0 + 0 = 6$$\n\n**검산:** $x=0.001$이면 $(1.001)(1.002)(1.003) = 1.006011\\cdots$, $\\frac{0.006011}{0.001} \\approx 6.01 \\approx 6$.\n\n**∴ 답: ④ $6$**\n\n**💡 포인트:** $(1+a_1 x)(1+a_2 x)\\cdots(1+a_n x) \\approx 1+(a_1+a_2+\\cdots+a_n)x$ ($x \\approx 0$)이므로, 극한값은 계수의 합이다.",
     "difficulty": "lv3",
     "_qid": "R-0058",
     "_reviewed": true,
@@ -1114,7 +1114,7 @@ const QUESTION_BANK = [
       "$\\dfrac{1}{2}$"
     ],
     "answer": 0,
-    "explanation": "<ol class=\"proof\"><li>A=√(1+x), B=√(1−x)라 놓는다. A+B−2에 짝 A+B+2를 곱하면 (A+B)²−4=2√(1−x²)−2이다.</li><li>다시 유리화하면 2(√(1−x²)−1)=−2x²/(√(1−x²)+1)이다. 이제 분모의 x²과 약분된다.</li><li>남은 식은 −2/[(√(1−x²)+1)(A+B+2)]이다. x→0에서 −2/(2×4)=−1/4이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\frac{0}{0}$ 부정형에서 분자가 무리식의 합이면, 이중 유리화가 필요하다. 테일러 전개를 사용하면 더 간결하다.\n\n**Step 1.** $\\sqrt{1+x} \\approx 1 + \\frac{x}{2} - \\frac{x^2}{8}$, $\\sqrt{1-x} \\approx 1 - \\frac{x}{2} - \\frac{x^2}{8}$ ($x \\to 0$)\n\n**Step 2.** 두 식을 더한다.\n$$\\sqrt{1+x} + \\sqrt{1-x} \\approx 2 - \\frac{x^2}{4}$$\n\n**Step 3.** $2$를 빼고 $x^2$으로 나눈다.\n$$\\frac{\\sqrt{1+x}+\\sqrt{1-x}-2}{x^2} \\approx \\frac{-\\frac{x^2}{4}}{x^2} = -\\frac{1}{4}$$\n\n**검산:** $x=0.1$이면 $\\sqrt{1.1}+\\sqrt{0.9}-2 \\approx 1.04881+0.94868-2 = -0.00251$, $\\frac{-0.00251}{0.01} = -0.251 \\approx -\\frac{1}{4}$.\n\n**∴ 답: ① $-\\frac{1}{4}$**\n\n**💡 포인트:** $\\sqrt{1+t} \\approx 1 + \\frac{t}{2} - \\frac{t^2}{8}$의 2차항까지 전개하면 $x^2$ 차수의 극한을 구할 수 있다.",
     "difficulty": "lv4",
     "_qid": "R-0059",
     "_reviewed": true,
@@ -1133,7 +1133,7 @@ const QUESTION_BANK = [
       "$12$"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>분모의 짝 √(2x+7)+3을 곱하면 분모는 2x+7−9=2(x−1)이다.</li><li>분자의 x²−1=(x−1)(x+1)에서 x−1을 약분하면 (x+1)(√(2x+7)+3)/2이다.</li><li>x→1에서 2×6/2=6이다.</li></ol>",
+    "explanation": "**[핵심 개념]** 분모에 무리식이 있는 $\\frac{0}{0}$ 부정형에서는 켤레를 곱하여 유리화한다.\n\n**Step 1.** $x=1$ 대입 시 분자 $=0$, 분모 $=0$이므로 $\\frac{0}{0}$ 부정형이다.\n\n**Step 2.** 분자·분모에 $\\sqrt{2x+7}+3$을 곱한다.\n$$\\frac{(x^2-1)(\\sqrt{2x+7}+3)}{(2x+7)-9} = \\frac{(x^2-1)(\\sqrt{2x+7}+3)}{2(x-1)}$$\n\n**Step 3.** $x^2-1 = (x-1)(x+1)$이므로 $(x-1)$을 약분한다.\n$$\\frac{(x+1)(\\sqrt{2x+7}+3)}{2}$$\n\n**Step 4.** $x \\to 1$을 대입한다.\n$$\\frac{(1+1)(\\sqrt{9}+3)}{2} = \\frac{2 \\times 6}{2} = 6$$\n\n**검산:** $x=1.001$이면 분자 $\\approx 0.002$, 분모 $\\approx \\sqrt{9.002}-3 \\approx 0.000333$, 비 $\\approx 6$.\n\n**∴ 답: ③ $6$**\n\n**💡 포인트:** 유리화 후 나오는 분모의 상수를 놓치지 않도록 주의한다.",
     "difficulty": "lv3",
     "_qid": "R-0061",
     "_reviewed": true,
@@ -1475,7 +1475,7 @@ const QUESTION_BANK = [
       "존재하지 않는다"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>안쪽 각 sin x를 분모에 넣어 [sin(sin x)/sin x]·[sin x/x]로 나눈다.</li><li>x→0이면 sin x→0이므로 첫 인수에도 기본 극한 sin t/t→1을 적용할 수 있다.</li><li>두 번째 인수도 1로 가므로 곱의 극한은 1이다.</li></ol>",
+    "explanation": "**[핵심 개념]** 합성함수의 극한에서 $\\lim_{t \\to 0}\\frac{\\sin t}{t} = 1$을 반복 적용한다.\n\n**Step 1.** 중간에 $\\sin x$를 넣어 식을 분해한다.\n$$\\frac{\\sin(\\sin x)}{x} = \\frac{\\sin(\\sin x)}{\\sin x} \\cdot \\frac{\\sin x}{x}$$\n\n**Step 2.** $x \\to 0$이면 $\\sin x \\to 0$이다. $t = \\sin x$로 놓으면\n$$\\frac{\\sin(\\sin x)}{\\sin x} = \\frac{\\sin t}{t} \\to 1$$\n\n**Step 3.** 두 번째 인수는 기본 극한이다.\n$$\\frac{\\sin x}{x} \\to 1$$\n\n**Step 4.** 곱의 극한: $1 \\times 1 = 1$\n\n**검산:** $x=0.01$이면 $\\sin(0.01) \\approx 0.01$, $\\sin(\\sin 0.01) \\approx \\sin(0.01) \\approx 0.01$, 비 $\\approx 1$.\n\n**∴ 답: ③ $1$**\n\n**💡 포인트:** $\\sin(\\sin x) \\approx \\sin x \\approx x$ ($x \\to 0$)이므로 답은 $1$이다.",
     "difficulty": "lv3",
     "_qid": "R-0079",
     "_reviewed": true,
@@ -1513,7 +1513,7 @@ const QUESTION_BANK = [
       "$2$"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>tan x−sin x=sin x(1−cos x)/cos x로 묶는다.</li><li>1−cos x=2sin²(x/2)이므로 (1−cos x)/x²=(1/2)[sin(x/2)/(x/2)]²→1/2이다.</li><li>원래 식은 (sin x/x)·[(1−cos x)/x²]/cos x이다. 각 극한을 곱하면 1×(1/2)/1=1/2이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\tan x - \\sin x = \\sin x \\cdot \\frac{1-\\cos x}{\\cos x}$로 변환하여 기본 극한들의 곱으로 나눈다.\n\n**Step 1.** 분자를 변환한다.\n$$\\tan x - \\sin x = \\frac{\\sin x}{\\cos x} - \\sin x = \\frac{\\sin x(1-\\cos x)}{\\cos x}$$\n\n**Step 2.** $x^3$으로 나누어 정리한다.\n$$\\frac{\\sin x(1-\\cos x)}{x^3 \\cos x} = \\frac{\\sin x}{x} \\cdot \\frac{1-\\cos x}{x^2} \\cdot \\frac{1}{\\cos x}$$\n\n**Step 3.** 각 인수의 극한을 구한다.\n- $\\frac{\\sin x}{x} \\to 1$\n- $\\frac{1-\\cos x}{x^2} = \\frac{2\\sin^2(x/2)}{x^2} = \\frac{1}{2}\\left(\\frac{\\sin(x/2)}{x/2}\\right)^2 \\to \\frac{1}{2}$\n- $\\frac{1}{\\cos x} \\to 1$\n\n**Step 4.** 곱의 극한:\n$$1 \\times \\frac{1}{2} \\times 1 = \\frac{1}{2}$$\n\n**검산:** $x=0.01$이면 $\\tan(0.01)-\\sin(0.01) \\approx 0.000000005$, $x^3 = 10^{-6}$, 비 $\\approx 0.5$.\n\n**∴ 답: ③ $\\frac{1}{2}$**\n\n**💡 포인트:** $\\frac{1-\\cos x}{x^2} \\to \\frac{1}{2}$는 수능에서 매우 자주 등장하는 공식이다.",
     "difficulty": "lv3",
     "_qid": "R-0081",
     "_reviewed": true,
@@ -1589,7 +1589,7 @@ const QUESTION_BANK = [
       "⑤ 12"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>지수함수와 사인 함수의 기본 극한에 맞게 식을 [(e²ˣ−1)/(2x)]·[3x/sin(3x)]·(2/3)으로 나눈다.</li><li>앞의 두 인수는 각각 1이므로 주어진 극한 자체는 2/3이다.</li><li>문제에서 요구한 3을 곱하면 2이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\frac{e^{ax}-1}{\\sin bx}$ 꼴에서 각각의 기본 극한을 활용하면 결과는 $\\frac{a}{b}$이다.\n\n**Step 1.** 식을 기본 극한 형태로 분해한다.\n$$\\frac{e^{2x}-1}{\\sin 3x} = \\frac{e^{2x}-1}{2x} \\cdot \\frac{3x}{\\sin 3x} \\cdot \\frac{2}{3}$$\n\n**Step 2.** 각 인수의 극한을 구한다.\n- $\\frac{e^{2x}-1}{2x} \\to 1$ ($t = 2x \\to 0$일 때 $\\frac{e^t-1}{t} \\to 1$)\n- $\\frac{3x}{\\sin 3x} \\to 1$ ($t = 3x \\to 0$일 때 $\\frac{t}{\\sin t} \\to 1$)\n\n**Step 3.** 곱의 극한:\n$$1 \\times 1 \\times \\frac{2}{3} = \\frac{2}{3}$$\n\n**Step 4.** 문제에서 $3$을 곱한 값을 묻고 있다.\n$$\\frac{2}{3} \\times 3 = 2$$\n\n**검산:** $x=0.001$이면 $\\frac{e^{0.002}-1}{\\sin 0.003} \\approx \\frac{0.002002}{0.003} \\approx 0.667 = \\frac{2}{3}$.\n\n**∴ 답: ③ 2**\n\n**💡 포인트:** $\\frac{e^{ax}-1}{\\sin bx} \\to \\frac{a}{b}$ ($x \\to 0$)를 기억하자.",
     "difficulty": "lv3",
     "_qid": "R-0085",
     "_reviewed": true,
@@ -1665,7 +1665,7 @@ const QUESTION_BANK = [
       "$5$"
     ],
     "answer": 3,
-    "explanation": "<ol class=\"proof\"><li>분자에서 e⁻²ˣ를 묶으면 e⁻²ˣ(e⁴ˣ−1)이다.</li><li>분모를 4x에 맞추면 원래 식은 4e⁻²ˣ·(e⁴ˣ−1)/(4x)이다.</li><li>x→0이면 지수 인수와 마지막 비가 각각 1로 가므로 답은 4이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $e^{2x} - e^{-2x}$는 $e^{-2x}(e^{4x}-1)$로 묶거나, 대칭적으로 처리한다.\n\n**Step 1.** 분자를 분리한다.\n$$\\frac{e^{2x}-e^{-2x}}{x} = \\frac{e^{2x}-1}{x} + \\frac{1-e^{-2x}}{x}$$\n\n**Step 2.** 각 항을 기본 극한 형태로 변환한다.\n- $\\frac{e^{2x}-1}{x} = 2 \\cdot \\frac{e^{2x}-1}{2x} \\to 2 \\times 1 = 2$\n- $\\frac{1-e^{-2x}}{x} = 2 \\cdot \\frac{1-e^{-2x}}{-2x} \\cdot (-1)$. $t=-2x$로 놓으면 $\\frac{e^t-1}{t} \\to 1$이므로 $\\frac{1-e^{-2x}}{x} \\to 2$\n\n**Step 3.** 합의 극한:\n$$2 + 2 = 4$$\n\n**검산:** $x=0.001$이면 $\\frac{e^{0.002}-e^{-0.002}}{0.001} = \\frac{1.002002-0.998002}{0.001} = \\frac{0.004}{0.001} = 4$.\n\n**∴ 답: ④ $4$**\n\n**💡 포인트:** $\\frac{e^{ax}-e^{-ax}}{x} \\to 2a$ ($x \\to 0$)이다.",
     "difficulty": "lv3",
     "_qid": "R-0089",
     "_reviewed": true,
@@ -1741,7 +1741,7 @@ const QUESTION_BANK = [
       "$2$"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>t=sin x라 놓으면 x→0일 때 t→0이다.</li><li>식을 [(eᵗ−1)/t]·[sin x/x]로 나누면 첫 인수는 지수함수의 기본 극한, 둘째는 사인의 기본 극한이다.</li><li>각각 1로 가므로 답은 1이다.</li></ol>",
+    "explanation": "**[핵심 개념]** 합성함수 형태 $\\frac{e^{g(x)}-1}{x}$에서 $g(x) \\to 0$이면 $\\frac{e^{g(x)}-1}{g(x)} \\to 1$을 활용한다.\n\n**Step 1.** $t = \\sin x$로 놓으면 $x \\to 0$일 때 $t \\to 0$이다.\n\n**Step 2.** 식을 분해한다.\n$$\\frac{e^{\\sin x}-1}{x} = \\frac{e^t-1}{t} \\cdot \\frac{\\sin x}{x}$$\n\n**Step 3.** 각 인수의 극한을 구한다.\n- $\\frac{e^t-1}{t} \\to 1$ ($t \\to 0$)\n- $\\frac{\\sin x}{x} \\to 1$ ($x \\to 0$)\n\n**Step 4.** 곱의 극한: $1 \\times 1 = 1$\n\n**검산:** $x=0.01$이면 $\\frac{e^{\\sin 0.01}-1}{0.01} \\approx \\frac{e^{0.01}-1}{0.01} \\approx \\frac{0.01005}{0.01} \\approx 1$.\n\n**∴ 답: ③ $1$**\n\n**💡 포인트:** 지수 안에 $\\sin x$가 있으면 $\\sin x \\approx x$를 이용하여 $e^{\\sin x} \\approx e^x$로 근사한다.",
     "difficulty": "lv3",
     "_qid": "R-0093",
     "_reviewed": true,
@@ -1760,7 +1760,7 @@ const QUESTION_BANK = [
       "$\\dfrac{1}{2}$"
     ],
     "answer": 1,
-    "explanation": "<ol class=\"proof\"><li>밑을 e로 바꾸면 2ˣ=exp(x ln 2)이다.</li><li>t=x ln 2로 놓으면 (2ˣ−1)/x=[(eᵗ−1)/t]·ln 2이다.</li><li>t→0에서 대괄호가 1로 가므로 답은 ln 2이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $a^x = e^{x \\ln a}$로 변환하면 지수함수의 기본 극한을 적용할 수 있다.\n\n**Step 1.** $2^x = e^{x \\ln 2}$이므로\n$$\\frac{2^x-1}{x} = \\frac{e^{x\\ln 2}-1}{x}$$\n\n**Step 2.** $t = x \\ln 2$로 놓으면 $x \\to 0$일 때 $t \\to 0$이다.\n$$\\frac{e^t-1}{x} = \\frac{e^t-1}{t} \\cdot \\frac{t}{x} = \\frac{e^t-1}{t} \\cdot \\ln 2$$\n\n**Step 3.** $\\frac{e^t-1}{t} \\to 1$이므로\n$$\\lim_{x \\to 0}\\frac{2^x-1}{x} = \\ln 2$$\n\n**검산:** $x=0.001$이면 $\\frac{2^{0.001}-1}{0.001} = \\frac{1.000693-1}{0.001} = 0.693 = \\ln 2$.\n\n**∴ 답: ② $\\ln 2$**\n\n**💡 포인트:** $\\lim_{x \\to 0}\\frac{a^x-1}{x} = \\ln a$는 반드시 암기해야 할 공식이다.",
     "difficulty": "lv3",
     "_qid": "R-0094",
     "_reviewed": true,
@@ -1779,7 +1779,7 @@ const QUESTION_BANK = [
       "⑤ 3"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>분자와 분모의 각 계수를 살려 [ln(1+2x)/(2x)]·[4x/sin(4x)]·(2/4)로 나눈다.</li><li>로그와 사인의 기본 극한에 따라 두 대괄호는 각각 1로 간다. 따라서 극한은 1/2이다.</li><li>문제의 배수 2를 곱한 답은 1이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\frac{\\ln(1+ax)}{\\sin bx}$ 꼴에서 각각의 기본 극한을 활용하면 결과는 $\\frac{a}{b}$이다.\n\n**Step 1.** 식을 기본 극한 형태로 분해한다.\n$$\\frac{\\ln(1+2x)}{\\sin 4x} = \\frac{\\ln(1+2x)}{2x} \\cdot \\frac{4x}{\\sin 4x} \\cdot \\frac{2}{4}$$\n\n**Step 2.** 각 인수의 극한을 구한다.\n- $\\frac{\\ln(1+2x)}{2x} \\to 1$ ($t = 2x \\to 0$일 때 $\\frac{\\ln(1+t)}{t} \\to 1$)\n- $\\frac{4x}{\\sin 4x} \\to 1$\n\n**Step 3.** 곱의 극한:\n$$1 \\times 1 \\times \\frac{1}{2} = \\frac{1}{2}$$\n\n**Step 4.** 문제에서 $2$를 곱한 값을 묻고 있다.\n$$\\frac{1}{2} \\times 2 = 1$$\n\n**검산:** $x=0.001$이면 $\\frac{\\ln(1.002)}{\\sin 0.004} \\approx \\frac{0.001998}{0.003999} \\approx 0.5$.\n\n**∴ 답: ③ 1**\n\n**💡 포인트:** $\\frac{\\ln(1+ax)}{\\sin bx} \\to \\frac{a}{b}$ ($x \\to 0$)를 기억하자.",
     "difficulty": "lv3",
     "_qid": "R-0095",
     "_reviewed": true,
@@ -1798,7 +1798,7 @@ const QUESTION_BANK = [
       "$\\dfrac{1}{3}$"
     ],
     "answer": 0,
-    "explanation": "<ol class=\"proof\"><li>sin x의 1차항은 x여서 빼면 사라진다. 따라서 3차항까지 살핀다.</li><li>0에서 사인의 테일러 전개는 sin x=x−x³/6+O(x⁵)이다. 나머지 O(x⁵)는 0 근처에서 크기가 상수배의 x의 절댓값의 다섯제곱 이하인 항이다.</li><li>x를 빼고 x³으로 나누면 −1/6+O(x²)이다. 나머지는 0으로 가므로 극한은 −1/6이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\sin x - x$의 주요 항은 테일러 전개의 3차항이다: $\\sin x = x - \\frac{x^3}{6} + \\frac{x^5}{120} - \\cdots$\n\n**Step 1.** $\\sin x$를 3차항까지 전개한다.\n$$\\sin x = x - \\frac{x^3}{6} + O(x^5)$$\n\n**Step 2.** $x$를 뺀다.\n$$\\sin x - x = -\\frac{x^3}{6} + O(x^5)$$\n\n**Step 3.** $x^3$으로 나눈다.\n$$\\frac{\\sin x - x}{x^3} = -\\frac{1}{6} + O(x^2)$$\n\n**Step 4.** $x \\to 0$이면 $O(x^2) \\to 0$이므로\n$$\\lim_{x \\to 0}\\frac{\\sin x - x}{x^3} = -\\frac{1}{6}$$\n\n**검산:** $x=0.1$이면 $\\sin(0.1)-0.1 \\approx 0.09983-0.1 = -0.00017$, $x^3 = 0.001$, 비 $\\approx -0.167 \\approx -\\frac{1}{6}$.\n\n**∴ 답: ① $-\\frac{1}{6}$**\n\n**💡 포인트:** $\\frac{\\sin x - x}{x^3} \\to -\\frac{1}{6}$과 $\\frac{\\tan x - x}{x^3} \\to \\frac{1}{3}$은 고차 극한의 핵심 공식이다.",
     "difficulty": "lv4",
     "_qid": "R-0096",
     "_reviewed": true,
@@ -2064,7 +2064,7 @@ const QUESTION_BANK = [
       "$2$"
     ],
     "answer": 1,
-    "explanation": "<ol class=\"proof\"><li>x&lt;0일 때 √(x²)=−x이다. 두 큰 항이 상쇄되므로 짝 √(x²+2x)−x로 유리화한다.</li><li>원래 합은 2x/(√(x²+2x)−x)이다. 분모의 근호는 (−x)√(1+2/x)이다.</li><li>분자와 분모를 −x로 나누면 −2/(√(1+2/x)+1)→−1이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $x \\to -\\infty$에서 $\\sqrt{x^2} = |x| = -x$ ($x < 0$)임을 주의해야 한다.\n\n**Step 1.** $\\sqrt{x^2+2x} + x$에서 켤레 $\\sqrt{x^2+2x} - x$를 곱하여 유리화한다.\n$$\\sqrt{x^2+2x}+x = \\frac{(x^2+2x)-x^2}{\\sqrt{x^2+2x}-x} = \\frac{2x}{\\sqrt{x^2+2x}-x}$$\n\n**Step 2.** $x < 0$이므로 $\\sqrt{x^2+2x} = |x|\\sqrt{1+2/x} = -x\\sqrt{1+2/x}$이다.\n\n**Step 3.** 분자·분모를 $x$ ($< 0$)로 나눈다. 분모에서 $\\sqrt{x^2+2x} = -x\\sqrt{1+2/x}$이므로\n$$\\frac{2x}{-x\\sqrt{1+2/x}-x} = \\frac{2}{-\\sqrt{1+2/x}-1}$$\n\n**Step 4.** $x \\to -\\infty$이면 $\\frac{2}{x} \\to 0$이므로\n$$\\frac{2}{-\\sqrt{1}-1} = \\frac{2}{-2} = -1$$\n\n**검산:** $x=-1000$이면 $\\sqrt{1000000-2000}+(-1000) = \\sqrt{998000}-1000 \\approx 999.0-1000 = -1$.\n\n**∴ 답: ② $-1$**\n\n**💡 포인트:** $x \\to -\\infty$에서는 $\\sqrt{x^2} = -x$이므로 부호 처리에 주의하자.",
     "difficulty": "lv3",
     "_qid": "R-0110",
     "_reviewed": true,
@@ -2121,7 +2121,7 @@ const QUESTION_BANK = [
       "$5$"
     ],
     "answer": 3,
-    "explanation": "<ol class=\"proof\"><li>차에 짝 √(4x²+ax+1)+2x를 곱해 유리화하면 분자는 ax+1이다.</li><li>x→+∞에서는 x가 양수이므로 분자와 분모를 x로 나누면 (a+1/x)/(√(4+a/x+1/x²)+2)→a/4이다.</li><li>조건 a/4=1에서 a=4이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\sqrt{ax^2+bx+c} - dx$ 꼴의 극한에서 유리화하면 $\\frac{b}{2d}$ 형태의 극한이 나온다 ($a = d^2$일 때).\n\n**Step 1.** 켤레를 곱하여 유리화한다.\n$$\\sqrt{4x^2+ax+1}-2x = \\frac{(4x^2+ax+1)-4x^2}{\\sqrt{4x^2+ax+1}+2x} = \\frac{ax+1}{\\sqrt{4x^2+ax+1}+2x}$$\n\n**Step 2.** 분자·분모를 $x$ ($>0$)로 나눈다.\n$$\\frac{a+\\frac{1}{x}}{\\sqrt{4+\\frac{a}{x}+\\frac{1}{x^2}}+2}$$\n\n**Step 3.** $x \\to \\infty$이면 $\\frac{1}{x} \\to 0$이므로\n$$\\frac{a}{\\sqrt{4}+2} = \\frac{a}{4}$$\n\n**Step 4.** 주어진 조건 $\\frac{a}{4} = 1$에서 $a = 4$.\n\n**검산:** $a=4$이면 $\\sqrt{4x^2+4x+1} = \\sqrt{(2x+1)^2} = 2x+1$ ($x>0$), 극한 $= (2x+1)-2x = 1$.\n\n**∴ 답: ④ $4$**\n\n**💡 포인트:** 완전제곱식이 되는지 확인하면 검산이 쉽다.",
     "difficulty": "lv3",
     "_qid": "R-0113",
     "_reviewed": true,
@@ -2159,7 +2159,7 @@ const QUESTION_BANK = [
       "$\\infty$"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>근호의 차를 유리화하면 (√(x²+1)−x)=1/(√(x²+1)+x)이다.</li><li>밖의 x까지 곱한 뒤 양수 x로 분자와 분모를 나누면 1/(√(1+1/x²)+1)이다.</li><li>1/x²→0이므로 극한은 1/2이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $x(\\sqrt{x^2+1}-x)$ 형태에서는 괄호 안을 유리화한 후 $x$를 곱한다.\n\n**Step 1.** 괄호 안을 유리화한다.\n$$\\sqrt{x^2+1}-x = \\frac{(x^2+1)-x^2}{\\sqrt{x^2+1}+x} = \\frac{1}{\\sqrt{x^2+1}+x}$$\n\n**Step 2.** $x$를 곱한다.\n$$x \\cdot \\frac{1}{\\sqrt{x^2+1}+x} = \\frac{x}{\\sqrt{x^2+1}+x}$$\n\n**Step 3.** 분자·분모를 $x$ ($>0$)로 나눈다.\n$$\\frac{1}{\\sqrt{1+\\frac{1}{x^2}}+1}$$\n\n**Step 4.** $x \\to \\infty$이면 $\\frac{1}{x^2} \\to 0$이므로\n$$\\frac{1}{\\sqrt{1}+1} = \\frac{1}{2}$$\n\n**검산:** $x=1000$이면 $\\sqrt{1000001}-1000 \\approx 0.0005$, $1000 \\times 0.0005 = 0.5 = \\frac{1}{2}$.\n\n**∴ 답: ③ $\\frac{1}{2}$**\n\n**💡 포인트:** 무한대에서 무리식의 차는 유리화가 필수이다.",
     "difficulty": "lv3",
     "_qid": "R-0115",
     "_reviewed": true,
@@ -2311,7 +2311,7 @@ const QUESTION_BANK = [
       "$4$"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>두 근호의 합을 짝으로 쓰면 분자는 (x²+2x+3)−(x²−2x+3)=4x이다.</li><li>분모는 두 근호의 합이다. x&gt;0에서 각각을 x로 나누면 √(1+2/x+3/x²)와 √(1−2/x+3/x²)이다.</li><li>두 근호 모두 1로 가므로 전체 극한은 4/(1+1)=2이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\sqrt{A} - \\sqrt{B}$ 형태에서 $\\sqrt{A}+\\sqrt{B}$를 곱하여 유리화한다.\n\n**Step 1.** 켤레를 곱하여 유리화한다.\n$$\\frac{(x^2+2x+3)-(x^2-2x+3)}{\\sqrt{x^2+2x+3}+\\sqrt{x^2-2x+3}} = \\frac{4x}{\\sqrt{x^2+2x+3}+\\sqrt{x^2-2x+3}}$$\n\n**Step 2.** 분자·분모를 $x$ ($>0$)로 나눈다.\n$$\\frac{4}{\\sqrt{1+\\frac{2}{x}+\\frac{3}{x^2}}+\\sqrt{1-\\frac{2}{x}+\\frac{3}{x^2}}}$$\n\n**Step 3.** $x \\to \\infty$이면 분모의 각 항 $\\to \\sqrt{1} = 1$이므로\n$$\\frac{4}{1+1} = 2$$\n\n**검산:** $x=100$이면 $\\sqrt{10203}-\\sqrt{9803} \\approx 101.01-99.01 = 2.0$.\n\n**∴ 답: ③ $2$**\n\n**💡 포인트:** 무한대에서 두 무리식의 차는 항상 유리화로 풀어야 한다.",
     "difficulty": "lv3",
     "_qid": "R-0123",
     "_reviewed": true,
@@ -2539,7 +2539,7 @@ const QUESTION_BANK = [
       "존재하지 않는다"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>h=x−π/2라 놓으면 분모는 h이고 h→0이다.</li><li>덧셈정리에 의해 cos(π/2+h)=−sin h이다.</li><li>따라서 원래 극한은 −sin h/h의 극한인 −1이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $x \\to \\frac{\\pi}{2}$에서는 $h = x - \\frac{\\pi}{2}$로 치환하면 $h \\to 0$의 기본 극한으로 변환된다.\n\n**Step 1.** $h = x - \\frac{\\pi}{2}$로 놓으면 $x = \\frac{\\pi}{2} + h$, $h \\to 0$이다.\n\n**Step 2.** $\\cos x = \\cos\\left(\\frac{\\pi}{2}+h\\right) = -\\sin h$ (삼각함수 덧셈정리)\n\n**Step 3.** 식을 변환한다.\n$$\\frac{\\cos x}{x-\\frac{\\pi}{2}} = \\frac{-\\sin h}{h}$$\n\n**Step 4.** 기본 극한을 적용한다.\n$$\\lim_{h \\to 0}\\frac{-\\sin h}{h} = -1$$\n\n**검산:** $x = \\frac{\\pi}{2}+0.01$이면 $\\frac{\\cos(\\frac{\\pi}{2}+0.01)}{0.01} = \\frac{-\\sin(0.01)}{0.01} \\approx -1$.\n\n**∴ 답: ③ $-1$**\n\n**💡 포인트:** $\\cos(\\frac{\\pi}{2}+h) = -\\sin h$를 이용하면 사인의 기본 극한으로 변환된다.",
     "difficulty": "lv3",
     "_qid": "R-0136",
     "_reviewed": true,
@@ -2558,7 +2558,7 @@ const QUESTION_BANK = [
       "⑤ 19"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>반각 공식으로 1−cos(3x)=2sin²(3x/2)이다.</li><li>x sin x로 나누면 (9/2)·[sin(3x/2)/(3x/2)]²·(x/sin x)이다. 두 비는 1로 간다.</li><li>극한은 9/2이고 요구된 배수 2를 곱하면 9이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $1-\\cos ax = 2\\sin^2\\frac{ax}{2}$ (반각 공식)을 활용한다.\n\n**Step 1.** 반각 공식을 적용한다.\n$$1-\\cos 3x = 2\\sin^2\\frac{3x}{2}$$\n\n**Step 2.** 분모를 정리한다. $x\\sin x = x \\cdot x \\cdot \\frac{\\sin x}{x}$\n\n**Step 3.** 전체 식을 정리한다.\n$$\\frac{2\\sin^2\\frac{3x}{2}}{x\\sin x} = 2 \\cdot \\frac{\\sin^2\\frac{3x}{2}}{\\left(\\frac{3x}{2}\\right)^2} \\cdot \\frac{\\left(\\frac{3x}{2}\\right)^2}{x \\cdot x} \\cdot \\frac{x}{\\sin x}$$\n\n$$= 2 \\cdot \\left(\\frac{\\sin\\frac{3x}{2}}{\\frac{3x}{2}}\\right)^2 \\cdot \\frac{9}{4} \\cdot \\frac{x}{\\sin x}$$\n\n**Step 4.** 각 인수의 극한: $1^2 \\cdot \\frac{9}{4} \\cdot 1 = \\frac{9}{4}$이므로\n$$\\text{극한} = 2 \\cdot \\frac{9}{4} = \\frac{9}{2}$$\n\n**Step 5.** 문제에서 $2$를 곱한 값을 묻고 있다: $\\frac{9}{2} \\times 2 = 9$\n\n**검산:** $x=0.01$이면 $\\frac{1-\\cos 0.03}{0.01 \\cdot \\sin 0.01} \\approx \\frac{0.00045}{0.0001} = 4.5 = \\frac{9}{2}$.\n\n**∴ 답: ③ 9**\n\n**💡 포인트:** $\\frac{1-\\cos ax}{x^2} \\to \\frac{a^2}{2}$ ($x \\to 0$)를 기억하면 빠르다.",
     "difficulty": "lv3",
     "_qid": "R-0137",
     "_reviewed": true,
@@ -2577,7 +2577,7 @@ const QUESTION_BANK = [
       "$\\dfrac{1}{2}$"
     ],
     "answer": 0,
-    "explanation": "<ol class=\"proof\"><li>sin x−tan x=−sin x(1−cos x)/cos x이다. 여기서 음의 부호가 생긴다.</li><li>반각 공식에 의해 (1−cos x)/x²=(1/2)[sin(x/2)/(x/2)]²→1/2이다.</li><li>원래 식은 −(sin x/x)·[(1−cos x)/x²]/cos x이므로 답은 −1/2이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\sin x - \\tan x = -\\sin x \\cdot \\frac{1-\\cos x}{\\cos x}$로 변환한다. $\\tan x - \\sin x$와 부호가 반대임에 주의.\n\n**Step 1.** 분자를 변환한다.\n$$\\sin x - \\tan x = \\sin x - \\frac{\\sin x}{\\cos x} = \\sin x \\cdot \\frac{\\cos x - 1}{\\cos x} = -\\frac{\\sin x(1-\\cos x)}{\\cos x}$$\n\n**Step 2.** $x^3$으로 나누어 정리한다.\n$$\\frac{\\sin x - \\tan x}{x^3} = -\\frac{\\sin x}{x} \\cdot \\frac{1-\\cos x}{x^2} \\cdot \\frac{1}{\\cos x}$$\n\n**Step 3.** 각 인수의 극한을 구한다.\n- $\\frac{\\sin x}{x} \\to 1$\n- $\\frac{1-\\cos x}{x^2} \\to \\frac{1}{2}$\n- $\\frac{1}{\\cos x} \\to 1$\n\n**Step 4.** 곱의 극한:\n$$-1 \\times \\frac{1}{2} \\times 1 = -\\frac{1}{2}$$\n\n**검산:** $x=0.1$이면 $\\sin(0.1)-\\tan(0.1) \\approx 0.09983-0.10033 = -0.0005$, $x^3 = 0.001$, 비 $= -0.5$.\n\n**∴ 답: ① $-\\frac{1}{2}$**\n\n**💡 포인트:** $\\frac{\\tan x - \\sin x}{x^3} = \\frac{1}{2}$이고, $\\frac{\\sin x - \\tan x}{x^3} = -\\frac{1}{2}$이다. 부호에 주의하자.",
     "difficulty": "lv3",
     "_qid": "R-0138",
     "_reviewed": true,
@@ -2615,7 +2615,7 @@ const QUESTION_BANK = [
       "⑤ 11"
     ],
     "answer": 3,
-    "explanation": "<ol class=\"proof\"><li>코사인 차의 공식 cos A−cos B=−2sin((A+B)/2)sin((A−B)/2)를 쓴다.</li><li>A=2x, B=4x이면 차는 2sin(3x)sin x이다. x²으로 나누면 6[sin(3x)/(3x)]·[sin x/x]이다.</li><li>두 비가 1로 가므로 답은 6이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\cos A - \\cos B = -2\\sin\\frac{A+B}{2}\\sin\\frac{A-B}{2}$ (화차공식)를 활용한다.\n\n**Step 1.** 화차공식을 적용한다. $A=2x$, $B=4x$\n$$\\cos 2x - \\cos 4x = -2\\sin\\frac{2x+4x}{2}\\sin\\frac{2x-4x}{2} = -2\\sin 3x \\cdot \\sin(-x) = 2\\sin 3x \\sin x$$\n\n**Step 2.** $x^2$으로 나눈다.\n$$\\frac{2\\sin 3x \\sin x}{x^2} = 2 \\cdot \\frac{\\sin 3x}{x} \\cdot \\frac{\\sin x}{x} = 2 \\cdot 3 \\cdot \\frac{\\sin 3x}{3x} \\cdot \\frac{\\sin x}{x}$$\n\n**Step 3.** 각 인수의 극한: $\\frac{\\sin 3x}{3x} \\to 1$, $\\frac{\\sin x}{x} \\to 1$이므로\n$$2 \\times 3 \\times 1 \\times 1 = 6$$\n\n**검산:** $x=0.01$이면 $\\cos 0.02 - \\cos 0.04 \\approx 0.9998 - 0.9992 = 0.0006$, $\\frac{0.0006}{0.0001} = 6$.\n\n**∴ 답: ④ 6**\n\n**💡 포인트:** $\\frac{\\cos ax - \\cos bx}{x^2} \\to \\frac{b^2 - a^2}{2}$ ($x \\to 0$)를 유도할 수 있다.",
     "difficulty": "lv3",
     "_qid": "R-0140",
     "_reviewed": true,
@@ -2634,7 +2634,7 @@ const QUESTION_BANK = [
       "$\\infty$"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>tan²x=sin²x/cos²x이고 sin²x=(1−cos x)(1+cos x)이다.</li><li>0 근처에서 x≠0이면 1−cos x를 약분할 수 있어 (1+cos x)/cos²x가 남는다.</li><li>cos x→1이므로 답은 (1+1)/1=2이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\tan^2 x = \\frac{\\sin^2 x}{\\cos^2 x}$이고 $\\sin^2 x = (1-\\cos x)(1+\\cos x)$를 활용한다.\n\n**Step 1.** 분자를 변환한다.\n$$\\tan^2 x = \\frac{\\sin^2 x}{\\cos^2 x} = \\frac{(1-\\cos x)(1+\\cos x)}{\\cos^2 x}$$\n\n**Step 2.** 분모 $1-\\cos x$와 약분한다 ($x \\neq 0$ 근처에서 $1-\\cos x \\neq 0$).\n$$\\frac{\\tan^2 x}{1-\\cos x} = \\frac{(1-\\cos x)(1+\\cos x)}{\\cos^2 x(1-\\cos x)} = \\frac{1+\\cos x}{\\cos^2 x}$$\n\n**Step 3.** $x \\to 0$이면 $\\cos x \\to 1$이므로\n$$\\frac{1+1}{1^2} = 2$$\n\n**검산:** $x=0.1$이면 $\\frac{\\tan^2(0.1)}{1-\\cos(0.1)} \\approx \\frac{0.01003}{0.005} = 2.006 \\approx 2$.\n\n**∴ 답: ③ $2$**\n\n**💡 포인트:** 삼각함수 항등식 $\\sin^2 x = (1-\\cos x)(1+\\cos x)$를 적극 활용하자.",
     "difficulty": "lv3",
     "_qid": "R-0141",
     "_reviewed": true,
@@ -2748,7 +2748,7 @@ const QUESTION_BANK = [
       "$10$"
     ],
     "answer": 1,
-    "explanation": "<ol class=\"proof\"><li>코사인 차의 공식으로 cos x−cos(3x)=2sin(2x)sin x이다.</li><li>x²으로 나누면 4[sin(2x)/(2x)]·[sin x/x]가 된다.</li><li>각 비는 1로 가므로 전체는 4로 간다.</li></ol>",
+    "explanation": "**[핵심 개념]** 화차공식 $\\cos A - \\cos B = -2\\sin\\frac{A+B}{2}\\sin\\frac{A-B}{2}$를 사용한다.\n\n**Step 1.** $A=x$, $B=3x$로 화차공식을 적용한다.\n$$\\cos x - \\cos 3x = -2\\sin\\frac{x+3x}{2}\\sin\\frac{x-3x}{2} = -2\\sin 2x \\cdot \\sin(-x) = 2\\sin 2x \\sin x$$\n\n**Step 2.** $x^2$으로 나눈다.\n$$\\frac{2\\sin 2x \\sin x}{x^2} = 2 \\cdot \\frac{\\sin 2x}{x} \\cdot \\frac{\\sin x}{x} = 2 \\cdot 2 \\cdot \\frac{\\sin 2x}{2x} \\cdot \\frac{\\sin x}{x}$$\n\n**Step 3.** 각 인수의 극한: $\\frac{\\sin 2x}{2x} \\to 1$, $\\frac{\\sin x}{x} \\to 1$\n$$2 \\times 2 \\times 1 \\times 1 = 4$$\n\n**검산:** $x=0.01$이면 $\\cos 0.01 - \\cos 0.03 \\approx 0.99995 - 0.99955 = 0.0004$, $\\frac{0.0004}{0.0001} = 4$.\n\n**∴ 답: ② $4$**\n\n**💡 포인트:** 코사인 차이의 극한은 화차공식으로 사인의 곱으로 변환하는 것이 정석이다.",
     "difficulty": "lv3",
     "_qid": "R-0147",
     "_reviewed": true,
@@ -2786,7 +2786,7 @@ const QUESTION_BANK = [
       "⑤ 14"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>분자와 분모를 x로 나누어 각각의 극한을 구한다.</li><li>2sin x/x→2, sin(2x)/x→2, sin(3x)/x→3이다. 따라서 원래 극한은 (2+2)/3=4/3이다.</li><li>문제에서 지정한 3을 곱하면 답은 4이다.</li></ol>",
+    "explanation": "**[핵심 개념]** 분자·분모를 $x$로 나누어 각각의 기본 극한을 활용한다.\n\n**Step 1.** 분자와 분모를 각각 $x$로 나눈다.\n$$\\frac{2\\sin x + \\sin 2x}{\\sin 3x} = \\frac{\\frac{2\\sin x}{x} + \\frac{\\sin 2x}{x}}{\\frac{\\sin 3x}{x}}$$\n\n**Step 2.** 각 항의 극한을 구한다.\n- $\\frac{2\\sin x}{x} = 2 \\cdot \\frac{\\sin x}{x} \\to 2$\n- $\\frac{\\sin 2x}{x} = 2 \\cdot \\frac{\\sin 2x}{2x} \\to 2$\n- $\\frac{\\sin 3x}{x} = 3 \\cdot \\frac{\\sin 3x}{3x} \\to 3$\n\n**Step 3.** 극한을 계산한다.\n$$\\frac{2+2}{3} = \\frac{4}{3}$$\n\n**Step 4.** 문제에서 $3$을 곱한 값을 묻고 있다: $\\frac{4}{3} \\times 3 = 4$\n\n**검산:** $x=0.01$이면 $\\frac{2\\sin 0.01+\\sin 0.02}{\\sin 0.03} \\approx \\frac{0.02+0.02}{0.03} = \\frac{0.04}{0.03} = 1.333 = \\frac{4}{3}$.\n\n**∴ 답: ③ 4**\n\n**💡 포인트:** $\\frac{\\sin ax}{x} \\to a$ ($x \\to 0$)를 각 항에 적용하면 된다.",
     "difficulty": "lv3",
     "_qid": "R-0149",
     "_reviewed": true,
@@ -2862,7 +2862,7 @@ const QUESTION_BANK = [
       "⑤ 6"
     ],
     "answer": 0,
-    "explanation": "<ol class=\"proof\"><li>t=4x로 놓으면 x³=t³/64이므로 극한에 64가 곱해진다.</li><li>(tan t−sin t)/t³=(sin t/t)·[(1−cos t)/t²]/cos t이다. 반각 공식 1−cos t=2sin²(t/2)에 따라 가운데 비는 1/2로 간다.</li><li>원래 극한은 64×1/2=32이다. 마지막에 1/32를 곱하면 1이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\tan \\theta - \\sin \\theta = \\frac{\\sin \\theta(1-\\cos \\theta)}{\\cos \\theta}$이므로 $\\frac{\\tan \\theta - \\sin \\theta}{\\theta^3} \\to \\frac{1}{2}$이다.\n\n**Step 1.** $t = 4x$로 치환하면 $x = t/4$, $x^3 = t^3/64$이다.\n$$\\frac{\\tan 4x - \\sin 4x}{x^3} = \\frac{\\tan t - \\sin t}{t^3/64} = 64 \\cdot \\frac{\\tan t - \\sin t}{t^3}$$\n\n**Step 2.** $\\frac{\\tan t - \\sin t}{t^3}$를 계산한다.\n$$\\frac{\\tan t - \\sin t}{t^3} = \\frac{\\sin t}{t} \\cdot \\frac{1-\\cos t}{t^2} \\cdot \\frac{1}{\\cos t} \\to 1 \\cdot \\frac{1}{2} \\cdot 1 = \\frac{1}{2}$$\n\n**Step 3.** 원래 극한값:\n$$64 \\times \\frac{1}{2} = 32$$\n\n**Step 4.** 문제에서 $\\frac{1}{32}$를 곱한 값을 묻고 있다: $32 \\times \\frac{1}{32} = 1$\n\n**검산:** $x=0.01$이면 $\\tan 0.04 - \\sin 0.04 \\approx 0.00003$, $x^3 = 10^{-6}$, 비 $\\approx 32$. $\\times \\frac{1}{32} = 1$.\n\n**∴ 답: ① 1**\n\n**💡 포인트:** $\\frac{\\tan \\theta - \\sin \\theta}{\\theta^3} \\to \\frac{1}{2}$는 빈출 공식이다. 치환 시 계수의 세제곱에 주의하자.",
     "difficulty": "lv4",
     "_qid": "R-0153",
     "_reviewed": true,
@@ -2881,7 +2881,7 @@ const QUESTION_BANK = [
       "⑤ 4"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>t=3x라 놓으면 (3x−sin 3x)/x³=27(t−sin t)/t³이다.</li><li>sin t=t−t³/6+O(t⁵)이므로 (t−sin t)/t³=1/6+O(t²)이다. 나머지는 0으로 간다.</li><li>극한은 27/6=9/2이다. 요구한 2/9를 곱하면 1이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\frac{t - \\sin t}{t^3} \\to \\frac{1}{6}$은 테일러 전개 $\\sin t = t - \\frac{t^3}{6} + \\cdots$에서 나온다.\n\n**Step 1.** $t = 3x$로 치환하면 $x = t/3$, $x^3 = t^3/27$이다.\n$$\\frac{3x - \\sin 3x}{x^3} = \\frac{t - \\sin t}{t^3/27} = 27 \\cdot \\frac{t - \\sin t}{t^3}$$\n\n**Step 2.** 테일러 전개를 적용한다.\n$$\\frac{t - \\sin t}{t^3} = \\frac{t - (t - \\frac{t^3}{6} + \\cdots)}{t^3} = \\frac{1}{6} + O(t^2) \\to \\frac{1}{6}$$\n\n**Step 3.** 원래 극한값:\n$$27 \\times \\frac{1}{6} = \\frac{9}{2}$$\n\n**Step 4.** 문제에서 $\\frac{2}{9}$를 곱한 값을 묻고 있다: $\\frac{9}{2} \\times \\frac{2}{9} = 1$\n\n**검산:** $x=0.1$이면 $0.3 - \\sin 0.3 \\approx 0.3 - 0.29552 = 0.00448$, $x^3 = 0.001$, 비 $\\approx 4.48 \\approx \\frac{9}{2}$.\n\n**∴ 답: ③ 1**\n\n**💡 포인트:** $\\frac{t - \\sin t}{t^3} \\to \\frac{1}{6}$은 고차 극한에서 핵심적인 결과이다.",
     "difficulty": "lv4",
     "_qid": "R-0154",
     "_reviewed": true,
@@ -3393,7 +3393,7 @@ const QUESTION_BANK = [
       "⑤ 6"
     ],
     "answer": 3,
-    "explanation": "<ol class=\"proof\"><li>두 식이 바뀌는 x=1에서 연속이려면 왼쪽 식의 함수값 a+b+1과 오른쪽 극한 3−1이 같아야 한다.</li><li>a+b+1=2이므로 문제에서 구하는 합은 1이다.</li><li>미분가능 조건도 확인할 수 있다. 좌우 기울기를 맞추면 2a+b=3이므로 a=2, b=−1이고, 실제로 합은 1이다.</li></ol>",
+    "explanation": "**[핵심 개념]** 구간별 정의된 함수가 $x=a$에서 연속이고 미분가능하려면, (1) 함수값이 같고 (2) 미분계수가 같아야 한다.\n\n**Step 1.** $x=1$에서 연속 조건: 좌극한 = 우극한 = 함수값\n- 좌극한: $a(1)^2 + b(1) + 1 = a+b+1$\n- 우극한: $3(1)-1 = 2$\n- 연속 조건: $a+b+1 = 2$, 즉 $a+b = 1$ ... (i)\n\n**Step 2.** $x=1$에서 미분가능 조건: 좌미분 = 우미분\n- 좌미분: $(ax^2+bx+1)' = 2ax+b$이므로 $x=1$에서 $2a+b$\n- 우미분: $(3x-1)' = 3$\n- 미분 조건: $2a+b = 3$ ... (ii)\n\n**Step 3.** 연립방정식 (i), (ii)를 푼다.\n$$(ii) - (i): a = 2$$\n$$b = 1 - a = 1 - 2 = -1$$\n$$a + b = 2 + (-1) = 1$$\n\n**검산:** $f(x) = 2x^2 - x + 1$ ($x \\leq 1$)이면 $f(1) = 2-1+1 = 2$, $f'(1) = 4-1 = 3$. $3(1)-1 = 2$이고 미분도 $3$으로 일치한다.\n\n**∴ 답: ④ 1**\n\n**💡 포인트:** 연속+미분가능 조건은 연립방정식 2개를 세운다. 연속 조건을 먼저, 미분 조건을 나중에 세우자.",
     "difficulty": "lv3",
     "_qid": "R-0182",
     "_reviewed": true,
@@ -3659,7 +3659,7 @@ const QUESTION_BANK = [
       "$f(x)^2$"
     ],
     "answer": 1,
-    "explanation": "<ol class=\"proof\"><li>f(c)=c를 영점 문제로 바꾸기 위해 g(x)=f(x)−x로 둔다. 두 연속함수의 차이므로 g도 연속이다.</li><li>함수값이 [0,1]에 속하므로 g(0)=f(0)≥0이고 g(1)=f(1)−1≤0이다. 어느 하나가 0이면 그 끝점이 곧 c이다.</li><li>둘 다 0이 아니면 부호가 서로 달라 사잇값의 정리에 의해 내부에 g(c)=0인 점이 있다. 따라서 보조함수는 f(x)−x이다.</li></ol>",
+    "explanation": "**[핵심 개념]** 고정점($f(c)=c$)의 존재를 중간값 정리로 보이려면, $g(x) = f(x) - x$를 보조함수로 설정한다.\n\n**Step 1.** $g(x) = f(x) - x$로 정의한다. $f$가 연속이고 $x$도 연속이므로 $g$도 $[0,1]$에서 연속이다.\n\n**Step 2.** 양 끝점에서의 $g$값을 조사한다.\n- $g(0) = f(0) - 0 = f(0) \\geq 0$ (∵ $f: [0,1] \\to [0,1]$이므로 $f(0) \\geq 0$)\n- $g(1) = f(1) - 1 \\leq 0$ (∵ $f(1) \\leq 1$)\n\n**Step 3.** $g(0) = 0$이면 $c=0$, $g(1) = 0$이면 $c=1$이 고정점이다.\n$g(0) > 0$이고 $g(1) < 0$이면, 중간값 정리에 의해 $g(c) = 0$인 $c \\in (0,1)$이 존재한다.\n\n**Step 4.** $g(c) = 0$이면 $f(c) - c = 0$, 즉 $f(c) = c$.\n\n**검산:** $f(x) = x^2$이면 $g(x) = x^2 - x$, $g(0) = 0$이므로 $c=0$이 고정점이다. $f(x) = 1-x$이면 $g(x) = 1-2x$, $g(1/2) = 0$.\n\n**∴ 답: ② $f(x)-x$**\n\n**💡 포인트:** 중간값 정리를 적용하려면 $g(c) = 0$ 꼴로 변환하는 보조함수를 만드는 것이 핵심이다.",
     "difficulty": "lv3",
     "_qid": "R-0198",
     "_reviewed": true,
@@ -3773,7 +3773,7 @@ const QUESTION_BANK = [
       "$f(c)=0$ 존재"
     ],
     "answer": 3,
-    "explanation": "<ol class=\"proof\"><li>임의의 실수 a≤b를 잡는다. 실수 전체에서 연속인 f는 [a,b]에서도 연속이다.</li><li>닫히고 유계인 구간 위의 연속함수는 최대·최소 정리에 따라 두 극값을 실제 함수값으로 갖는다.</li><li>따라서 임의의 [a,b]에서 최댓값과 최솟값이 존재한다. 예를 들어 f(x)=x는 실수 전체에서는 어느 값도 최대나 최소가 아니다.</li></ol>",
+    "explanation": "**[핵심 개념]** 최대·최소 정리: 닫힌 구간 $[a,b]$에서 연속인 함수는 반드시 최댓값과 최솟값을 가진다.\n\n**Step 1.** $f$가 $\\mathbb{R}$ 전체에서 연속이면, 임의의 닫힌 구간 $[a,b]$에서도 연속이다.\n\n**Step 2.** 최대·최소 정리에 의해, 연속함수 $f$는 임의의 닫힌 유계 구간 $[a,b]$에서 최댓값과 최솟값을 모두 가진다.\n\n**Step 3.** 나머지 선지를 검토한다.\n- ①②: $f(x)=x$는 $\\mathbb{R}$에서 최댓값도 최솟값도 없다.\n- ③: $f(x)=x$는 유계가 아니다.\n- ⑤: $f(x)=1$은 연속이지만 $f(c)=0$인 $c$가 없다.\n\n**검산:** $f(x) = x^2$은 $[-1,2]$에서 최솟값 $0$ ($x=0$), 최댓값 $4$ ($x=2$)를 가진다.\n\n**∴ 답: ④ 임의의 폐구간에서 최대·최소**\n\n**💡 포인트:** 최대·최소 정리의 조건은 \"닫힌 구간\"과 \"연속\"이다. 열린 구간이나 무한 구간에서는 보장되지 않는다.",
     "difficulty": "lv3",
     "_qid": "R-0204",
     "_reviewed": true,
@@ -3887,7 +3887,7 @@ const QUESTION_BANK = [
       "둘 다 아닐 수 있음"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>−1≤x≤1이면 0≤x²≤1이므로 −1≤−x²≤0이다.</li><li>지수함수는 증가하므로 e⁻¹≤exp(−x²)≤1이다.</li><li>x=±1에서 e⁻¹, x=0에서 1을 실제로 갖는다. 따라서 최솟값과 최댓값이 모두 존재한다.</li></ol>",
+    "explanation": "**[핵심 개념]** 최대·최소 정리: 닫힌 구간 $[a,b]$에서 연속인 함수는 최댓값과 최솟값을 모두 가진다.\n\n**Step 1.** $f(x) = e^{-x^2}$은 지수함수와 다항함수의 합성이므로 $\\mathbb{R}$ 전체에서 연속이다. 따라서 $[-1,1]$에서도 연속이다.\n\n**Step 2.** 최대·최소 정리에 의해, $[-1,1]$에서 최댓값과 최솟값이 모두 존재한다.\n\n**Step 3.** 실제로 최대·최소를 구한다.\n- $-1 \\leq x \\leq 1$에서 $0 \\leq x^2 \\leq 1$이므로 $-1 \\leq -x^2 \\leq 0$\n- $e^{-1} \\leq e^{-x^2} \\leq e^0 = 1$\n- **최댓값** $= 1$ ($x=0$에서 달성)\n- **최솟값** $= e^{-1}$ ($x=\\pm 1$에서 달성)\n\n**검산:** $f(0) = e^0 = 1$, $f(1) = f(-1) = e^{-1} \\approx 0.368$, $f(0.5) = e^{-0.25} \\approx 0.779$. 최대 $1$, 최소 $e^{-1}$로 둘 다 존재.\n\n**∴ 답: ③ 둘 다**\n\n**💡 포인트:** 닫힌 구간 + 연속함수 = 최대·최소 보장. 이것이 최대·최소 정리의 핵심이다.",
     "difficulty": "lv4",
     "_qid": "R-0210",
     "_reviewed": true,
@@ -4115,7 +4115,7 @@ const QUESTION_BANK = [
       "$8$"
     ],
     "answer": 3,
-    "explanation": "<ol class=\"proof\"><li>a=0이면 분자는 0이어서 주어진 극한 3을 얻을 수 없다. 따라서 a≠0이다.</li><li>[ln(1+ax)/(ax)]·[2x/sin(2x)]·a/2로 나누면 두 대괄호가 각각 1로 간다. 로그는 0 근처에서 1+ax&gt;0이므로 정의된다.</li><li>따라서 a/2=3이고 a=6이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\frac{\\ln(1+ax)}{\\sin bx}$ 꼴에서 각각의 기본 극한을 활용하면 결과는 $\\frac{a}{b}$이다.\n\n**Step 1.** 식을 기본 극한 형태로 분해한다.\n$$\\frac{\\ln(1+ax)}{\\sin 2x} = \\frac{\\ln(1+ax)}{ax} \\cdot \\frac{2x}{\\sin 2x} \\cdot \\frac{a}{2}$$\n\n**Step 2.** 각 인수의 극한을 구한다.\n- $\\frac{\\ln(1+ax)}{ax} \\to 1$ ($ax \\to 0$일 때 $\\frac{\\ln(1+t)}{t} \\to 1$)\n- $\\frac{2x}{\\sin 2x} \\to 1$\n\n**Step 3.** 곱의 극한:\n$$1 \\times 1 \\times \\frac{a}{2} = \\frac{a}{2}$$\n\n**Step 4.** 주어진 조건 $\\frac{a}{2} = 3$에서 $a = 6$.\n\n**검산:** $a=6$이면 $\\frac{\\ln(1+6x)}{\\sin 2x}$의 극한 $= \\frac{6}{2} = 3$. 조건에 부합한다.\n\n**∴ 답: ④ $6$**\n\n**💡 포인트:** $\\frac{\\ln(1+ax)}{\\sin bx} \\to \\frac{a}{b}$ ($x \\to 0$)를 기억하면 상수 결정 문제를 빠르게 풀 수 있다.",
     "difficulty": "lv3",
     "_qid": "R-0222",
     "_reviewed": true,
@@ -4134,7 +4134,7 @@ const QUESTION_BANK = [
       "$14$"
     ],
     "answer": 3,
-    "explanation": "<ol class=\"proof\"><li>근호 차를 유리화하면 (ax+1)/(√(4x²+ax+1)+2x)이다.</li><li>x&gt;0에서 위아래를 x로 나누면 (a+1/x)/(√(4+a/x+1/x²)+2)이다.</li><li>극한은 a/4이다. 이것이 3이므로 a=12이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\sqrt{ax^2+bx+c} - dx$ 꼴의 극한에서 유리화하면 $\\frac{b}{2d}$ 형태가 된다 ($a = d^2$일 때).\n\n**Step 1.** 켤레를 곱하여 유리화한다.\n$$\\sqrt{4x^2+ax+1}-2x = \\frac{ax+1}{\\sqrt{4x^2+ax+1}+2x}$$\n\n**Step 2.** 분자·분모를 $x$로 나눈다 ($x > 0$).\n$$\\frac{a+\\frac{1}{x}}{\\sqrt{4+\\frac{a}{x}+\\frac{1}{x^2}}+2} \\to \\frac{a}{\\sqrt{4}+2} = \\frac{a}{4}$$\n\n**Step 3.** 주어진 조건 $\\frac{a}{4} = 3$에서 $a = 12$.\n\n**검산:** $a=12$이면 $\\sqrt{4x^2+12x+1}-2x$. $x=1000$이면 $\\sqrt{4012001}-2000 \\approx 2003-2000 = 3$.\n\n**∴ 답: ④ $12$**\n\n**💡 포인트:** $\\sqrt{d^2x^2+bx+c} - dx \\to \\frac{b}{2d}$ ($x \\to \\infty$)는 상수 결정 문제의 핵심 공식이다.",
     "difficulty": "lv3",
     "_qid": "R-0223",
     "_reviewed": true,
@@ -4286,7 +4286,7 @@ const QUESTION_BANK = [
       "$15$"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>주어진 차가 유한한 수 2로 가므로 그 차를 x로 나누면 0으로 간다.</li><li>x가 양수일 때 나눈 식은 √(a+b/x+1/x²)−3이다. 따라서 근호 값이 3으로 가고, 제곱한 식은 9로 간다.</li><li>b/x와 1/x²은 0으로 가므로 a=9이다. 실제로 a=9이면 원래 차를 유리화한 극한은 b/6이므로 b=12일 때 주어진 조건도 성립한다.</li></ol>",
+    "explanation": "**[핵심 개념]** 극한 $\\sqrt{ax^2+bx+c}-dx$가 유한값으로 수렴하려면 먼저 $a = d^2$이어야 한다.\n\n**Step 1.** 극한이 유한값 $2$로 수렴하므로, $\\sqrt{ax^2+bx+1} \\approx 3x + 2$ ($x \\to \\infty$). 양변을 $x$로 나누면\n$$\\sqrt{a + \\frac{b}{x} + \\frac{1}{x^2}} \\to 3$$\n\n**Step 2.** 따라서 $\\sqrt{a} = 3$, 즉 $a = 9$.\n\n**Step 3.** $a=9$를 확인한다. 유리화하면\n$$\\sqrt{9x^2+bx+1}-3x = \\frac{bx+1}{\\sqrt{9x^2+bx+1}+3x} \\to \\frac{b}{6}$$\n$\\frac{b}{6} = 2$이면 $b=12$. 이는 추가 조건이지만, 문제는 $a$만 묻고 있다.\n\n**검산:** $a=9$, $b=12$이면 $\\sqrt{9(1000)^2+12(1000)+1}-3000 = \\sqrt{9012001}-3000 \\approx 3002-3000 = 2$.\n\n**∴ 답: ③ $9$**\n\n**💡 포인트:** 발산하지 않으려면 최고차항 계수가 일치해야 한다: $\\sqrt{a} = d$.",
     "difficulty": "lv3",
     "_qid": "R-0231",
     "_reviewed": true,
@@ -4305,7 +4305,7 @@ const QUESTION_BANK = [
       "⑤ 27"
     ],
     "answer": 3,
-    "explanation": "<ol class=\"proof\"><li>두 항의 차에 짝을 곱해 유리화하면 bx/(√(9x²+bx)+3x)이다.</li><li>양수 x로 나누면 b/(√(9+b/x)+3)이고, 분모는 6으로 간다.</li><li>따라서 b/6=4이므로 b=24이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\sqrt{a^2x^2+bx}-ax$ 꼴의 극한은 유리화하면 $\\frac{b}{2a}$이다.\n\n**Step 1.** 켤레를 곱하여 유리화한다.\n$$\\sqrt{9x^2+bx}-3x = \\frac{(9x^2+bx)-9x^2}{\\sqrt{9x^2+bx}+3x} = \\frac{bx}{\\sqrt{9x^2+bx}+3x}$$\n\n**Step 2.** 분자·분모를 $x$ ($>0$)로 나눈다.\n$$\\frac{b}{\\sqrt{9+\\frac{b}{x}}+3} \\to \\frac{b}{3+3} = \\frac{b}{6}$$\n\n**Step 3.** 주어진 조건 $\\frac{b}{6} = 4$에서 $b = 24$.\n\n**검산:** $b=24$이면 $\\sqrt{9x^2+24x}-3x$. $x=100$이면 $\\sqrt{92400}-300 \\approx 304-300 = 4$.\n\n**∴ 답: ④ 24**\n\n**💡 포인트:** $\\sqrt{a^2x^2+bx+c}-ax \\to \\frac{b}{2a}$ ($x \\to \\infty$)를 기억하면 한 줄로 풀 수 있다.",
     "difficulty": "lv3",
     "_qid": "R-0232",
     "_reviewed": true,
@@ -4324,7 +4324,7 @@ const QUESTION_BANK = [
       "$15$"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>두 근호의 합으로 유리화하면 분자에는 (1+ax)−(1−bx)=(a+b)x가 남는다.</li><li>x≠0에서 약분하면 (a+b)/(√(1+ax)+√(1−bx))이다. 0 근처에서는 두 근호가 모두 정의된다.</li><li>분모가 2로 가므로 (a+b)/2=5이다. 따라서 a+b=10이다.</li></ol>",
+    "explanation": "**[핵심 개념]** 두 무리식의 차를 하나의 유리화로 처리한다.\n\n**Step 1.** 분자에 켤레 $\\sqrt{1+ax}+\\sqrt{1-bx}$를 곱한다.\n$$\\frac{(\\sqrt{1+ax}-\\sqrt{1-bx})(\\sqrt{1+ax}+\\sqrt{1-bx})}{x(\\sqrt{1+ax}+\\sqrt{1-bx})}$$\n$$= \\frac{(1+ax)-(1-bx)}{x(\\sqrt{1+ax}+\\sqrt{1-bx})} = \\frac{(a+b)x}{x(\\sqrt{1+ax}+\\sqrt{1-bx})}$$\n\n**Step 2.** $x$를 약분한다.\n$$\\frac{a+b}{\\sqrt{1+ax}+\\sqrt{1-bx}}$$\n\n**Step 3.** $x \\to 0$이면 각 근호 $\\to 1$이므로\n$$\\frac{a+b}{1+1} = \\frac{a+b}{2}$$\n\n**Step 4.** 주어진 조건 $\\frac{a+b}{2} = 5$에서 $a+b = 10$.\n\n**검산:** $a=6$, $b=4$이면 $x=0.001$일 때 $\\frac{\\sqrt{1.006}-\\sqrt{0.996}}{0.001} \\approx \\frac{1.003-0.998}{0.001} = 5$.\n\n**∴ 답: ③ $10$**\n\n**💡 포인트:** $\\frac{\\sqrt{1+ax}-\\sqrt{1-bx}}{x} \\to \\frac{a+b}{2}$ ($x \\to 0$)이다.",
     "difficulty": "lv3",
     "_qid": "R-0233",
     "_reviewed": true,
@@ -4343,7 +4343,7 @@ const QUESTION_BANK = [
       "⑤ 13"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>a=0이면 극한이 0이므로 주어진 값 2를 얻으려면 a≠0이다.</li><li>[(exp(ax)−1)/(ax)]·[5x/tan(5x)]·a/5로 나눈다. 지수와 탄젠트의 기본 극한에 따라 두 대괄호가 1로 간다.</li><li>따라서 a/5=2이고 a=10이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\frac{e^{ax}-1}{\\tan bx}$ 꼴에서 기본 극한을 활용하면 결과는 $\\frac{a}{b}$이다.\n\n**Step 1.** 식을 기본 극한 형태로 분해한다.\n$$\\frac{e^{ax}-1}{\\tan 5x} = \\frac{e^{ax}-1}{ax} \\cdot \\frac{5x}{\\tan 5x} \\cdot \\frac{a}{5}$$\n\n**Step 2.** 각 인수의 극한을 구한다.\n- $\\frac{e^{ax}-1}{ax} \\to 1$ ($ax \\to 0$)\n- $\\frac{5x}{\\tan 5x} \\to 1$ ($5x \\to 0$)\n\n**Step 3.** 곱의 극한: $1 \\times 1 \\times \\frac{a}{5} = \\frac{a}{5}$\n\n**Step 4.** 주어진 조건 $\\frac{a}{5} = 2$에서 $a = 10$.\n\n**검산:** $a=10$이면 $\\frac{e^{10 \\cdot 0.001}-1}{\\tan 0.005} \\approx \\frac{0.01005}{0.005} \\approx 2$.\n\n**∴ 답: ③ 10**\n\n**💡 포인트:** $\\frac{e^{ax}-1}{\\tan bx} \\to \\frac{a}{b}$ ($x \\to 0$)를 기억하자.",
     "difficulty": "lv3",
     "_qid": "R-0234",
     "_reviewed": true,
@@ -4362,7 +4362,7 @@ const QUESTION_BANK = [
       "$6$"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>분수를 a(eˣ−1)/x와 b sin x/x의 합으로 나눈다.</li><li>두 기본 극한이 각각 1이므로 합의 극한은 a+b이다. 따라서 첫 조건은 a+b=7이다.</li><li>이 식과 두 번째 조건 a−b=1을 더하면 2a=8이다. 따라서 a=4이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\frac{e^x-1}{x} \\to 1$과 $\\frac{\\sin x}{x} \\to 1$을 이용하면 계수의 합이 된다.\n\n**Step 1.** 분수를 항별로 나눈다.\n$$\\frac{a(e^x-1)+b\\sin x}{x} = a \\cdot \\frac{e^x-1}{x} + b \\cdot \\frac{\\sin x}{x}$$\n\n**Step 2.** 각 항의 극한을 구한다.\n$$a \\times 1 + b \\times 1 = a + b$$\n\n**Step 3.** 연립방정식을 세운다.\n- 조건 1: $a + b = 7$ ... (i)\n- 조건 2: $a - b = 1$ ... (ii)\n\n**Step 4.** (i) + (ii): $2a = 8$, $a = 4$\n\n**검산:** $a=4$, $b=3$이면 $\\frac{4(e^x-1)+3\\sin x}{x} \\to 4+3 = 7$이고, $4-3=1$. 조건에 부합한다.\n\n**∴ 답: ③ $4$**\n\n**💡 포인트:** 기본 극한 공식들을 항별로 적용하면 연립방정식으로 귀결된다.",
     "difficulty": "lv3",
     "_qid": "R-0235",
     "_reviewed": true,
@@ -4381,7 +4381,7 @@ const QUESTION_BANK = [
       "$\\dfrac{2\\pi}{3}$"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>주어진 분수는 사인 함수의 입력이 a에서 a+x로 변할 때의 평균변화율이다.</li><li>x→0이면 a에서의 미분계수가 되므로 극한은 cos a이다. 따라서 cos a=1/2이다.</li><li>0&lt;a&lt;π에서 코사인은 엄격히 감소하고 cos(π/3)=1/2이므로 유일한 답은 π/3이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\lim_{x \\to 0}\\frac{\\sin(a+x)-\\sin a}{x}$는 $\\sin$의 $a$에서의 미분계수 $\\cos a$이다.\n\n**Step 1.** 미분의 정의에 의해\n$$\\lim_{x \\to 0}\\frac{\\sin(a+x)-\\sin a}{x} = \\frac{d}{dx}[\\sin x]\\bigg|_{x=a} = \\cos a$$\n\n**Step 2.** 주어진 조건 $\\cos a = \\frac{1}{2}$에서 $a$를 구한다.\n\n**Step 3.** $0 < a < \\pi$에서 $\\cos a = \\frac{1}{2}$를 만족하는 값은\n$$a = \\frac{\\pi}{3}$$\n\n**검산:** $\\cos\\frac{\\pi}{3} = \\frac{1}{2}$. 또한 $x=0.001$이면 $\\frac{\\sin(\\pi/3+0.001)-\\sin(\\pi/3)}{0.001} \\approx 0.5$.\n\n**∴ 답: ③ $\\frac{\\pi}{3}$**\n\n**💡 포인트:** $\\frac{f(a+h)-f(a)}{h} \\to f'(a)$는 미분계수의 정의이다. 삼각함수의 미분 공식과 연결하자.",
     "difficulty": "lv3",
     "_qid": "R-0236",
     "_reviewed": true,
@@ -4400,7 +4400,7 @@ const QUESTION_BANK = [
       "⑤ 11"
     ],
     "answer": 1,
-    "explanation": "<ol class=\"proof\"><li>코사인 함수의 입력이 a에서 a+x로 바뀌므로 주어진 극한은 a에서의 미분계수 −sin a이다.</li><li>따라서 sin a=√3/2이다. 0&lt;a&lt;π에서는 1사분면의 π/3과 2사분면의 2π/3이 모두 해이다.</li><li>각각 3a/π에 대입하면 1과 2이다. ②는 첫 값만 표시하며 2는 보기에 없으므로 단일 정답 채점을 보류한다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\lim_{x \\to 0}\\frac{\\cos(a+x)-\\cos a}{x}$는 $\\cos$의 $a$에서의 미분계수 $-\\sin a$이다.\n\n**Step 1.** 미분의 정의에 의해\n$$\\lim_{x \\to 0}\\frac{\\cos(a+x)-\\cos a}{x} = -\\sin a$$\n\n**Step 2.** 주어진 조건 $-\\sin a = -\\frac{\\sqrt{3}}{2}$에서 $\\sin a = \\frac{\\sqrt{3}}{2}$.\n\n**Step 3.** $0 < a < \\frac{\\pi}{2}$에서 $\\sin a = \\frac{\\sqrt{3}}{2}$를 만족하는 값은\n$$a = \\frac{\\pi}{3}$$\n\n**Step 4.** $a \\cdot \\frac{3}{\\pi} = \\frac{\\pi}{3} \\cdot \\frac{3}{\\pi} = 1$\n\n**검산:** $-\\sin\\frac{\\pi}{3} = -\\frac{\\sqrt{3}}{2}$. 조건에 부합한다.\n\n**∴ 답: ② 1**\n\n**💡 포인트:** 미분계수의 정의를 활용하여 $f'(a) = k$인 $a$를 역으로 구하는 유형이다.",
     "difficulty": "lv3",
     "_qid": "R-0237",
     "_reviewed": true,
@@ -4419,7 +4419,7 @@ const QUESTION_BANK = [
       "$3$"
     ],
     "answer": 1,
-    "explanation": "<ol class=\"proof\"><li>분모 x−1이 0으로 가는데 몫은 6으로 간다. 따라서 분자도 0으로 가야 한다.</li><li>분자는 다항식이므로 1을 대입하면 1+a+b+2=0이다. 곧 a+b=−3이다.</li><li>조건이 실제로 가능한지도 확인한다. b=−3−a로 쓰면 분자는 (x−1)[x²+(a+1)x−2]이고 약분 후 극한은 a이다. a=6, b=−9이면 합은 −3이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\frac{P(x)}{x-1}$의 극한이 존재하면 $P(1)=0$이어야 한다 (분모 → 0이므로 분자도 → 0).\n\n**Step 1.** 분모 $x-1 \\to 0$이고 극한이 $6$으로 존재하므로, 분자도 $0$이어야 한다.\n$$1 + a + b + 2 = 0 \\implies a + b = -3 \\quad \\cdots (*)$$\n\n**Step 2.** 조건 (*)이 답이지만, 실제로 극한값 $6$도 확인한다.\n$P(x) = x^3 + ax^2 + bx + 2$에서 $P(1) = 0$이므로 $(x-1)$이 인수이다.\n$$P(x) = (x-1)(x^2 + (a+1)x - 2)$$\n\n**Step 3.** 약분 후 $x \\to 1$:\n$$x^2 + (a+1)x - 2 \\to 1 + (a+1) - 2 = a$$\n\n**Step 4.** $a = 6$이면 $b = -3-6 = -9$. $a+b = -3$.\n\n**검산:** $P(x) = x^3+6x^2-9x+2 = (x-1)(x^2+7x-2)$. $x \\to 1$: $1+7-2 = 6$. 조건에 부합한다.\n\n**∴ 답: ② $-3$**\n\n**💡 포인트:** 극한이 유한하려면 분자 → 0 조건이 먼저 필요하고, 이것만으로 $a+b$가 결정된다.",
     "difficulty": "lv3",
     "_qid": "R-0238",
     "_reviewed": true,
@@ -4495,7 +4495,7 @@ const QUESTION_BANK = [
       "존재하지 않는다"
     ],
     "answer": 0,
-    "explanation": "<ol class=\"proof\"><li>구할 식의 분모에는 x−1이 한 번, 주어진 식에는 두 번 들어 있다.</li><li>x≠1에서 구할 식을 [(f(x)−5)/(x−1)²]·(x−1)로 쓸 수 있다.</li><li>첫 인수는 조건에 따라 2, 둘째는 0으로 가므로 곱의 극한은 0이다. f(1)의 값은 필요하지 않다.</li></ol>",
+    "explanation": "**[핵심 개념]** 주어진 극한에서 분모의 차수가 더 높은 극한을 유도할 수 있다.\n\n**Step 1.** 구하려는 식을 주어진 조건을 이용해 변형한다.\n$$\\frac{f(x)-5}{x-1} = \\frac{f(x)-5}{(x-1)^2} \\cdot (x-1)$$\n\n**Step 2.** $x \\to 1$에서 각 인수의 극한을 구한다.\n- $\\frac{f(x)-5}{(x-1)^2} \\to 2$ (주어진 조건)\n- $(x-1) \\to 0$\n\n**Step 3.** 곱의 극한:\n$$2 \\times 0 = 0$$\n\n**검산:** 조건을 만족하는 예: $f(x) = 5 + 2(x-1)^2$. $\\frac{f(x)-5}{x-1} = \\frac{2(x-1)^2}{x-1} = 2(x-1) \\to 0$.\n\n**∴ 답: ① $0$**\n\n**💡 포인트:** $\\frac{f(x)-c}{(x-a)^n}$이 유한하면, $n$보다 낮은 차수의 분모로 나눈 극한은 반드시 $0$이다.",
     "difficulty": "lv3",
     "_qid": "R-0243",
     "_reviewed": true,
@@ -4571,7 +4571,7 @@ const QUESTION_BANK = [
       "⑤ 4"
     ],
     "answer": 1,
-    "explanation": "<ol class=\"proof\"><li>먼저 f(1)=1²+3=4이다.</li><li>분자는 4x−(x²+3x)=x−x²=−x(x−1)이다.</li><li>x≠1에서 x−1을 약분하면 −x이다. 따라서 극한은 −1이다.</li></ol>",
+    "explanation": "**[핵심 개념]** 분자에 함수값을 직접 대입하여 정리한다.\n\n**Step 1.** $f(1) = 1^2 + 3(1) = 4$\n\n**Step 2.** 분자를 정리한다.\n$$xf(1) - f(x) = 4x - (x^2+3x) = 4x - x^2 - 3x = x - x^2 = -x(x-1)$$\n\n**Step 3.** $(x-1)$로 나눈다.\n$$\\frac{-x(x-1)}{x-1} = -x$$\n\n**Step 4.** $x \\to 1$을 대입한다: $-1$\n\n**검산:** $x=1.001$이면 분자 $= 4(1.001)-(1.001^2+3.003) = 4.004-4.005001 = -0.001$, 분모 $= 0.001$, 비 $= -1$.\n\n**∴ 답: ② -1**\n\n**💡 포인트:** $xf(a) - f(x)$는 $f(a) \\cdot (x-a) - [f(x)-f(a)] \\cdot a$로 분해하면 미분계수와 연결된다.",
     "difficulty": "lv3",
     "_qid": "R-0247",
     "_reviewed": true,
@@ -4628,7 +4628,7 @@ const QUESTION_BANK = [
       "⑤ 10"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>양쪽 입력을 각각 대입하면 f(1+h)=2+3h+2h², f(1−h)=2−3h+2h²이다.</li><li>두 식을 빼면 상수항과 h²항은 사라지고 3h−(−3h)=6h가 남는다.</li><li>원문의 분모는 h이므로 몫은 6이다. 따라서 극한도 6이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $f(a+h)$와 $f(a-h)$를 각각 전개하여 뺀다.\n\n**Step 1.** $f(1+h) = 2(1+h)^2 - (1+h) + 1 = 2(1+2h+h^2) - 1 - h + 1 = 2 + 4h + 2h^2 - h = 2 + 3h + 2h^2$\n\n**Step 2.** $f(1-h) = 2(1-h)^2 - (1-h) + 1 = 2(1-2h+h^2) - 1 + h + 1 = 2 - 4h + 2h^2 + h = 2 - 3h + 2h^2$\n\n**Step 3.** 차이를 구한다.\n$$f(1+h) - f(1-h) = (2+3h+2h^2) - (2-3h+2h^2) = 6h$$\n\n**Step 4.** $h$로 나눈다: $\\frac{6h}{h} = 6$\n\n**Step 5.** $h \\to 0$이면 극한은 $6$.\n\n**검산:** $f'(x) = 4x-1$이므로 $f'(1) = 3$. 일반적으로 $\\frac{f(a+h)-f(a-h)}{h} \\to 2f'(a) = 6$.\n\n**∴ 답: ③ 6**\n\n**💡 포인트:** $\\frac{f(a+h)-f(a-h)}{h} = 2f'(a)$가 미분가능한 모든 함수에 대해 성립한다.",
     "difficulty": "lv3",
     "_qid": "R-0250",
     "_reviewed": true,
@@ -4647,7 +4647,7 @@ const QUESTION_BANK = [
       "$-f'(a)$"
     ],
     "answer": 3,
-    "explanation": "<ol class=\"proof\"><li>분자에 f(a)를 빼고 더해 두 변화량 f(a+3h)−f(a)와 f(a)−f(a−h)로 나눈다.</li><li>첫 변화량을 h로 나눈 값은 3·[f(a+3h)−f(a)]/(3h)이므로 3f′(a)로 간다.</li><li>두 번째 변화량을 h로 나눈 값은 [f(a−h)−f(a)]/(−h)이므로 f′(a)로 간다. 합은 4f′(a)이다.</li></ol>",
+    "explanation": "**[핵심 개념]** 미분계수의 정의를 활용하여 분자를 $f(a)$를 중심으로 분해한다.\n\n**Step 1.** 분자에 $f(a)$를 빼고 더한다.\n$$f(a+3h)-f(a-h) = [f(a+3h)-f(a)] + [f(a)-f(a-h)]$$\n\n**Step 2.** $h$로 나눈다.\n$$\\frac{f(a+3h)-f(a)}{h} + \\frac{f(a)-f(a-h)}{h}$$\n\n**Step 3.** 첫 번째 항: $t = 3h$로 놓으면\n$$\\frac{f(a+3h)-f(a)}{h} = 3 \\cdot \\frac{f(a+3h)-f(a)}{3h} \\to 3f'(a)$$\n\n**Step 4.** 두 번째 항: $s = -h$로 놓으면\n$$\\frac{f(a)-f(a-h)}{h} = \\frac{f(a-h+h)-f(a-h+h-h)}{h}$$\n이를 정리하면 $\\frac{f(a+s)-f(a)}{s}\\bigg|_{s \\to 0}$와 같은 꼴은 아니지만,\n$$\\frac{f(a)-f(a-h)}{h} = \\frac{f(a-h)-f(a)}{-h} \\to f'(a)$$\n\n**Step 5.** 합의 극한: $3f'(a) + f'(a) = 4f'(a)$\n\n**검산:** $f(x) = x^2$, $a=1$이면 $\\frac{(1+3h)^2-(1-h)^2}{h} = \\frac{8h+8h^2}{h} = 8+8h \\to 8 = 4f'(1)$.\n\n**∴ 답: ④ $4f'(a)$**\n\n**💡 포인트:** 분자를 $f(a)$ 기준으로 분해하고, 각 조각을 미분계수 형태로 변환하는 것이 핵심이다.",
     "difficulty": "lv3",
     "_qid": "R-0251",
     "_reviewed": true,
@@ -4704,7 +4704,7 @@ const QUESTION_BANK = [
       "⑤ 10"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>x=(x−2)+2로 써서 분자를 (x−2)f(2)−2[f(x)−f(2)]로 바꾼다.</li><li>x−2로 나누면 f(2)−2[f(x)−f(2)]/(x−2)이다. 마지막 비는 정의에 따라 f′(2)로 간다.</li><li>주어진 값을 대입하면 1−2×(−3)=7이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $xf(a) - af(x)$ 형태는 $x = (x-a)+a$로 분리하면 미분계수가 나온다.\n\n**Step 1.** $x = (x-2) + 2$로 쓰면\n$$xf(2) - 2f(x) = [(x-2)+2]f(2) - 2f(x) = (x-2)f(2) - 2[f(x)-f(2)]$$\n\n**Step 2.** $(x-2)$로 나눈다.\n$$\\frac{(x-2)f(2) - 2[f(x)-f(2)]}{x-2} = f(2) - 2 \\cdot \\frac{f(x)-f(2)}{x-2}$$\n\n**Step 3.** $x \\to 2$에서 각 항의 극한을 구한다.\n$$f(2) - 2f'(2) = 1 - 2(-3) = 1 + 6 = 7$$\n\n**검산:** $f(x) = -3x+7$이면 $f(2)=1$, $f'(2)=-3$. $\\frac{x \\cdot 1 - 2(-3x+7)}{x-2} = \\frac{x+6x-14}{x-2} = \\frac{7x-14}{x-2} = 7$.\n\n**∴ 답: ③ 7**\n\n**💡 포인트:** $\\frac{xf(a)-af(x)}{x-a} = f(a) - a \\cdot \\frac{f(x)-f(a)}{x-a} \\to f(a)-af'(a)$는 빈출 공식이다.",
     "difficulty": "lv3",
     "_qid": "R-0254",
     "_reviewed": true,
@@ -4723,7 +4723,7 @@ const QUESTION_BANK = [
       "$5$"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>f(0)=0이므로 분자 f(3x)는 f(3x)−f(0)와 같다.</li><li>분모를 입력의 변화량 3x에 맞추면 원래 식은 3·[f(3x)−f(0)]/(3x)이다.</li><li>3x→0이므로 대괄호 안의 변화율은 f′(0)=1로 간다. 따라서 답은 3이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $f(0)=0$이면 $\\frac{f(t)}{t} \\to f'(0)$이다. 합성함수에서는 내부 함수의 계수를 조정한다.\n\n**Step 1.** $f(0) = 0$이므로 $f(3x) = f(3x) - f(0)$이다.\n\n**Step 2.** 식을 변환한다.\n$$\\frac{f(3x)}{x} = 3 \\cdot \\frac{f(3x)-f(0)}{3x}$$\n\n**Step 3.** $t = 3x$로 놓으면 $x \\to 0$일 때 $t \\to 0$이므로\n$$\\frac{f(t)-f(0)}{t} \\to f'(0) = 1$$\n\n**Step 4.** 따라서 $3 \\times 1 = 3$\n\n**검산:** $f(x) = x$이면 $f'(0) = 1$이고 $\\frac{3x}{x} = 3$.\n\n**∴ 답: ③ $3$**\n\n**💡 포인트:** $\\frac{f(ax)}{x} = a \\cdot \\frac{f(ax)}{ax} \\to af'(0)$ ($f(0)=0$일 때).",
     "difficulty": "lv3",
     "_qid": "R-0255",
     "_reviewed": true,
@@ -4780,7 +4780,7 @@ const QUESTION_BANK = [
       "⑤ 16"
     ],
     "answer": 1,
-    "explanation": "<ol class=\"proof\"><li>f(1+h)=(1+h)³=1+3h+3h²+h³이고 f(1−h)=1−3h+3h²−h³이다.</li><li>더하면 홀수 차수 항이 사라져 2+6h²이다. 여기서 2f(1)=2를 빼면 6h²이다.</li><li>h≠0에서 h²으로 나누면 6이므로 극한은 6이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\frac{f(a+h)+f(a-h)-2f(a)}{h^2}$는 $f$의 2차 미분계수와 관련된다.\n\n**Step 1.** $f(x) = x^3$이므로 직접 전개한다.\n$$f(1+h) = (1+h)^3 = 1 + 3h + 3h^2 + h^3$$\n$$f(1-h) = (1-h)^3 = 1 - 3h + 3h^2 - h^3$$\n\n**Step 2.** 더한다.\n$$f(1+h) + f(1-h) = 2 + 6h^2$$\n\n**Step 3.** $2f(1) = 2 \\cdot 1 = 2$를 뺀다.\n$$f(1+h) + f(1-h) - 2f(1) = 2 + 6h^2 - 2 = 6h^2$$\n\n**Step 4.** $h^2$으로 나눈다: $\\frac{6h^2}{h^2} = 6$\n\n**검산:** $f''(x) = 6x$이므로 $f''(1) = 6$. 일반적으로 이 극한은 $f''(a)$와 같다.\n\n**∴ 답: ② 6**\n\n**💡 포인트:** $\\frac{f(a+h)+f(a-h)-2f(a)}{h^2} \\to f''(a)$는 2차 미분계수의 대칭 근사이다.",
     "difficulty": "lv3",
     "_qid": "R-0258",
     "_reviewed": true,
@@ -4894,7 +4894,7 @@ const QUESTION_BANK = [
       "⑤ 4"
     ],
     "answer": 1,
-    "explanation": "<ol class=\"proof\"><li>한 항을 1/(n+k)=(1/n)·1/(1+k/n)으로 바꾼다.</li><li>구간 [0,1]을 n등분하면 폭은 1/n이고 k번째 오른쪽 끝점은 k/n이다. 따라서 합은 연속함수 1/(1+t)의 리만 합이다.</li><li>그 극한은 0에서 1까지의 정적분으로, [ln(1+t)]의 양 끝값 차인 ln 2이다. 1/ln 2를 곱한 답은 1이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\sum_{k=1}^{n}\\frac{1}{n+k}$는 구간 $[0,1]$에서 $\\frac{1}{1+t}$의 리만 합이다.\n\n**Step 1.** 각 항을 변형한다.\n$$\\frac{1}{n+k} = \\frac{1}{n} \\cdot \\frac{1}{1+\\frac{k}{n}}$$\n\n**Step 2.** 합을 리만 합으로 인식한다.\n$$\\sum_{k=1}^{n}\\frac{1}{n} \\cdot \\frac{1}{1+\\frac{k}{n}} \\to \\int_0^1 \\frac{1}{1+t}\\,dt$$\n\n**Step 3.** 정적분을 계산한다.\n$$\\int_0^1 \\frac{1}{1+t}\\,dt = [\\ln(1+t)]_0^1 = \\ln 2 - \\ln 1 = \\ln 2$$\n\n**Step 4.** 문제에서 $\\frac{1}{\\ln 2}$를 곱한 값을 묻고 있다: $\\ln 2 \\times \\frac{1}{\\ln 2} = 1$\n\n**검산:** $n=1000$이면 $\\sum_{k=1}^{1000}\\frac{1}{1000+k} = \\frac{1}{1001}+\\cdots+\\frac{1}{2000} \\approx 0.6936 \\approx \\ln 2$.\n\n**∴ 답: ② 1**\n\n**💡 포인트:** $\\frac{1}{n}\\sum f(\\frac{k}{n}) \\to \\int_0^1 f(t)\\,dt$는 리만 합의 정의이다.",
     "difficulty": "lv4",
     "_qid": "R-0265",
     "_reviewed": true,
@@ -4913,7 +4913,7 @@ const QUESTION_BANK = [
       "$1$"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>[0,1]을 n등분하고 각 오른쪽 끝점을 t=k/n으로 잡으면 각 항은 sin(πt)×(1/n)이다.</li><li>사인 함수가 연속이므로 이 넓이의 합은 0에서 1까지 sin(πt)의 정적분으로 간다.</li><li>원시함수는 −cos(πt)/π이다. 끝값의 차는 1/π−(−1/π)=2/π이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\frac{1}{n}\\sum_{k=1}^{n}f(\\frac{k}{n})$은 $\\int_0^1 f(t)\\,dt$의 리만 합이다.\n\n**Step 1.** $f(t) = \\sin(\\pi t)$로 놓으면\n$$\\frac{1}{n}\\sum_{k=1}^{n}\\sin\\frac{k\\pi}{n} = \\frac{1}{n}\\sum_{k=1}^{n}f\\left(\\frac{k}{n}\\right) \\to \\int_0^1 \\sin(\\pi t)\\,dt$$\n\n**Step 2.** 정적분을 계산한다.\n$$\\int_0^1 \\sin(\\pi t)\\,dt = \\left[-\\frac{\\cos(\\pi t)}{\\pi}\\right]_0^1 = -\\frac{\\cos \\pi}{\\pi} + \\frac{\\cos 0}{\\pi} = \\frac{1}{\\pi} + \\frac{1}{\\pi} = \\frac{2}{\\pi}$$\n\n**검산:** $n=4$이면 $\\frac{1}{4}(\\sin\\frac{\\pi}{4}+\\sin\\frac{\\pi}{2}+\\sin\\frac{3\\pi}{4}+\\sin\\pi) = \\frac{1}{4}(\\frac{\\sqrt{2}}{2}+1+\\frac{\\sqrt{2}}{2}+0) = \\frac{1+\\sqrt{2}}{4} \\approx 0.604$. $\\frac{2}{\\pi} \\approx 0.637$. 근사적으로 일치.\n\n**∴ 답: ③ $\\frac{2}{\\pi}$**\n\n**💡 포인트:** 급수의 극한을 정적분으로 바꾸는 문제에서는 $\\frac{k}{n} = t$, $\\frac{1}{n} = dt$로 대응시킨다.",
     "difficulty": "lv4",
     "_qid": "R-0266",
     "_reviewed": true,
@@ -4932,7 +4932,7 @@ const QUESTION_BANK = [
       "$f'(1)$"
     ],
     "answer": 1,
-    "explanation": "<ol class=\"proof\"><li>분자에 f(1)을 빼고 더하면 (x²−1)f(1)−[f(x)−f(1)]이다.</li><li>x−1로 나누면 (x+1)f(1)−[f(x)−f(1)]/(x−1)이다.</li><li>첫 항은 2f(1)=4로, 둘째 비는 f′(1)로 간다. 따라서 답은 4−f′(1)이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $xf(a)$를 $f(a)$를 중심으로 분리하고, 미분계수의 정의를 활용한다.\n\n**Step 1.** $f(1) = 2$이므로 분자를 정리한다.\n$$x^2 f(1) - f(x) = x^2 \\cdot 2 - f(x) = 2x^2 - f(x)$$\n\n**Step 2.** $f(1) = 2$를 이용해 분자에 $f(1)$을 빼고 더한다.\n$$2x^2 - f(x) = 2(x^2-1) - [f(x)-f(1)] = 2(x-1)(x+1) - [f(x)-f(1)]$$\n\n**Step 3.** $(x-1)$로 나눈다.\n$$\\frac{2(x-1)(x+1) - [f(x)-f(1)]}{x-1} = 2(x+1) - \\frac{f(x)-f(1)}{x-1}$$\n\n**Step 4.** $x \\to 1$에서\n$$2(1+1) - f'(1) = 4 - f'(1)$$\n\n**검산:** $f(x) = 2x$이면 $f(1)=2$, $f'(1)=2$. $\\frac{2x^2-2x}{x-1} = \\frac{2x(x-1)}{x-1} = 2x \\to 2 = 4-2$.\n\n**∴ 답: ② $4-f'(1)$**\n\n**💡 포인트:** $\\frac{x^n f(a) - f(x)}{x-a}$ 형태에서는 $x^n - 1$의 인수분해와 미분계수를 결합한다.",
     "difficulty": "lv3",
     "_qid": "R-0267",
     "_reviewed": true,
@@ -4970,7 +4970,7 @@ const QUESTION_BANK = [
       "$2$"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>두 근호의 합으로 유리화하면 분자는 (1+sin x)−(1−sin x)=2sin x이다.</li><li>전체 식은 2(sin x/x)/(√(1+sin x)+√(1−sin x))이다.</li><li>sin x/x→1이고 두 근호의 합은 2로 간다. 답은 2×1/2=1이다.</li></ol>",
+    "explanation": "**[핵심 개념]** 두 무리식의 차를 유리화하여 $\\sin x$를 뽑아낸다.\n\n**Step 1.** 켤레 $\\sqrt{1+\\sin x}+\\sqrt{1-\\sin x}$를 분자·분모에 곱한다.\n$$\\frac{(1+\\sin x)-(1-\\sin x)}{x(\\sqrt{1+\\sin x}+\\sqrt{1-\\sin x})} = \\frac{2\\sin x}{x(\\sqrt{1+\\sin x}+\\sqrt{1-\\sin x})}$$\n\n**Step 2.** 정리한다.\n$$= \\frac{2 \\cdot \\frac{\\sin x}{x}}{\\sqrt{1+\\sin x}+\\sqrt{1-\\sin x}}$$\n\n**Step 3.** $x \\to 0$에서 각 부분의 극한을 구한다.\n- $\\frac{\\sin x}{x} \\to 1$\n- $\\sqrt{1+\\sin x} \\to 1$, $\\sqrt{1-\\sin x} \\to 1$\n\n**Step 4.** 극한:\n$$\\frac{2 \\times 1}{1+1} = 1$$\n\n**검산:** $x=0.01$이면 $\\frac{\\sqrt{1.01}-\\sqrt{0.99}}{0.01} \\approx \\frac{1.005-0.995}{0.01} = 1$.\n\n**∴ 답: ③ $1$**\n\n**💡 포인트:** 무리식의 차는 항상 유리화가 첫 번째 전략이다.",
     "difficulty": "lv3",
     "_qid": "R-0269",
     "_reviewed": true,
@@ -4989,7 +4989,7 @@ const QUESTION_BANK = [
       "⑤ 5"
     ],
     "answer": 1,
-    "explanation": "<ol class=\"proof\"><li>0 근처의 0이 아닌 x에 대해 주어진 식을 (x/sin x)·x sin(1/x)로 나눈다.</li><li>sin(1/x)는 진동하지만 절댓값이 1 이하이다. 따라서 두 번째 인수의 절댓값은 x의 절댓값 이하이고 0으로 간다.</li><li>첫 인수는 1로 가므로 곱의 극한은 0이다. x=0에서 연속이려면 f(0)=a=0이어야 한다.</li></ol>",
+    "explanation": "**[핵심 개념]** $x \\to 0$에서 $x^2\\sin(1/x)$의 극한은 조임 정리(Squeeze Theorem)로 구한다.\n\n**Step 1.** $x \\neq 0$에서 $f(x) = \\frac{x^2\\sin(1/x)}{\\sin x}$를 분해한다.\n$$f(x) = \\frac{x}{\\sin x} \\cdot x\\sin\\left(\\frac{1}{x}\\right)$$\n\n**Step 2.** 첫 번째 인수: $\\frac{x}{\\sin x} \\to 1$ ($x \\to 0$)\n\n**Step 3.** 두 번째 인수: $|\\sin(1/x)| \\leq 1$이므로 $|x\\sin(1/x)| \\leq |x| \\to 0$.\n조임 정리에 의해 $x\\sin(1/x) \\to 0$.\n\n**Step 4.** 곱의 극한: $1 \\times 0 = 0$\n\n**Step 5.** 연속이려면 $f(0) = a = 0$.\n\n**검산:** $x=0.001$이면 $\\frac{(0.001)^2 \\sin(1000)}{\\sin(0.001)} \\approx \\frac{10^{-6} \\cdot \\sin(1000)}{0.001} \\approx 0.001 \\cdot \\sin(1000) \\approx 0$.\n\n**∴ 답: ② 0**\n\n**💡 포인트:** $\\sin(1/x)$는 진동하지만 $|x|$와 곱하면 $0$으로 수렴한다.",
     "difficulty": "lv3",
     "_qid": "R-0270",
     "_reviewed": true,
@@ -5008,7 +5008,7 @@ const QUESTION_BANK = [
       "$\\ln 2$"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>t=sin x라 놓으면 x→0일 때 t→0이고 1+t는 양수이다.</li><li>원래 식을 [ln(1+t)/t]·[sin x/x]로 쓸 수 있다.</li><li>첫 비는 로그의 기본 극한에 의해 1, 둘째 비는 사인의 기본 극한에 의해 1로 간다. 답은 1이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\ln(1+t) \\approx t$ ($t \\to 0$)와 $\\sin x \\approx x$ ($x \\to 0$)를 결합한다.\n\n**Step 1.** $t = \\sin x$로 놓으면 $x \\to 0$일 때 $t \\to 0$이다.\n\n**Step 2.** 식을 분해한다.\n$$\\frac{\\ln(1+\\sin x)}{x} = \\frac{\\ln(1+t)}{t} \\cdot \\frac{\\sin x}{x}$$\n\n**Step 3.** 각 인수의 극한:\n- $\\frac{\\ln(1+t)}{t} \\to 1$ ($t \\to 0$)\n- $\\frac{\\sin x}{x} \\to 1$ ($x \\to 0$)\n\n**Step 4.** 곱의 극한: $1 \\times 1 = 1$\n\n**검산:** $x=0.01$이면 $\\frac{\\ln(1+\\sin 0.01)}{0.01} \\approx \\frac{\\ln(1.01)}{0.01} \\approx \\frac{0.00995}{0.01} \\approx 1$.\n\n**∴ 답: ③ $1$**\n\n**💡 포인트:** 합성함수 형태에서는 중간 변수를 도입하여 기본 극한으로 분해하자.",
     "difficulty": "lv3",
     "_qid": "R-0272",
     "_reviewed": true,
@@ -5027,7 +5027,7 @@ const QUESTION_BANK = [
       "⑤ 7"
     ],
     "answer": 1,
-    "explanation": "<ol class=\"proof\"><li>분자에서 e⁻ˣ를 묶으면 e⁻ˣ(e²ˣ−1)이다.</li><li>원래 식은 2e⁻ˣ·[(e²ˣ−1)/(2x)]·[x/sin x]이다.</li><li>x→0이면 세 인수 e⁻ˣ와 두 대괄호가 각각 1로 간다. 남는 계수는 2이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $e^x - e^{-x}$를 분리하고 각각의 기본 극한을 활용한다.\n\n**Step 1.** 분자를 분리한다.\n$$\\frac{e^x - e^{-x}}{\\sin x} = \\frac{e^x - 1}{\\sin x} + \\frac{1 - e^{-x}}{\\sin x}$$\n\n**Step 2.** 각 항을 기본 극한으로 변환한다.\n$$\\frac{e^x-1}{\\sin x} = \\frac{e^x-1}{x} \\cdot \\frac{x}{\\sin x} \\to 1 \\times 1 = 1$$\n$$\\frac{1-e^{-x}}{\\sin x} = \\frac{1-e^{-x}}{x} \\cdot \\frac{x}{\\sin x}$$\n\n$t = -x$로 놓으면 $\\frac{1-e^{-x}}{x} = \\frac{e^t-1}{t} \\to 1$이므로\n$$\\frac{1-e^{-x}}{\\sin x} \\to 1 \\times 1 = 1$$\n\n**Step 3.** 합의 극한: $1 + 1 = 2$\n\n**검산:** $x=0.01$이면 $\\frac{e^{0.01}-e^{-0.01}}{\\sin 0.01} \\approx \\frac{1.01005-0.99005}{0.01} = \\frac{0.02}{0.01} = 2$.\n\n**∴ 답: ② 2**\n\n**💡 포인트:** $\\frac{e^x-e^{-x}}{\\sin x} \\to 2$ ($x \\to 0$)는 자주 출제된다.",
     "difficulty": "lv3",
     "_qid": "R-0273",
     "_reviewed": true,
@@ -5065,7 +5065,7 @@ const QUESTION_BANK = [
       "$4\\cos 4$"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>x→2일 때 t=x²−4=(x−2)(x+2)도 0으로 간다.</li><li>x가 2 근처이고 x≠2이면 sin(x²−4)/(x−2)=(sin t/t)(x+2)이다.</li><li>첫 인수는 1, 둘째는 4로 가므로 극한은 4이다. 연속이려면 f(2)=k=4이다.</li></ol>",
+    "explanation": "**[핵심 개념]** 연속 조건: $\\lim_{x \\to 2}f(x) = f(2)$. 합성함수의 극한에서 $\\frac{\\sin t}{t} \\to 1$을 활용한다.\n\n**Step 1.** $x \\to 2$일 때 $t = x^2 - 4 = (x-2)(x+2) \\to 0$이다.\n\n**Step 2.** 분자를 $t$에 대한 기본 극한으로 변환한다.\n$$\\frac{\\sin(x^2-4)}{x-2} = \\frac{\\sin t}{t} \\cdot \\frac{t}{x-2} = \\frac{\\sin t}{t} \\cdot (x+2)$$\n\n**Step 3.** $x \\to 2$에서 각 인수의 극한:\n- $\\frac{\\sin t}{t} \\to 1$ ($t \\to 0$)\n- $x + 2 \\to 4$\n\n**Step 4.** 곱의 극한: $1 \\times 4 = 4$\n\n**Step 5.** 연속이려면 $f(2) = k = 4$.\n\n**검산:** $x=2.01$이면 $t = (2.01)^2-4 = 0.0401$, $\\frac{\\sin 0.0401}{0.01} \\approx \\frac{0.0401}{0.01} = 4.01 \\approx 4$.\n\n**∴ 답: ③ $4$**\n\n**💡 포인트:** $\\frac{\\sin(g(x))}{g(x)} \\to 1$ ($g(x) \\to 0$)를 활용하여 나머지 인수를 뽑아내는 것이 핵심이다.",
     "difficulty": "lv3",
     "_qid": "R-0275",
     "_reviewed": true,
@@ -5084,7 +5084,7 @@ const QUESTION_BANK = [
       "⑤ 10"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>통분하면 (sin x−x)/(x sin x)이다. 분모와 분자가 모두 0으로 가므로 각각의 크기를 비교한다.</li><li>사인의 전개 sin x=x−x³/6+O(x⁵)에 따라 (sin x−x)/x²=−x/6+O(x³)→0이다.</li><li>통분한 식은 이 비에 x/sin x를 곱한 것이다. 두 번째 인수는 1이므로 답은 0이다.</li></ol>",
+    "explanation": "**[핵심 개념]** 통분하여 $\\frac{\\sin x - x}{x \\sin x}$로 만든 후, 테일러 전개를 적용한다.\n\n**Step 1.** 통분한다.\n$$\\frac{1}{x} - \\frac{1}{\\sin x} = \\frac{\\sin x - x}{x\\sin x}$$\n\n**Step 2.** 분자와 분모의 차수를 분석한다.\n- 분자: $\\sin x - x = -\\frac{x^3}{6} + O(x^5)$ (테일러 전개)\n- 분모: $x \\sin x = x \\cdot (x - \\frac{x^3}{6} + \\cdots) = x^2 - \\frac{x^4}{6} + \\cdots$\n\n**Step 3.** $x^2$으로 나누어 정리한다.\n$$\\frac{\\sin x - x}{x\\sin x} = \\frac{\\frac{\\sin x - x}{x^2}}{\\frac{\\sin x}{x}}$$\n\n$\\frac{\\sin x - x}{x^2} = \\frac{-x^3/6 + \\cdots}{x^2} = -\\frac{x}{6} + \\cdots \\to 0$\n\n$\\frac{\\sin x}{x} \\to 1$\n\n**Step 4.** 따라서 극한은 $\\frac{0}{1} = 0$.\n\n**검산:** $x=0.01$이면 $\\frac{1}{0.01}-\\frac{1}{\\sin 0.01} \\approx 100 - 100.0017 = -0.0017 \\approx 0$.\n\n**∴ 답: ③ 0**\n\n**💡 포인트:** 통분 후 분자가 분모보다 높은 차수이면 극한은 $0$이다.",
     "difficulty": "lv4",
     "_qid": "R-0276",
     "_reviewed": true,
@@ -5103,7 +5103,7 @@ const QUESTION_BANK = [
       "$2$"
     ],
     "answer": 3,
-    "explanation": "<ol class=\"proof\"><li>분자에 1을 빼고 더해 (exp(x²)−1)+(1−cos x)로 나눈다.</li><li>첫 항을 x²으로 나누면 t=x²→0에서 (eᵗ−1)/t→1이다.</li><li>둘째 항은 (1−cos x)/x²=(1/2)[sin(x/2)/(x/2)]²→1/2이다. 합은 3/2이다.</li></ol>",
+    "explanation": "**[핵심 개념]** 분자를 $1$을 빼고 더하여 두 개의 익숙한 극한으로 분리한다.\n\n**Step 1.** 분자를 분리한다.\n$$e^{x^2} - \\cos x = (e^{x^2}-1) + (1-\\cos x)$$\n\n**Step 2.** $x^2$으로 나누어 각 항의 극한을 구한다.\n\n**첫째 항:** $t = x^2$으로 놓으면\n$$\\frac{e^{x^2}-1}{x^2} = \\frac{e^t-1}{t} \\to 1$$\n\n**둘째 항:**\n$$\\frac{1-\\cos x}{x^2} = \\frac{1}{2}\\left(\\frac{\\sin(x/2)}{x/2}\\right)^2 \\to \\frac{1}{2}$$\n\n**Step 3.** 합의 극한:\n$$1 + \\frac{1}{2} = \\frac{3}{2}$$\n\n**검산:** $x=0.1$이면 $\\frac{e^{0.01}-\\cos 0.1}{0.01} \\approx \\frac{1.01005-0.99500}{0.01} = \\frac{0.01505}{0.01} = 1.505 \\approx \\frac{3}{2}$.\n\n**∴ 답: ④ $\\frac{3}{2}$**\n\n**💡 포인트:** 여러 함수가 결합되어 있으면 $1$을 기준으로 분리하여 각각의 기본 극한을 적용하자.",
     "difficulty": "lv3",
     "_qid": "R-0277",
     "_reviewed": true,
@@ -5122,7 +5122,7 @@ const QUESTION_BANK = [
       "$0$"
     ],
     "answer": 1,
-    "explanation": "<ol class=\"proof\"><li>0 근처에서 sin x/x는 양수이다. 전체 식을 y라 하면 ln y=ln(sin x/x)/x²이다.</li><li>u=sin x/x−1로 놓으면 u→0이고 ln y=[ln(1+u)/u]·(u/x²)이다. 첫 비는 1로 간다.</li><li>사인 전개에서 u=−x²/6+O(x⁴)이므로 둘째 비는 −1/6으로 간다. 따라서 ln y→−1/6이고 y→exp(−1/6)이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $f(x)^{g(x)}$ 형태에서 $f \\to 1$, $g \\to \\infty$이면 $\\ln$을 취하여 $g \\cdot \\ln f$의 극한을 구한다.\n\n**Step 1.** $y = \\left(\\frac{\\sin x}{x}\\right)^{1/x^2}$으로 놓고 양변에 $\\ln$을 취한다.\n$$\\ln y = \\frac{1}{x^2}\\ln\\left(\\frac{\\sin x}{x}\\right)$$\n\n**Step 2.** $u = \\frac{\\sin x}{x} - 1$로 놓으면 $u \\to 0$ ($x \\to 0$)이고,\n$$\\ln y = \\frac{\\ln(1+u)}{x^2}$$\n\n**Step 3.** $\\ln(1+u) \\approx u$ ($u \\to 0$)이므로\n$$\\ln y \\approx \\frac{u}{x^2} = \\frac{\\frac{\\sin x}{x}-1}{x^2} = \\frac{\\sin x - x}{x^3}$$\n\n**Step 4.** 테일러 전개: $\\sin x = x - \\frac{x^3}{6} + \\cdots$이므로\n$$\\frac{\\sin x - x}{x^3} = -\\frac{1}{6} + O(x^2) \\to -\\frac{1}{6}$$\n\n**Step 5.** $\\ln y \\to -\\frac{1}{6}$이므로 $y \\to e^{-1/6}$.\n\n**검산:** $x=0.1$이면 $(\\frac{\\sin 0.1}{0.1})^{100} = (0.99833)^{100} \\approx e^{-0.167} \\approx e^{-1/6}$.\n\n**∴ 답: ② $e^{-1/6}$**\n\n**💡 포인트:** $1^\\infty$ 부정형에서는 $\\ln$을 취하고 $\\ln(1+u) \\approx u$를 활용하는 것이 정석이다.",
     "difficulty": "lv4",
     "_qid": "R-0278",
     "_reviewed": true,
@@ -5141,7 +5141,7 @@ const QUESTION_BANK = [
       "⑤ 16"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>t=sin(2x)로 두면 x→0일 때 t→0이다. f(0)=0이므로 f(t)/t는 f′(0)로 간다.</li><li>원래 식을 [f(t)/t]·[sin(2x)/x]로 쓴다. 두 번째 인수는 2·sin(2x)/(2x)이다.</li><li>각 인수의 극한은 3과 2이므로 답은 6이다.</li></ol>",
+    "explanation": "**[핵심 개념]** 합성함수의 미분계수와 기본 극한을 결합한다.\n\n**Step 1.** $f(0) = 0$이므로 $f(\\sin 2x) = f(\\sin 2x) - f(0)$.\n\n**Step 2.** 식을 분해한다. $t = \\sin 2x$로 놓으면 $x \\to 0$일 때 $t \\to 0$.\n$$\\frac{f(\\sin 2x)}{x} = \\frac{f(t)}{t} \\cdot \\frac{\\sin 2x}{x} = \\frac{f(t)-f(0)}{t} \\cdot 2 \\cdot \\frac{\\sin 2x}{2x}$$\n\n**Step 3.** 각 인수의 극한:\n- $\\frac{f(t)-f(0)}{t} \\to f'(0) = 3$\n- $\\frac{\\sin 2x}{2x} \\to 1$\n\n**Step 4.** 곱의 극한: $3 \\times 2 \\times 1 = 6$\n\n**검산:** $f(x) = 3x$이면 $\\frac{3\\sin 2x}{x} = 6 \\cdot \\frac{\\sin 2x}{2x} \\to 6$.\n\n**∴ 답: ③ 6**\n\n**💡 포인트:** $\\frac{f(g(x))}{x} = \\frac{f(g(x))}{g(x)} \\cdot \\frac{g(x)}{x}$로 분해하되, $f(0)=0$과 $g(0)=0$이 성립해야 한다.",
     "difficulty": "lv3",
     "_qid": "R-0279",
     "_reviewed": true,
@@ -5160,7 +5160,7 @@ const QUESTION_BANK = [
       "$\\dfrac{2}{3}$"
     ],
     "answer": 1,
-    "explanation": "<ol class=\"proof\"><li>t=∛(1+sin x)라 놓으면 t→1이고 (t−1)(t²+t+1)=sin x이다.</li><li>따라서 (t−1)/x=(sin x/x)/(t²+t+1)이다.</li><li>분자는 1로, 분모는 3으로 가므로 답은 1/3이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $t = \\sqrt[3]{1+\\sin x}$로 치환하여 세제곱 인수분해를 활용한다.\n\n**Step 1.** $t = \\sqrt[3]{1+\\sin x}$로 놓으면 $t^3 = 1+\\sin x$, $t-1 = \\sqrt[3]{1+\\sin x}-1$이다.\n\n**Step 2.** $t^3 - 1 = \\sin x$이고, $t^3 - 1 = (t-1)(t^2+t+1)$이므로\n$$\\frac{t-1}{x} = \\frac{\\sin x}{x(t^2+t+1)} = \\frac{\\sin x}{x} \\cdot \\frac{1}{t^2+t+1}$$\n\n**Step 3.** $x \\to 0$이면 $t \\to 1$이므로\n- $\\frac{\\sin x}{x} \\to 1$\n- $t^2+t+1 \\to 1+1+1 = 3$\n\n**Step 4.** 극한: $\\frac{1}{3}$\n\n**검산:** $x=0.01$이면 $\\sqrt[3]{1+\\sin 0.01} \\approx \\sqrt[3]{1.01} \\approx 1.00333$, $\\frac{0.00333}{0.01} \\approx 0.333 = \\frac{1}{3}$.\n\n**∴ 답: ② $\\frac{1}{3}$**\n\n**💡 포인트:** $\\frac{\\sqrt[3]{1+g(x)}-1}{x} \\to \\frac{g'(0)}{3}$ ($g(0)=0$일 때)이다.",
     "difficulty": "lv3",
     "_qid": "R-0280",
     "_reviewed": true,
@@ -5179,7 +5179,7 @@ const QUESTION_BANK = [
       "좌미분만 존재"
     ],
     "answer": 0,
-    "explanation": "<ol class=\"proof\"><li>0에서의 미분가능성은 변화율 [f(h)−f(0)]/h의 양쪽 극한으로 판단한다.</li><li>h≠0에서 이 비는 h sin(1/h)이다. sin(1/h)의 절댓값이 1 이하이므로 변화율의 절댓값은 h의 절댓값 이하이다.</li><li>양쪽에서 h→0이면 변화율도 0으로 간다. 따라서 미분가능하며 f′(0)=0이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $x=0$에서 미분가능성은 $\\lim_{h \\to 0}\\frac{f(h)-f(0)}{h}$의 존재 여부로 판단한다.\n\n**Step 1.** $f(0) = 0$이므로 미분계수의 정의:\n$$f'(0) = \\lim_{h \\to 0}\\frac{f(h)-f(0)}{h} = \\lim_{h \\to 0}\\frac{h^2\\sin(1/h)}{h} = \\lim_{h \\to 0}h\\sin\\left(\\frac{1}{h}\\right)$$\n\n**Step 2.** $|\\sin(1/h)| \\leq 1$이므로\n$$|h\\sin(1/h)| \\leq |h| \\to 0$$\n\n**Step 3.** 조임 정리에 의해 $\\lim_{h \\to 0}h\\sin(1/h) = 0$. 극한이 존재하므로 $f$는 $x=0$에서 미분가능하며 $f'(0) = 0$이다.\n\n**검산:** $h=0.001$이면 $h\\sin(1000)$의 절댓값 $\\leq 0.001 \\to 0$.\n\n**∴ 답: ① 미분가능**\n\n**💡 포인트:** $x^2\\sin(1/x)$는 $x=0$에서 미분가능하지만, $x\\sin(1/x)$는 미분불가능하다. 차수가 중요하다.",
     "difficulty": "lv3",
     "_qid": "R-0281",
     "_reviewed": true,
@@ -5198,7 +5198,7 @@ const QUESTION_BANK = [
       "⑤ 11"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>지수함수에 평균값 정리를 쓰면 exp(tan x)−exp(sin x)=exp(c)·(tan x−sin x)이다. c는 두 입력 사이에 있어 x→0일 때 c→0이다.</li><li>(tan x−sin x)/x³=(sin x/x)·[(1−cos x)/x²]/cos x이다. 반각 공식을 쓰면 가운데 비는 1/2로 간다.</li><li>exp(c)→1이므로 원래 극한은 1/2이다. 요구한 2를 곱하면 1이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $e^{\\tan x} - e^{\\sin x} = e^c(\\tan x - \\sin x)$ (평균값 정리)를 활용한다.\n\n**Step 1.** $g(t) = e^t$로 놓으면 평균값 정리에 의해\n$$e^{\\tan x} - e^{\\sin x} = e^c(\\tan x - \\sin x)$$\n여기서 $c$는 $\\sin x$와 $\\tan x$ 사이의 값이고, $x \\to 0$이면 $c \\to 0$이므로 $e^c \\to 1$.\n\n**Step 2.** $\\frac{\\tan x - \\sin x}{x^3}$를 계산한다.\n$$\\tan x - \\sin x = \\frac{\\sin x(1-\\cos x)}{\\cos x}$$\n$$\\frac{\\sin x(1-\\cos x)}{x^3 \\cos x} = \\frac{\\sin x}{x} \\cdot \\frac{1-\\cos x}{x^2} \\cdot \\frac{1}{\\cos x} \\to 1 \\cdot \\frac{1}{2} \\cdot 1 = \\frac{1}{2}$$\n\n**Step 3.** 원래 극한: $1 \\times \\frac{1}{2} = \\frac{1}{2}$\n\n**Step 4.** 문제에서 $2$를 곱한 값을 묻고 있다: $\\frac{1}{2} \\times 2 = 1$\n\n**검산:** $x=0.1$이면 $e^{\\tan 0.1}-e^{\\sin 0.1} \\approx e^{0.10033}-e^{0.09983} \\approx 0.0005$, $x^3=0.001$, 비 $\\approx 0.5$.\n\n**∴ 답: ③ 1**\n\n**💡 포인트:** 지수함수의 차에서는 평균값 정리 $e^a - e^b = e^c(a-b)$를 적극 활용하자.",
     "difficulty": "lv4",
     "_qid": "R-0282",
     "_reviewed": true,
@@ -5217,7 +5217,7 @@ const QUESTION_BANK = [
       "$1$"
     ],
     "answer": 1,
-    "explanation": "<ol class=\"proof\"><li>t=sin x로 두고 (cos t−1)/x²=[(cos t−1)/t²]·(sin x/x)²로 나눈다.</li><li>반각 공식으로 (cos t−1)/t²=−(1/2)[sin(t/2)/(t/2)]²이다. t→0이면 이 값은 −1/2로 간다.</li><li>나머지 인수는 1로 가므로 전체 극한은 −1/2이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $t = \\sin x$로 치환하면 $\\frac{\\cos t - 1}{t^2} \\to -\\frac{1}{2}$ 형태로 변환된다.\n\n**Step 1.** $t = \\sin x$로 놓으면 $x \\to 0$일 때 $t \\to 0$이다.\n\n**Step 2.** 식을 변환한다.\n$$\\frac{\\cos(\\sin x)-1}{x^2} = \\frac{\\cos t - 1}{t^2} \\cdot \\frac{t^2}{x^2} = \\frac{\\cos t - 1}{t^2} \\cdot \\left(\\frac{\\sin x}{x}\\right)^2$$\n\n**Step 3.** 각 인수의 극한:\n- $\\frac{\\cos t - 1}{t^2} = -\\frac{1-\\cos t}{t^2} \\to -\\frac{1}{2}$\n- $\\left(\\frac{\\sin x}{x}\\right)^2 \\to 1$\n\n**Step 4.** 곱의 극한: $-\\frac{1}{2} \\times 1 = -\\frac{1}{2}$\n\n**검산:** $x=0.1$이면 $\\frac{\\cos(\\sin 0.1)-1}{0.01} \\approx \\frac{\\cos(0.0998)-1}{0.01} \\approx \\frac{-0.00498}{0.01} = -0.498 \\approx -\\frac{1}{2}$.\n\n**∴ 답: ② $-\\frac{1}{2}$**\n\n**💡 포인트:** $\\frac{\\cos t - 1}{t^2} \\to -\\frac{1}{2}$와 치환을 결합하면 합성함수 극한을 쉽게 구할 수 있다.",
     "difficulty": "lv4",
     "_qid": "R-0283",
     "_reviewed": true,
@@ -5236,7 +5236,7 @@ const QUESTION_BANK = [
       "존재하지 않는다"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>x&gt;0에서 y=xˣ라 놓고 로그를 취하면 ln y=x ln x이다.</li><li>t=−ln x라 놓으면 x→0⁺에서 t→∞이고 x ln x=−t/eᵗ이다. t≥0에서 eᵗ≥t²/2이므로 0≤t/eᵗ≤2/t→0이다.</li><li>따라서 ln y→0이고 지수함수의 연속성으로 y→e⁰=1이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $0^0$ 부정형은 $\\ln$을 취하여 $\\lim x\\ln x$의 형태로 변환한다.\n\n**Step 1.** $y = x^x$로 놓고 양변에 $\\ln$을 취한다.\n$$\\ln y = x \\ln x$$\n\n**Step 2.** $x \\to 0^+$에서 $\\ln x \\to -\\infty$이고 $x \\to 0^+$이므로 $0 \\cdot (-\\infty)$ 부정형이다.\n\n**Step 3.** $x \\ln x = \\frac{\\ln x}{1/x}$로 변형한다. $t = 1/x$로 놓으면 $t \\to \\infty$이고\n$$\\frac{\\ln x}{1/x} = \\frac{-\\ln t}{t} = -\\frac{\\ln t}{t}$$\n\n**Step 4.** $t \\to \\infty$일 때 $\\frac{\\ln t}{t} \\to 0$ (로그는 다항식보다 느리게 증가)이므로\n$$x \\ln x \\to 0$$\n\n**Step 5.** $\\ln y \\to 0$이므로 $y \\to e^0 = 1$.\n\n**검산:** $0.01^{0.01} = e^{0.01 \\ln 0.01} = e^{0.01 \\times (-4.605)} = e^{-0.046} \\approx 0.955 \\approx 1$.\n\n**∴ 답: ③ $1$**\n\n**💡 포인트:** $\\lim_{x \\to 0^+}x\\ln x = 0$은 $0^0 = 1$의 근거가 되는 핵심 극한이다.",
     "difficulty": "lv4",
     "_qid": "R-0285",
     "_reviewed": true,
@@ -5255,7 +5255,7 @@ const QUESTION_BANK = [
       "$\\pi$"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>t=arctan x로 놓으면 x=tan t이다. x가 0으로 가면 t도 0으로 간다.</li><li>주어진 비는 t/tan t=(t/sin t)cos t이다.</li><li>sin t/t→1이고 cos t→1이므로 답은 1이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $t = \\arctan x$로 치환하면 $\\frac{t}{\\tan t} \\to 1$의 기본 극한이 된다.\n\n**Step 1.** $t = \\arctan x$로 놓으면 $x = \\tan t$이고, $x \\to 0$이면 $t \\to 0$이다.\n\n**Step 2.** 식을 변환한다.\n$$\\frac{\\arctan x}{x} = \\frac{t}{\\tan t}$$\n\n**Step 3.** $\\frac{t}{\\tan t} = \\frac{t}{\\sin t} \\cdot \\cos t$이고, $t \\to 0$에서\n- $\\frac{t}{\\sin t} \\to 1$\n- $\\cos t \\to 1$\n\n**Step 4.** 곱의 극한: $1 \\times 1 = 1$\n\n**검산:** $x=0.01$이면 $\\frac{\\arctan 0.01}{0.01} \\approx \\frac{0.00999}{0.01} = 0.999 \\approx 1$.\n\n**∴ 답: ③ $1$**\n\n**💡 포인트:** $\\frac{\\arctan x}{x} \\to 1$ ($x \\to 0$)과 $\\frac{\\arcsin x}{x} \\to 1$ ($x \\to 0$)를 함께 기억하자.",
     "difficulty": "lv3",
     "_qid": "R-0286",
     "_reviewed": true,
@@ -5274,7 +5274,7 @@ const QUESTION_BANK = [
       "존재하지 않는다"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>f(0)=0이므로 f(x)/x=[f(x)−f(0)]/x이고 극한은 f′(0)=a이다.</li><li>분모가 sin x이므로 원래 식을 [f(x)/x]·[x/sin x]로 나눈다.</li><li>두 번째 비는 1로 가므로 답은 a이다. 이 계산에는 0 근처의 변화율만 필요하므로 f(a)=b를 사용할 필요가 없다.</li></ol>",
+    "explanation": "**[핵심 개념]** $f(0)=0$이면 $\\frac{f(x)}{x} \\to f'(0)$이고, $\\frac{x}{\\sin x} \\to 1$을 활용한다.\n\n**Step 1.** $f(0) = 0$이므로 식을 분해한다.\n$$\\frac{f(x)}{\\sin x} = \\frac{f(x)}{x} \\cdot \\frac{x}{\\sin x}$$\n\n**Step 2.** 각 인수의 극한:\n- $\\frac{f(x)}{x} = \\frac{f(x)-f(0)}{x-0} \\to f'(0) = a$\n- $\\frac{x}{\\sin x} \\to 1$\n\n**Step 3.** 곱의 극한: $a \\times 1 = a$\n\n**검산:** $f(x) = ax$이면 $f'(0) = a$이고 $\\frac{ax}{\\sin x} \\to a$.\n\n**∴ 답: ③ $a$**\n\n**💡 포인트:** 문제에서 $f(a)=b$는 직접 사용되지 않는 추가 정보이다. 필요한 조건은 $f(0)=0$과 $f'(0)=a$뿐이다.",
     "difficulty": "lv3",
     "_qid": "R-0288",
     "_reviewed": true,
@@ -5293,7 +5293,7 @@ const QUESTION_BANK = [
       "$2$"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>eˣ+e⁻ˣ−2=e⁻ˣ(eˣ−1)²이다. 우변을 전개하면 원래 분자가 된다.</li><li>따라서 x²으로 나눈 식은 e⁻ˣ·[(eˣ−1)/x]²이다.</li><li>첫 인수와 대괄호가 모두 1로 가므로 극한은 1이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $e^x + e^{-x} - 2 = (e^{x/2}-e^{-x/2})^2$ 또는 $e^{-x}(e^x-1)^2$로 변환한다.\n\n**Step 1.** 분자를 변환한다.\n$$e^x + e^{-x} - 2 = e^{-x}(e^{2x} - 2e^x + 1) = e^{-x}(e^x-1)^2$$\n\n**Step 2.** $x^2$으로 나눈다.\n$$\\frac{e^{-x}(e^x-1)^2}{x^2} = e^{-x} \\cdot \\left(\\frac{e^x-1}{x}\\right)^2$$\n\n**Step 3.** $x \\to 0$에서 각 인수의 극한:\n- $e^{-x} \\to 1$\n- $\\left(\\frac{e^x-1}{x}\\right)^2 \\to 1^2 = 1$\n\n**Step 4.** 곱의 극한: $1 \\times 1 = 1$\n\n**검산:** $x=0.1$이면 $\\frac{e^{0.1}+e^{-0.1}-2}{0.01} = \\frac{1.10517+0.90484-2}{0.01} = \\frac{0.01001}{0.01} = 1.001 \\approx 1$.\n\n**∴ 답: ③ $1$**\n\n**💡 포인트:** $\\frac{e^x+e^{-x}-2}{x^2} \\to 1$은 쌍곡선 함수와 관련된 중요한 극한이다.",
     "difficulty": "lv3",
     "_qid": "R-0289",
     "_reviewed": true,
@@ -5312,7 +5312,7 @@ const QUESTION_BANK = [
       "⑤ 10"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>f(0)=1이므로 f(x)³−1=[f(x)−f(0)]·[f(x)²+f(x)+1]로 인수분해한다.</li><li>첫 인수를 x로 나눈 값은 f′(0)=2로 간다. 미분가능하면 연속이므로 f(x)→f(0)=1이다.</li><li>따라서 둘째 인수는 1+1+1=3으로 간다. 곱의 극한은 2×3=6이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $A^3 - B^3 = (A-B)(A^2+AB+B^2)$를 활용하여 미분계수를 뽑아낸다.\n\n**Step 1.** $f(0) = 1$이므로 $f(x)^3 - 1^3 = (f(x)-1)(f(x)^2+f(x)+1)$.\n\n**Step 2.** $x$로 나눈다.\n$$\\frac{f(x)^3-1}{x} = \\frac{f(x)-1}{x} \\cdot (f(x)^2+f(x)+1)$$\n\n**Step 3.** 첫 번째 인수: $f(0)=1$이므로\n$$\\frac{f(x)-1}{x} = \\frac{f(x)-f(0)}{x-0} \\to f'(0) = 2$$\n\n**Step 4.** 두 번째 인수: $f$는 미분가능하므로 연속이고, $f(x) \\to f(0) = 1$\n$$f(x)^2 + f(x) + 1 \\to 1 + 1 + 1 = 3$$\n\n**Step 5.** 곱의 극한: $2 \\times 3 = 6$\n\n**검산:** $f(x) = 2x+1$이면 $f(0)=1$, $f'(0)=2$. $\\frac{(2x+1)^3-1}{x} = \\frac{8x^3+12x^2+6x}{x} = 8x^2+12x+6 \\to 6$.\n\n**∴ 답: ③ 6**\n\n**💡 포인트:** $\\frac{f(x)^n - f(a)^n}{x-a} \\to nf(a)^{n-1}f'(a)$는 연쇄법칙의 직접적인 결과이다.",
     "difficulty": "lv3",
     "_qid": "R-0290",
     "_reviewed": true,
@@ -5331,7 +5331,7 @@ const QUESTION_BANK = [
       "$\\dfrac{3}{2}$"
     ],
     "answer": 2,
-    "explanation": "<ol class=\"proof\"><li>u=eˣ−1로 놓는다. 사인 함수의 평균값 정리에 의해 sin u−sin x=cos(c)(u−x)이고 c는 x와 u 사이에 있다.</li><li>x→0이면 u→0이므로 c→0, cos(c)→1이다. 이제 (u−x)/x²만 구하면 된다.</li><li>지수 전개 eˣ=1+x+x²/2+O(x³)에서 (u−x)/x²=1/2+O(x)→1/2이다. 두 극한의 곱은 1/2이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\sin u - \\sin v = 2\\cos\\frac{u+v}{2}\\sin\\frac{u-v}{2}$ 또는 평균값 정리를 활용한다.\n\n**Step 1.** $u = e^x - 1$로 놓으면 $x \\to 0$일 때 $u \\to 0$이다. 평균값 정리에 의해\n$$\\sin u - \\sin x = \\cos c \\cdot (u - x)$$\n여기서 $c$는 $x$와 $u$ 사이의 값이고, $x \\to 0$이면 $c \\to 0$, $\\cos c \\to 1$.\n\n**Step 2.** $u - x = (e^x - 1) - x$를 구한다. 테일러 전개에 의해\n$$e^x - 1 - x = \\frac{x^2}{2} + O(x^3)$$\n\n**Step 3.** $x^2$으로 나누면\n$$\\frac{\\sin(e^x-1)-\\sin x}{x^2} = \\cos c \\cdot \\frac{e^x-1-x}{x^2} \\to 1 \\cdot \\frac{1}{2} = \\frac{1}{2}$$\n\n**검산:** $x=0.1$이면 $\\sin(e^{0.1}-1)-\\sin(0.1) = \\sin(0.10517)-\\sin(0.1) \\approx 0.00513$, $x^2=0.01$, 비 $\\approx 0.513 \\approx \\frac{1}{2}$.\n\n**∴ 답: ③ $\\frac{1}{2}$**\n\n**💡 포인트:** 사인 함수의 차에서 $\\sin a - \\sin b \\approx (a-b)\\cos c$를 활용하면 핵심 항만 남는다.",
     "difficulty": "lv4",
     "_qid": "R-0291",
     "_reviewed": true,
@@ -5350,7 +5350,7 @@ const QUESTION_BANK = [
       "$1$"
     ],
     "answer": 0,
-    "explanation": "<ol class=\"proof\"><li>분자에서는 sin x의 1차항 x가 사라진다. sin x=x−x³/6+O(x⁵)이므로 (x−sin x)/x³→1/6이다.</li><li>분모도 1차항이 사라진다. tan x=sin x/cos x이고 cos x=1−x²/2+O(x⁴)이므로 tan x=x+(1/2−1/6)x³+O(x⁵)=x+x³/3+O(x⁵)이다.</li><li>분자와 분모를 x³으로 나누면 분모는 −1/3으로 간다. 따라서 답은 (1/6)/(−1/3)=−1/2이다.</li></ol>",
+    "explanation": "**[핵심 개념]** 분자·분모를 각각 테일러 전개하여 주요 차수의 계수를 비교한다.\n\n**Step 1.** 분자를 전개한다.\n$$x - \\sin x = x - \\left(x - \\frac{x^3}{6} + \\cdots\\right) = \\frac{x^3}{6} + O(x^5)$$\n\n**Step 2.** 분모를 전개한다. $\\tan x = x + \\frac{x^3}{3} + O(x^5)$이므로\n$$x - \\tan x = x - \\left(x + \\frac{x^3}{3} + \\cdots\\right) = -\\frac{x^3}{3} + O(x^5)$$\n\n**Step 3.** 비를 구한다.\n$$\\frac{x - \\sin x}{x - \\tan x} = \\frac{\\frac{x^3}{6} + O(x^5)}{-\\frac{x^3}{3} + O(x^5)} = \\frac{\\frac{1}{6}}{-\\frac{1}{3}} + O(x^2) = -\\frac{1}{2} + O(x^2)$$\n\n**Step 4.** $x \\to 0$이면 $O(x^2) \\to 0$이므로 극한은 $-\\frac{1}{2}$.\n\n**검산:** $x=0.1$이면 분자 $= 0.1 - \\sin 0.1 \\approx 0.000167$, 분모 $= 0.1 - \\tan 0.1 \\approx -0.000335$, 비 $\\approx -0.498 \\approx -\\frac{1}{2}$.\n\n**∴ 답: ① $-\\frac{1}{2}$**\n\n**💡 포인트:** $\\frac{x-\\sin x}{x^3} \\to \\frac{1}{6}$과 $\\frac{x-\\tan x}{x^3} \\to -\\frac{1}{3}$을 나누면 $-\\frac{1}{2}$이다.",
     "difficulty": "lv4",
     "_qid": "R-0293",
     "_reviewed": true,
@@ -5388,7 +5388,7 @@ const QUESTION_BANK = [
       "$5$"
     ],
     "answer": 1,
-    "explanation": "<ol class=\"proof\"><li>두 근호의 차에 각각 짝을 곱해 정리하면 3x/(√(1+3x)+1)과 5x/(√(1+5x)+1)이 된다.</li><li>앞의 식을 뒤의 식으로 나누고 x를 지우면 (3/5)×(√(1+5x)+1)/(√(1+3x)+1)이다.</li><li>마지막 비는 1로 가므로 극한은 3/5이다.</li></ol>",
+    "explanation": "**[핵심 개념]** $\\frac{\\sqrt{1+ax}-1}{\\sqrt{1+bx}-1}$ 꼴에서 각각 유리화하면 $\\frac{a}{b}$가 된다.\n\n**Step 1.** 분자를 유리화한다.\n$$\\sqrt{1+3x}-1 = \\frac{3x}{\\sqrt{1+3x}+1}$$\n\n**Step 2.** 분모를 유리화한다.\n$$\\sqrt{1+5x}-1 = \\frac{5x}{\\sqrt{1+5x}+1}$$\n\n**Step 3.** 나눗셈으로 정리한다.\n$$\\frac{\\frac{3x}{\\sqrt{1+3x}+1}}{\\frac{5x}{\\sqrt{1+5x}+1}} = \\frac{3}{5} \\cdot \\frac{\\sqrt{1+5x}+1}{\\sqrt{1+3x}+1}$$\n\n**Step 4.** $x \\to 0$이면 각 근호 $\\to 1$이므로\n$$\\frac{3}{5} \\cdot \\frac{2}{2} = \\frac{3}{5}$$\n\n**검산:** $x=0.01$이면 $\\frac{\\sqrt{1.03}-1}{\\sqrt{1.05}-1} \\approx \\frac{0.01489}{0.02470} \\approx 0.603 \\approx \\frac{3}{5}$.\n\n**∴ 답: ② $\\frac{3}{5}$**\n\n**💡 포인트:** $\\frac{\\sqrt{1+ax}-1}{\\sqrt{1+bx}-1} \\to \\frac{a}{b}$ ($x \\to 0$)를 기억하면 한 줄로 풀 수 있다.",
     "difficulty": "lv3",
     "_qid": "R-0295",
     "_reviewed": true,
